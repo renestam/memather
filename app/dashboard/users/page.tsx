@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "next/link";
 
 const Users = () => {
   return (
@@ -14,4 +14,4 @@ const Users = () => {
   )
 }
 
-export default Users
+export default Users;
