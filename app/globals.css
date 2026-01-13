@@ -45,8 +45,8 @@
 
     --surface-2: #2a302d;
 
-    --muted: #8a9b88;
-    --muted-2: #667466;
+    --muted: #386841;
+    --muted-2: rgb(51, 71, 55);
 
     --border: #2f3632;
   }
@@ -85,7 +85,7 @@
   }
 
   h1 {
-    @apply text-3xl font-semibold text-onbg;
+    @apply text-3xl font-semibold text-onbg pb-3;
   }
 
   h2 {
