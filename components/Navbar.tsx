@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-export default function Navbar() {
+const Navbar = () => {
   return (
     <div className='flex justify-center p-4 bg-muted-2'>
       <div className="max-w-5xl w-full flex items-center justify-start gap-5">
@@ -17,3 +17,5 @@ export default function Navbar() {
     </div>
   );
 }
+
+export default Navbar;
