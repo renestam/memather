@@ -1,23 +1,150 @@
-const Numpad = () => {
-    const rows = [
-        ['7', '8', '9'],
-        ['4', '5', '6'],
-        ['1', '2', '3'],
+'use client';
+
+import { useState } from "react";
+
+enum ButtonType {
+    NUMBER = 'number',
+    DELETE = 'delete',
+    CLEAR = 'clear',
+    HINT = 'hint',
+    SUBMIT = 'submit',
+    EMPTY = 'empty',
+}
+
+interface Button {
+    type: ButtonType;
+    label: string;
+    value?: string;
+}
+
+interface NumpadProps {
+    onSubmit?: () => void;  // Callback for submit button
+    onHint?: () => void;    // Callback for hint button
+}
+
+const BUTTON_SYMBOLS = {
+    delete: '⬅️',
+    clear: '🗑️',
+    hint: '💡',
+    submit: '✅',
+} as const;
+
+const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
+    const rows: Button[][] = [
+        [
+            { type: ButtonType.NUMBER, label: '7', value: '7' },
+            { type: ButtonType.NUMBER, label: '8', value: '8' },
+            { type: ButtonType.NUMBER, label: '9', value: '9' },
+            { type: ButtonType.DELETE, label: BUTTON_SYMBOLS.delete },
+        ],
+        [
+            { type: ButtonType.NUMBER, label: '4', value: '4' },
+            { type: ButtonType.NUMBER, label: '5', value: '5' },
+            { type: ButtonType.NUMBER, label: '6', value: '6' },
+            { type: ButtonType.CLEAR, label: BUTTON_SYMBOLS.clear },
+        ],
+        [
+            { type: ButtonType.NUMBER, label: '1', value: '1' },
+            { type: ButtonType.NUMBER, label: '2', value: '2' },
+            { type: ButtonType.NUMBER, label: '3', value: '3' },
+            { type: ButtonType.HINT, label: BUTTON_SYMBOLS.hint },
+        ],
+        [
+            { type: ButtonType.NUMBER, label: '0', value: '0' },
+            { type: ButtonType.NUMBER, label: ',', value: ',' },
+            { type: ButtonType.SUBMIT, label: BUTTON_SYMBOLS.submit },
+        ],
     ];
 
     // Flatten the rows for grid rendering
-    const numbers = rows.flat();
+    const buttons = rows.flat();
+
+    const [answer, setAnswer] = useState("");
+
+    const handleButtonClick = (button: Button) => {
+        switch (button.type) {
+            case ButtonType.DELETE:
+                setAnswer(answer.slice(0, -1));
+                break;
+            case ButtonType.CLEAR:
+                setAnswer("");
+                break;
+            case ButtonType.HINT:
+                if (onHint) {
+                    onHint();
+                }
+                break;
+            case ButtonType.SUBMIT:
+                if (onSubmit) {
+                    onSubmit();
+                }
+                break;
+            case ButtonType.NUMBER:
+                if (button.value) {
+                    setAnswer(answer + button.value);
+                }
+                break;
+            default:
+                break;
+        }
+    };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value.replace(/[^0-9,]/g, "");
+        setAnswer(value);
+    };
+
+    const getButtonClass = (button: Button) => {
+        let className = 'rounded-2xl content-center items-center transition active:bg-muted ';
+
+        if (button.type === ButtonType.EMPTY) {
+            className += 'bg-muted-3 inactive ';
+        } else {
+            className += 'bg-muted-2 cursor-pointer ';
+        }
+
+        if (button.type === ButtonType.NUMBER && button.value === '0') {
+            className += 'col-span-2 ';
+        } else {
+            className += 'aspect-square ';
+        }
+
+        return className;
+    };
+
+    const question = '1 + 2';
 
     return (
-        <div className="">
-            <div className="bg-accent p-4 text-onaccent grid grid-cols-3 gap-4 aspect-square">
-                {numbers.map((num, idx) => (
-                    <div
+        <div className="max-w-sm w-full flex flex-col gap-3">
+            
+            <div className="text-onaccent grid grid-cols-4 gap-2">
+                <div 
+                    onChange={handleInputChange}
+                    className="col-span-4 flex gap-4 justify-start items-end bg-bg text-4xl text-onprimary font-bold rounded-2xl pl-4 py-4"
+                    inputMode="numeric"
+                >
+                    <div className="text-2xl">What is: </div>
+                    <div>{question}</div>
+                </div>
+                <input 
+                    type="text" 
+                    value={answer}
+                    onChange={handleInputChange}
+                    placeholder="Enter your answer..."
+                    className="col-span-4 border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 not-focus:text-onbg focus:outline-none focus:border-primary"
+                    inputMode="numeric"
+                />
+                {buttons.map((button, idx) => (
+                    <button
                         key={idx}
-                        className="bg-primary size-full content-center items-center rounded cursor-pointer hover:bg-primary/80 transition"
+                        className={getButtonClass(button)}
+                        onClick={() => handleButtonClick(button)}
+                        disabled={button.type === ButtonType.EMPTY}
                     >
-                        <div className="text-center text-4xl text-onprimary font-bold">{num}</div>
-                    </div>
+                        <div className="text-center text-4xl text-onprimary font-bold">
+                            {button.label}
+                        </div>
+                    </button>
                 ))}
             </div>
         </div>

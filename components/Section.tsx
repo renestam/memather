@@ -1,11 +1,13 @@
-const Section = () => {
+const Section = ({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) => {
   return (
     <section>
-        <div className='flex justify-center p-20'>
+        <div className='flex justify-center p-4 lg:px-10 bg-bg'>
             <div className='max-w-5xl w-full'>
-            <h1>This is MeMather!</h1>
-            <p>Some crazy shit is about to happen on this website, so buckle up!</p>
-            <p>/Arvid</p>
+              {children}
             </div>
         </div>
     </section>

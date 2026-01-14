@@ -27,10 +27,11 @@ export default function RootLayout({
     <html lang="en">
       <head />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh w-full overflow-x-hidden flex flex-col justify-between`}
       >
         <Navbar />
         {children}
+        <div></div>
       </body>
     </html>
   );
