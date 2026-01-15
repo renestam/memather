@@ -1,9 +1,9 @@
 import Question from "@/components/Question";
 import Section from "@/components/Section";
 
-const Tutorial = () => {
+const TutorialPage = () => {
   return (
-      <div className="h-auto bg-accent">
+      <div className="h-auto bg-accent min-h-dvh flex flex-col items-center justify-center">
         <Section>
           <Question />
         </Section>
@@ -11,4 +11,4 @@ const Tutorial = () => {
   )
 }
 
-export default Tutorial;
+export default TutorialPage;

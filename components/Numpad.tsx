@@ -95,7 +95,7 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
     };
 
     const getButtonClass = (button: Button) => {
-        let className = 'rounded-2xl content-center items-center transition active:bg-muted ';
+        let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted ';
 
         if (button.type === ButtonType.EMPTY) {
             className += 'bg-muted-3 inactive ';
@@ -118,17 +118,18 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
         <div className="max-w-sm w-full flex flex-col gap-3">
             
             <div className="text-onaccent grid grid-cols-4 gap-2">
-                <div 
+                {/* <div 
                     onChange={handleInputChange}
                     className="col-span-4 flex gap-4 justify-start items-end bg-bg text-4xl text-onprimary font-bold rounded-2xl pl-4 py-4"
                     inputMode="numeric"
                 >
                     <div className="text-2xl">What is: </div>
                     <div>{question}</div>
-                </div>
+                </div> */}
                 <input 
                     type="text" 
                     value={answer}
+                    autoFocus
                     onChange={handleInputChange}
                     placeholder="Enter your answer..."
                     className="col-span-4 border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 not-focus:text-onbg focus:outline-none focus:border-primary"
@@ -141,7 +142,7 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
                         onClick={() => handleButtonClick(button)}
                         disabled={button.type === ButtonType.EMPTY}
                     >
-                        <div className="text-center text-4xl text-onprimary font-bold">
+                        <div className="text-center text-3xl sm:text-4xl text-onprimary font-bold">
                             {button.label}
                         </div>
                     </button>
