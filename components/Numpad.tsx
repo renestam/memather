@@ -112,20 +112,10 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
         return className;
     };
 
-    const question = '1 + 2';
-
     return (
         <div className="max-w-sm w-full flex flex-col gap-3">
             
             <div className="text-onaccent grid grid-cols-4 gap-2">
-                {/* <div 
-                    onChange={handleInputChange}
-                    className="col-span-4 flex gap-4 justify-start items-end bg-bg text-4xl text-onprimary font-bold rounded-2xl pl-4 py-4"
-                    inputMode="numeric"
-                >
-                    <div className="text-2xl">What is: </div>
-                    <div>{question}</div>
-                </div> */}
                 <input 
                     type="text" 
                     value={answer}
@@ -142,7 +132,7 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
                         onClick={() => handleButtonClick(button)}
                         disabled={button.type === ButtonType.EMPTY}
                     >
-                        <div className="text-center text-3xl sm:text-4xl text-onprimary font-bold">
+                        <div className="text-center text-xl min-[15rem]:text-2xl min-[20rem]:text-3xl sm:text-4xl text-onprimary font-bold">
                             {button.label}
                         </div>
                     </button>

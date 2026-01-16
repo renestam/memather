@@ -20,7 +20,7 @@ const PracticePage = () => {
                         ❌
                     </button>
                     <div className="w-full h-4.5 bg-muted-2 rounded-full">
-                        <div className="w-[10%] h-4.5 rounded-full bg-primary"></div>
+                        <div className="min-w-4.5 w-[80%] h-4.5 rounded-full bg-primary"></div>
                     </div>
                     <div className="font-bold text-xl">1/10</div>
                 </div>
@@ -28,10 +28,12 @@ const PracticePage = () => {
 
             {/* numpad */}
             <div className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center">
-                <div className="rounded-4xl py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
+                <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
                     <h1 className="text-center py-3 text-5xl font-bold select-none">14+7</h1>
                     <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>
-                    <Numpad />
+                    <div className="px-4 sm: p-0">
+                        <Numpad />
+                    </div>
                 </div>
             </div>
 
