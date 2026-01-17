@@ -1,0 +1,9 @@
+const Step = () => {
+    return (
+        <div className="w-40 h-24 bg-muted">
+
+        </div>
+    );
+}
+
+export default Step;
