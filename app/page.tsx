@@ -23,7 +23,7 @@ const HomePage = () => {
       <Navbar />
 
       <Section>
-        <h1 className="pb-5 pl-3.5 sm:pl-1 sm:pb-10 pt-6">Welcome, Donald!</h1>
+        <h1 className="pb-5 pl-3.5 md:pl-1 sm:pb-6 pt-6">Welcome, Donald!</h1>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
 
@@ -38,7 +38,7 @@ const HomePage = () => {
               </Link>
               <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
                 <h3 className="text-xl text-center text-onsurface ">Next Step</h3>
-                <p className="text-center">Pick up where you left off.</p>
+                <p className="text-center">Pick up where you last left off.</p>
               </Link>
             </div>
           </div>
