@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { additionSteps } from "@/tutorials/addition/steps";
 
-const TutorialPage = async () => {
+const LearnPage = async () => {
   const steps = await Promise.all(
     additionSteps.map(async (load) => {
       const mdx = await load();
@@ -27,4 +27,4 @@ const TutorialPage = async () => {
   );
 };
 
-export default TutorialPage;
+export default LearnPage;

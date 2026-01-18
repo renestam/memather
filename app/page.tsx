@@ -1,3 +1,4 @@
+import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import Section from '@/components/Section';
 import Link from 'next/link';
@@ -18,53 +19,68 @@ const HomePage = () => {
   ];
 
   return (
-    <div>
+    <div className="min-h-dvh flex flex-col justify-between">
       <Navbar />
+
       <Section>
-        <h1 className="pb-10 pt-6">Welcome, Donald!</h1>
+        <h1 className="pb-5 pl-3.5 sm:pl-1 sm:pb-10 pt-6">Welcome, Donald!</h1>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
 
           <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Tutorial</h2>
+            <h2>Learn 📝</h2>
             <p className="pb-3 text-md text-onsurface">
               Learn how to quickly do real-world calculations, going from the basics, all the way to the top.
             </p>
-            <div className="flex flex-col gap-2.5">
-              <Link href="/learn" className="bg-muted rounded-lg flex justify-center items-center">
-                <div className="text-xl text-center text-onsurface px-10 py-3">Tutorial</div>
+            <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
+              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg flex justify-center items-center">
+                <h3 className="text-xl text-center text-onsurface px-3 sm:px-4.5 py-3">Tutorial Path</h3>
+              </Link>
+              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
+                <h3 className="text-xl text-center text-onsurface ">Next Step</h3>
+                <p className="text-center">Pick up where you left off.</p>
               </Link>
             </div>
           </div>
 
           <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Battles</h2>
+            <h2>Practice 🏋️</h2>
             <p className="pb-3 text-md text-onsurface">
-              Put your skills to the test by going head to head against real people around the globe.
-            </p>
-            <div className="flex flex-col gap-2.5">
-              <Link href="/battle" className="bg-muted rounded-lg flex justify-center items-center">
-                <div className="text-xl text-center text-onsurface px-10 py-3">Classic</div>
-              </Link>
-            </div>
-          </div>
-
-          <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Practice</h2>
-            <p className="pb-3 text-md text-onsurface">
-              Sharpen those skills of yours practicing different scenarios.
+              Sharpen those skills of yours by practicing different methods scenarios.
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {practiceLinks.map((link, idx) => 
-                <Link key={idx} href={link.path} className="bg-muted px-3 py-1 rounded-lg flex justify-center items-center">
+                <Link key={idx} href={link.path} className="bg-muted hover:bg-muted-2 px-3 py-1 rounded-lg flex justify-center items-center">
                   <div className="text-4xl text-center pb-1.5 text-onsurface break-all">{link.text}</div>
                 </Link>
               )}
+            </div>
+            <Link href="/practice" className="bg-muted hover:bg-muted-2 px-3 py-2.5 rounded-lg flex justify-center items-center mt-2.5">
+              <div className="text-xl text-center pb-1.5 text-onsurface break-all">Custom</div>
+            </Link>
+          </div>
+
+          <div className="bg-surface rounded-xl px-5 py-4 w-full">
+            <h2>Battles ⚔️</h2>
+            <p className="pb-3 text-md text-onsurface">
+              Put your skills to the test by going head to head against real people around the globe.
+            </p>
+            <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
+              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
+                <h3 className="text-xl text-onsurface ">Survival</h3>
+                <p className="text-center">Most questins right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
+              </Link>
+              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 flex flex-col justify-center items-center no-underline">
+                <h3 className="text-xl text-onsurface">Quickfire</h3>
+                <p className="text-center">First to answer gets a point. Best of 15 points is victorious.</p>
+              </Link>
             </div>
           </div>
 
         </div>
       </Section>
+
+      <Footer />
     </div>
   );
 };
