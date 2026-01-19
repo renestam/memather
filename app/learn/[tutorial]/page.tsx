@@ -17,8 +17,8 @@ const TutorialPage = async () => {
       <Navbar />
 
       <div className="min-h-dvh flex flex-col items-center gap-8">
-        {steps.map(({ Component, meta }) => (
-          <div key={meta.id} className="w-full max-w-xl">
+        {steps.map(({ Component, meta }, idx) => (
+          <div key={idx} className="w-full max-w-xl">
             <Component />
           </div>
         ))}

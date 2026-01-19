@@ -3,7 +3,7 @@
 import Numpad from "@/components/Numpad";
 import { useRouter } from "next/navigation";
 
-const PracticePage = () => {
+const PracticeHomePage = () => {
     const router = useRouter();
 
     const onExit = () => {
@@ -44,4 +44,4 @@ const PracticePage = () => {
   )
 }
 
-export default PracticePage;
+export default PracticeHomePage;

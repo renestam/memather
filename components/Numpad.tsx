@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {
     NUMBER = 'number',
@@ -18,8 +18,13 @@ interface Button {
 }
 
 interface NumpadProps {
-    onSubmit?: () => void;  // Callback for submit button
-    onHint?: () => void;    // Callback for hint button
+    onSubmit?: (value: string) => void;  // Callback for submit button
+    onHint?: () => void;                 // Callback for hint button
+}
+
+export interface NumpadHandle {
+    clear: () => void;
+    getValue: () => string;
 }
 
 const BUTTON_SYMBOLS = {
@@ -29,7 +34,9 @@ const BUTTON_SYMBOLS = {
     submit: '✅',
 } as const;
 
-const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
+const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) => {
+    const { onSubmit, onHint } = props;
+
     const rows: Button[][] = [
         [
             { type: ButtonType.NUMBER, label: '7', value: '7' },
@@ -56,35 +63,31 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
         ],
     ];
 
-    // Flatten the rows for grid rendering
     const buttons = rows.flat();
-
     const [answer, setAnswer] = useState("");
+
+    // expose methods to parent
+    useImperativeHandle(ref, () => ({
+        clear: () => setAnswer(""),
+        getValue: () => answer,
+    }));
 
     const handleButtonClick = (button: Button) => {
         switch (button.type) {
             case ButtonType.DELETE:
-                setAnswer(answer.slice(0, -1));
+                setAnswer(prev => prev.slice(0, -1));
                 break;
             case ButtonType.CLEAR:
                 setAnswer("");
                 break;
             case ButtonType.HINT:
-                if (onHint) {
-                    onHint();
-                }
+                onHint?.();
                 break;
             case ButtonType.SUBMIT:
-                if (onSubmit) {
-                    onSubmit();
-                }
+                onSubmit?.(answer);
                 break;
             case ButtonType.NUMBER:
-                if (button.value) {
-                    setAnswer(answer + button.value);
-                }
-                break;
-            default:
+                if (button.value) setAnswer(prev => prev + button.value);
                 break;
         }
     };
@@ -95,26 +98,18 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
     };
 
     const getButtonClass = (button: Button) => {
-        let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted ';
+        let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted-3 hover:bg-muted ';
+        if (button.type === ButtonType.EMPTY) className += 'bg-muted-3 inactive ';
+        else className += 'bg-muted-2 cursor-pointer ';
 
-        if (button.type === ButtonType.EMPTY) {
-            className += 'bg-muted-3 inactive ';
-        } else {
-            className += 'bg-muted-2 cursor-pointer ';
-        }
-
-        if (button.type === ButtonType.NUMBER && button.value === '0') {
-            className += 'col-span-2 ';
-        } else {
-            className += 'aspect-square ';
-        }
+        if (button.type === ButtonType.NUMBER && button.value === '0') className += 'col-span-2 ';
+        else className += 'aspect-square ';
 
         return className;
     };
 
     return (
         <div className="max-w-sm w-full flex flex-col gap-3">
-            
             <div className="text-onaccent grid grid-cols-4 gap-2">
                 <input 
                     type="text" 
@@ -140,6 +135,8 @@ const Numpad = ({ onSubmit, onHint }: NumpadProps) => {
             </div>
         </div>
     );
-}
+});
+
+Numpad.displayName = "Numpad";
 
 export default Numpad;

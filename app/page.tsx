@@ -1,5 +1,6 @@
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+// import PlasmaBackground from '@/components/PlasmaBackground';
 import Section from '@/components/Section';
 import Link from 'next/link';
 
@@ -20,6 +21,20 @@ const HomePage = () => {
 
   return (
     <div className="min-h-dvh flex flex-col justify-between">
+      {/* search result text */}
+      <div className="hidden">Improve your mental math skills with MeMather! Follow tutorials, customize your practice, and battle against fellow Mathers around the globe!</div>
+
+      {/* <div className="w-full h-full fixed -z-10">
+        <PlasmaBackground 
+          color="#28993d"
+          speed={1}
+          direction="forward"
+          scale={0.75}
+          opacity={0.05}
+          mouseInteractive={true}
+        />
+      </div> */}
+
       <Navbar />
 
       <Section>
@@ -33,8 +48,8 @@ const HomePage = () => {
               Learn how to quickly do real-world calculations, going from the basics, all the way to the top.
             </p>
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
-              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg flex justify-center items-center">
-                <h3 className="text-xl text-center text-onsurface px-3 sm:px-4.5 py-3">Tutorial Path</h3>
+              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex justify-center items-center">
+                <h3 className="text-xl text-center text-onsurface">All Courses</h3>
               </Link>
               <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
                 <h3 className="text-xl text-center text-onsurface ">Next Step</h3>
@@ -68,9 +83,9 @@ const HomePage = () => {
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
               <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
                 <h3 className="text-xl text-onsurface ">Survival</h3>
-                <p className="text-center">Most questins right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
+                <p className="text-center">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
               </Link>
-              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 flex flex-col justify-center items-center no-underline">
+              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center no-underline">
                 <h3 className="text-xl text-onsurface">Quickfire</h3>
                 <p className="text-center">First to answer gets a point. Best of 15 points is victorious.</p>
               </Link>

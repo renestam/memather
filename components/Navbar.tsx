@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const Navbar = () => {
   return (
-    <div className="flex justify-center px-4 py-3 sm:py-4 sm:px-10 bg-muted-2">
+    <div className="flex justify-center px-4 py-3 sm:py-4 sm:px-10 bg-surface">
       <div className="max-w-5xl w-full flex items-center justify-between gap-5">
         {/* left side */}
         <div className="flex items-center gap-3 sm:gap-6">
