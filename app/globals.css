@@ -14,14 +14,17 @@
   --accent: #e6e81e;
   --on-accent: #000000;
 
-  --surface: #1c201d; 
+  --surface: #1c201d;
   --on-surface: #e5e7eb;
 
-  --surface-2: #2a302d; 
+  --surface-2: #2a302d;
 
   --muted: #386841;
   --muted-2: #334737;
-  --muted-3: #232e25; 
+  --muted-3: #232e25;
+
+  --error: #961313;
+  --error-2: #422722;
 
   --border: #2f3632;
 }
@@ -50,6 +53,9 @@
     --muted-2: #556052;
     --muted-3: #3a4138;
 
+    --error: #a90e15;
+    --error-2: #800007;
+
     --border: #d1d5db;
   }
 }
@@ -76,6 +82,9 @@
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
   --color-muted-3: var(--muted-3);
+
+  --color-error: var(--error);
+  --color-error-2: var(--error-2);
 
   --color-border: var(--border);
 }
@@ -126,11 +135,10 @@
 
 /* REUSED STYLES */
 @layer components {
+
   /* buttons */
   .btn {
-    @apply inline-flex items-center justify-center
-           rounded-xl px-4 py-2 font-medium
-           transition-colors disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-primary {
@@ -147,10 +155,7 @@
 
   /* inputs */
   .input {
-    @apply w-full rounded-xl border border-border
-           bg-bg px-3 py-2 text-onbg
-           placeholder:text-muted
-           focus:outline-none focus:ring-2 focus:ring-primary;
+    @apply w-full rounded-xl border border-border bg-bg px-3 py-2 text-onbg placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary;
   }
 
   /* cards */
@@ -160,8 +165,7 @@
 
   /* badges */
   .badge {
-    @apply inline-flex items-center rounded-full
-           px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
   }
 
   .badge-primary {

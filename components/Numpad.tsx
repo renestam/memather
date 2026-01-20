@@ -20,6 +20,7 @@ interface Button {
 interface NumpadProps {
     onSubmit?: (value: string) => void;  // Callback for submit button
     onHint?: () => void;                 // Callback for hint button
+    showError: boolean;
 }
 
 export interface NumpadHandle {
@@ -35,7 +36,7 @@ const BUTTON_SYMBOLS = {
 } as const;
 
 const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) => {
-    const { onSubmit, onHint } = props;
+    const { onSubmit, onHint, showError } = props;
 
     const rows: Button[][] = [
         [
@@ -84,7 +85,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
                 onHint?.();
                 break;
             case ButtonType.SUBMIT:
-                onSubmit?.(answer);
+                submit();
                 break;
             case ButtonType.NUMBER:
                 if (button.value) setAnswer(prev => prev + button.value);
@@ -97,35 +98,57 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
         setAnswer(value);
     };
 
+    const submit = () => {
+        if (!answer) return;
+        onSubmit?.(answer);
+    };
+
+
     const getButtonClass = (button: Button) => {
-        let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted-3 hover:bg-muted ';
+        let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted-3 disabled:cursor-default hover:bg-muted ';
         if (button.type === ButtonType.EMPTY) className += 'bg-muted-3 inactive ';
         else className += 'bg-muted-2 cursor-pointer ';
 
         if (button.type === ButtonType.NUMBER && button.value === '0') className += 'col-span-2 ';
         else className += 'aspect-square ';
 
+        if (button.type === ButtonType.SUBMIT) className += '!bg-muted !disabled:bg-muted-2';
+
         return className;
     };
+
+    const getInputClass = () => {
+        let className = 'w-full border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 focus:outline-none focus:border-primary ';
+        if (showError) className += '!bg-error-2 !border-error';
+        return className;
+    }
 
     return (
         <div className="max-w-sm w-full flex flex-col gap-3">
             <div className="text-onaccent grid grid-cols-4 gap-2">
-                <input 
-                    type="text" 
-                    value={answer}
-                    autoFocus
-                    onChange={handleInputChange}
-                    placeholder="Enter your answer..."
-                    className="col-span-4 border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 not-focus:text-onbg focus:outline-none focus:border-primary"
-                    inputMode="numeric"
-                />
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault(); // prevents page reload
+                        submit();
+                    }}
+                    className="col-span-4"
+                    >
+                    <input
+                        type="text"
+                        value={answer}
+                        onChange={handleInputChange}
+                        placeholder="Enter your answer..."
+                        className={getInputClass()}
+                        inputMode="numeric"
+                    />
+                </form>
                 {buttons.map((button, idx) => (
                     <button
+                        type="button"
                         key={idx}
                         className={getButtonClass(button)}
                         onClick={() => handleButtonClick(button)}
-                        disabled={button.type === ButtonType.EMPTY}
+                        disabled={button.type === ButtonType.EMPTY || (button.type === ButtonType.SUBMIT && !answer.length)}
                     >
                         <div className="text-center text-xl min-[15rem]:text-2xl min-[20rem]:text-3xl sm:text-4xl text-onprimary font-bold">
                             {button.label}
