@@ -18,7 +18,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const onSubmit = (answer: string) => {
     let isCorrect = true;
     try {
-      const answerValue = Number(answer.trim());
+      const answerValue = Number(answer.trim().replace(',', '.'));
       if (answerValue != problems[currentStep].answer) isCorrect = false;
     } catch {
       isCorrect = false;

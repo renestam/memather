@@ -1,5 +1,6 @@
 'use client';
 
+import { Operator, symbols } from "@/app/practice/config";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {
@@ -60,6 +61,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
         [
             { type: ButtonType.NUMBER, label: '0', value: '0' },
             { type: ButtonType.NUMBER, label: ',', value: ',' },
+            { type: ButtonType.NUMBER, label: symbols[Operator.SUB], value: '-' },
             { type: ButtonType.SUBMIT, label: BUTTON_SYMBOLS.submit },
         ],
     ];
@@ -103,13 +105,12 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
         onSubmit?.(answer);
     };
 
-
     const getButtonClass = (button: Button) => {
         let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted-3 disabled:cursor-default hover:bg-muted ';
         if (button.type === ButtonType.EMPTY) className += 'bg-muted-3 inactive ';
         else className += 'disabled:bg-muted-2 cursor-pointer ';
 
-        if (button.type === ButtonType.NUMBER && button.value === '0') className += 'col-span-2 ';
+        if (button.type === ButtonType.NUMBER && button.value === '0') className += 'aspect-square ';
         else className += 'aspect-square ';
 
         if (button.type === ButtonType.SUBMIT) className += 'bg-muted';
@@ -133,7 +134,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
                         submit();
                     }}
                     className="col-span-4"
-                    >
+                    > 
                     <input
                         type="text"
                         value={answer}

@@ -1,5 +1,5 @@
 import ExercisePageClient from './ExercisePage.client';
-import { ExerciseParam, Operator } from './params';
+import { ExerciseParam, Operator, symbols } from './config';
 
 export interface Problem {
   expression: string;
@@ -19,30 +19,29 @@ const generateProblems = (
     const a = getNumber();
     const b = getNumber();
 
-    let expression;
+    let expression = `${a}${symbols[operator]}${b}`;
     let answer;
 
     switch (operator) {
-      case Operator.ADD:
-        expression = `${a}+${b}`;
-        answer = a + b;
-        break;
       case Operator.SUB:
-        expression = `${a}-${b}`;
-        answer = a - b;
+        answer = a-b;
         break;
       case Operator.MUL:
-        expression = `${a}×${b}`;
         answer = a*b;
         break;
       case Operator.DIV:
-        expression = `${a}÷${b}`;
         answer = a/b;
         break;
       case Operator.SQU:
-        expression = `${a}²`;
+        expression = `${a}${symbols[operator]}`;
         answer = a*a;
         break;
+      case Operator.CUB:
+        expression = `${a}${symbols[operator]}`;
+        answer = a*a*a;
+        break;
+      default:
+        answer = a + b;
     }
 
     problems.push({ expression, answer });
@@ -59,7 +58,7 @@ const ExercisePage = ({ params }: { params: Record<string, string | string[] | u
   
   const min = Number(params?.[ExerciseParam.MIN]) || 5;
   const max = Number(params?.[ExerciseParam.MAX]) || 99;
-  const count = Number(params?.[ExerciseParam.COUNT]) || 10;
+  const count = Number(params?.[ExerciseParam.COUNT]) || 15;
 
   const problems = generateProblems(operator as Operator, min, max, count);
 
