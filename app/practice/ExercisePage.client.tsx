@@ -3,10 +3,10 @@
 import Numpad, { NumpadHandle } from "@/components/Numpad";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import ProgressBar from "./ProgressBar";
-import { Problem } from "./page";
+import ProgressBar from "./ProgressBar.client";
+import { Problem } from "./ExercisePage";
 
-const PracticePage = ({ problems }: { problems: Problem[]}) => {
+const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();
 
   const onExit = () => {
@@ -68,4 +68,4 @@ const PracticePage = ({ problems }: { problems: Problem[]}) => {
   )
 }
 
-export default PracticePage;
+export default ExercisePageClient;

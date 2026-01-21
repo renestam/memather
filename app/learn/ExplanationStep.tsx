@@ -1,4 +1,4 @@
-const Step = () => {
+const ExplanationStep = () => {
     return (
         <div className="w-40 h-24 bg-muted">
 
@@ -6,4 +6,4 @@ const Step = () => {
     );
 }
 
-export default Step;
+export default ExplanationStep;

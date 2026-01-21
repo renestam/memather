@@ -1,4 +1,4 @@
-import PracticePage from './PracticePage';
+import ExercisePageClient from './ExercisePage.client';
 
 export interface Problem {
   expression: string;
@@ -22,7 +22,9 @@ const generateProblems = (count: number): Problem[]  => {
   return problems;
 }
 
-export default function Page() {
+const ExercisePage = () => {
   const problems = generateProblems(11);
-  return <PracticePage problems={problems} />;
+  return <ExercisePageClient problems={problems} />;
 }
+
+export default ExercisePage;

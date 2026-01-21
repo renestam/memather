@@ -1,4 +1,4 @@
-import Numpad from "./Numpad";
+// import Numpad from "./Numpad";
 
 const Question = () => {
     
@@ -10,7 +10,7 @@ const Question = () => {
                     {question}
                 </div> */}
                 
-                <Numpad />
+                {/* <Numpad /> */}
             </div>
         </div>
     );
