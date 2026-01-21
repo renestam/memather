@@ -1,7 +1,13 @@
+import Navbar from "@/components/Navbar";
+import Section from "@/components/Section";
+
 const Users = () => {
   return (
     <div>
-        <h1>The Battles will be here...</h1>
+        <Navbar />
+        <Section>
+          <h1>The Battles will be here...</h1>
+        </Section>
     </div>
   )
 }

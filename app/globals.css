@@ -30,33 +30,36 @@
 }
 
 /* LIGHT THEME */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #ffffff;
-    --on-bg: #111827;
+.light {
+  --bg: #f8f8f8;
+  --on-bg: #111827;
 
-    --primary: #28993d;
-    --on-primary: #ffffff;
+  --primary: #28993d;
+  --on-primary: #ffffff;
 
-    --secondary: #00b5ad;
-    --on-secondary: #ffffff;
+  --secondary: #00b5ad;
+  --on-secondary: #ffffff;
 
-    --accent: #e6e81e;
-    --on-accent: #1f2937;
+  --accent: #e6e81e;
+  --on-accent: #1f2937;
 
-    --surface: #e5e5e5;
-    --on-surface: #111827;
+  --surface: #e1e1e1;
+  --on-surface: #111827;
 
-    --surface-2: #bdbdbd;
+  --surface-2: #bdbdbd;
 
-    --muted: #6f7f6d;
-    --muted-2: #556052;
-    --muted-3: #3a4138;
+  --muted: #8dc087;
+  --muted-2: #a4cb99;
+  --muted-3: #afc2a8;
+  --onmuted: #ffffff;
 
-    --error: #a90e15;
-    --error-2: #800007;
+  --error: #a90e15;
+  --error-2: #800007;
 
-    --border: #d1d5db;
+  --border: #d1d5db;
+
+  p {
+    @apply font-semibold;
   }
 }
 
@@ -82,6 +85,7 @@
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
   --color-muted-3: var(--muted-3);
+  --color-onmuted: var(--onmuted);
 
   --color-error: var(--error);
   --color-error-2: var(--error-2);
@@ -97,7 +101,7 @@
   }
 
   h1 {
-    @apply text-3xl font-semibold text-onbg pb-3;
+    @apply text-3xl font-semibold text-onbg pb-5 sm:pb-8 pt-6;
   }
 
   h2 {

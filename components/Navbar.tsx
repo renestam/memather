@@ -1,7 +1,26 @@
-import Image from 'next/image';
-import Link from 'next/link';
+'use client';
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import ThemeToggle from './ThemeToggle'
 
 const Navbar = () => {
+  const pathname = usePathname()
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname.startsWith(href)
+  }
+
+
+  const linkClass = (href: string) =>
+    `text-lg font-semibold transition-colors hover:text-primary ${
+      isActive(href)
+        ? 'text-primary underline underline-offset-8'
+        : 'text-secondary'
+    }`
+
   return (
     <div className="flex justify-center px-4 py-3 sm:py-4 sm:px-10 bg-surface">
       <div className="max-w-5xl w-full flex items-center justify-between gap-5">
@@ -13,22 +32,33 @@ const Navbar = () => {
                 src="/logo.svg"
                 alt="Logo"
                 fill
-                style={{ objectFit: "contain" }}
+                style={{ objectFit: 'contain' }}
               />
             </div>
-            <div className="hidden sm:flex text-xl text-onbg font-bold">MeMather</div>
+            <div className="hidden sm:flex text-xl text-onbg font-bold">
+              MeMather
+            </div>
           </Link>
-          <Link href="/" className="hidden sm:block text-lg font-semibold">Home</Link>
-          <Link href="/learn" className="text-lg font-semibold">Learn</Link>
-          <Link href="/practice" className="text-lg font-semibold">Practice</Link>
-          <Link href="/battle" className="text-lg font-semibold">Battle</Link>
+
+          <Link href="/" className={`hidden sm:block ${linkClass('/')}`}>
+            Home
+          </Link>
+          <Link href="/learn" className={linkClass('/learn')}>
+            Learn
+          </Link>
+          <Link href="/practice" className={linkClass('/practice')}>
+            Practice
+          </Link>
+          <Link href="/battle" className={linkClass('/battle')}>
+            Battle
+          </Link>
         </div>
 
         {/* right side */}
-        <div className="text-3xl">📜</div>
+        <ThemeToggle />
       </div>
     </div>
-  );
+  )
 }
 
-export default Navbar;
+export default Navbar

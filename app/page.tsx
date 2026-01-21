@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Section from '@/components/Section';
 import Link from 'next/link';
 import { Operator, operatorLabels } from './practice/config';
+import Card from '@/components/Card';
 
 interface LinkButton {
   text: string;
@@ -41,12 +42,11 @@ const HomePage = () => {
       <Navbar />
 
       <Section>
-        <h1 className="pb-5 pl-3.5 md:pl-1 sm:pb-6 pt-6">Welcome, Donald!</h1>
+        <h1 className="pl-3.5 md:pl-1">Welcome, Donald!</h1>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
 
-          <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Learn 📝</h2>
+          <Card title="Learn 📝">
             <p className="pb-3 text-md text-onsurface">
               Learn how to quickly do real-world calculations, going from the basics, all the way to the top.
             </p>
@@ -60,10 +60,9 @@ const HomePage = () => {
                 <p className="text-center">Pick up where you last left off.</p>
               </Link>
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Practice 🏋️</h2>
+          <Card title="Practice 🏋️">
             <p className="pb-3 text-md text-onsurface">
               Sharpen those skills of yours by practicing different methods and scenarios.
             </p>
@@ -76,10 +75,9 @@ const HomePage = () => {
                 </Link>
               )}
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-surface rounded-xl px-5 py-4 w-full">
-            <h2>Battles ⚔️</h2>
+          <Card title="Battles ⚔️">
             <p className="pb-3 text-md text-onsurface">
               Put your skills to the test by going head to head against real people around the globe.
             </p>
@@ -93,7 +91,7 @@ const HomePage = () => {
                 <p className="text-center">First to answer gets a point. Best of 15 points is victorious.</p>
               </Link>
             </div>
-          </div>
+          </Card>
 
         </div>
       </Section>

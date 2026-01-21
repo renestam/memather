@@ -10,7 +10,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();
 
   const onExit = () => {
-      router.push('/');
+      router.back();
   }
 
   const numpadRef = useRef<NumpadHandle>(null);
