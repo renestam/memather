@@ -5,13 +5,13 @@ export enum ExerciseParam {
     COUNT = 'd',
 };
 
-// export enum ExerciseOperator {
-//     ADD = 'a',
-//     SUB = 'b',
-//     MUL = 'c',
-//     DIV = 'd',
-//     SQU = 'e'
-// };
+export enum Operator {
+    ADD = 'a',
+    SUB = 'b',
+    MUL = 'c',
+    DIV = 'd',
+    SQU = 'e'
+};
 
 // export const SETTINGS: Record<SettingLetter, SettingParam> = {
 //   f: { name: "min", default: 1 },

@@ -107,12 +107,13 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
     const getButtonClass = (button: Button) => {
         let className = 'select-none rounded-2xl content-center items-center transition active:bg-muted-3 disabled:cursor-default hover:bg-muted ';
         if (button.type === ButtonType.EMPTY) className += 'bg-muted-3 inactive ';
-        else className += 'bg-muted-2 disabled:bg-muted-3 cursor-pointer ';
+        else className += 'disabled:bg-muted-2 cursor-pointer ';
 
         if (button.type === ButtonType.NUMBER && button.value === '0') className += 'col-span-2 ';
         else className += 'aspect-square ';
 
-        if (button.type === ButtonType.SUBMIT) className += 'disabled:bg-muted-3 !bg-primary';
+        if (button.type === ButtonType.SUBMIT) className += 'bg-muted';
+        else className += 'bg-muted-2 ';
 
         return className;
     };
