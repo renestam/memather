@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import { additionSteps } from "@/tutorials/addition/steps";
+import { additionSteps } from "@/content/addition/steps";
 
 const TutorialPage = async () => {
   const steps = await Promise.all(
