@@ -18,7 +18,7 @@ const Navbar = () => {
     `text-lg font-semibold rounded-full px-2.5 transition-colors border-2 hover:bg-primary hover:border-primary hover:text-onprimary ${
       isActive(href)
         ? 'text-onmuted bg-muted border-primary'
-        : 'text-onsurface-2 border-surface-2 bg-surface'
+        : 'text-onsurface-2 border-muted-3 bg-surface'
     }`
 
   return (

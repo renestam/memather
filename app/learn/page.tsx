@@ -1,5 +1,8 @@
+import LearningPath from "@/components/LearningPath";
 import Navbar from "@/components/Navbar";
+import Section from "@/components/Section";
 import { additionSteps } from "@/content/addition/steps";
+import Link from "next/link";
 
 const LearnPage = async () => {
   const steps = await Promise.all(
@@ -12,19 +15,30 @@ const LearnPage = async () => {
     })
   );
 
-  return (
-    <div>
+  return <>
       <Navbar />
+      <Section className="">
+        {/* type selection */}
+        <div className="flex gap-5">
+          <div>Addition</div>
+          <div>Subtraction</div>
+          <div>Multiplication</div>
+          <div>Division</div>
+        </div>
 
-      <div className="min-h-dvh flex flex-col items-center gap-8">
-        {steps.map(({ Component, meta }, idx) => (
-          <div key={idx} className="w-full max-w-xl">
-            <Component />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+        {/* path */}
+        <div className="flex flex-col items-center gap-8">
+          {steps.map(({ Component, meta }, idx) => (
+            <div key={idx} className="w-full max-w-xl">
+              {/* <Link href={meta.link}></Link> */}
+              <Component />
+            </div>
+          ))}
+        </div>
+
+        <LearningPath />
+      </Section>
+    </>;
 };
 
 export default LearnPage;

@@ -5,6 +5,7 @@ declare module "*.mdx" {
   export default Component;
 
   export const meta: {
+    link: Url;
     route: number;
     id: string;
     title: string;
