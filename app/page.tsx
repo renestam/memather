@@ -13,6 +13,8 @@ interface LinkButton {
 }
 
 const HomePage = () => {
+  const cardLinkClasses = 'bg-muted hover:bg-primary border-2 border-primary text-onmuted rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center';
+  const practiceLinkClasses = 'bg-muted hover:bg-primary border-2 border-primary text-onmuted px-3 py-1 rounded-lg flex justify-center items-center';
 
   const practiceLinks: LinkButton[] = [
     { text: operatorLabels[Operator.MUL], path: '/practice?a=c&b=2&c=14', textClass: 'text-4xl' },
@@ -51,13 +53,13 @@ const HomePage = () => {
               Learn how to quickly do real-world calculations, going from the basics, all the way to the top.
             </p>
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
-              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
-                <h3 className="text-xl text-center text-onsurface">All Courses</h3>
-                <p className="text-center">An overview of all operators and difficulties.</p>
+              <Link href="/learn" className={cardLinkClasses}>
+                <h3 className="text-xl text-center text-onmuted">All Courses</h3>
+                <p className="text-center text-onmuted">An overview of all operators and difficulties.</p>
               </Link>
-              <Link href="/learn" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
-                <h3 className="text-xl text-center text-onsurface ">Next Step</h3>
-                <p className="text-center">Pick up where you last left off.</p>
+              <Link href="/learn" className={cardLinkClasses}>
+                <h3 className="text-xl text-center text-onmuted ">Next Step</h3>
+                <p className="text-center text-onmuted">Pick up where you last left off.</p>
               </Link>
             </div>
           </Card>
@@ -68,8 +70,8 @@ const HomePage = () => {
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {practiceLinks.map((link, idx) => 
-                <Link key={idx} href={link.path} className="bg-muted hover:bg-muted-2 px-3 py-1 rounded-lg flex justify-center items-center">
-                  <div className={`${link.textClass || 'text-4xl'} text-center pb-1.5 text-onsurface break-all`}>
+                <Link key={idx} href={link.path} className={practiceLinkClasses}>
+                  <div className={`${link.textClass || 'text-4xl'} text-center pb-1.5 text-onmuted break-all`}>
                     {link.text}
                   </div>
                 </Link>
@@ -82,13 +84,13 @@ const HomePage = () => {
               Put your skills to the test by going head to head against real people around the globe.
             </p>
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
-              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
-                <h3 className="text-xl text-onsurface ">Survival</h3>
-                <p className="text-center">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
+              <Link href="/battle" className={cardLinkClasses}>
+                <h3 className="text-xl text-onmuted ">Survival</h3>
+                <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
               </Link>
-              <Link href="/battle" className="bg-muted hover:bg-muted-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center no-underline">
-                <h3 className="text-xl text-onsurface">Quickfire</h3>
-                <p className="text-center">First to answer gets a point. Best of 15 points is victorious.</p>
+              <Link href="/battle" className={`${cardLinkClasses} no-underline`}>
+                <h3 className="text-xl text-onmuted">Quickfire</h3>
+                <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
               </Link>
             </div>
           </Card>

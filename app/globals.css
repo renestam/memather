@@ -16,8 +16,8 @@
 
   --surface: #1c201d;
   --on-surface: #e5e7eb;
-
   --surface-2: #2a302d;
+  --on-surface-2: #c2c3c7;
 
   --muted: #386841;
   --muted-2: #334737;
@@ -31,10 +31,10 @@
 
 /* LIGHT THEME */
 .light {
-  --bg: #f8f8f8;
-  --on-bg: #111827;
+  --bg: #eaebf3;
+  --on-bg: #0d0d0e;
 
-  --primary: #28993d;
+  --primary: #127124;
   --on-primary: #ffffff;
 
   --secondary: #00b5ad;
@@ -43,14 +43,14 @@
   --accent: #e6e81e;
   --on-accent: #1f2937;
 
-  --surface: #e1e1e1;
+  --surface: #ffffff;
   --on-surface: #111827;
+  --surface-2: #d3d4db;
+  --on-surface-2: #111827;
 
-  --surface-2: #bdbdbd;
-
-  --muted: #8dc087;
-  --muted-2: #a4cb99;
-  --muted-3: #afc2a8;
+  --muted: #549f4c;
+  --muted-2: #6f9f62;
+  --muted-3: #769f6a;
   --onmuted: #ffffff;
 
   --error: #a90e15;
@@ -79,8 +79,8 @@
 
   --color-surface: var(--surface);
   --color-onsurface: var(--on-surface);
-
   --color-surface-2: var(--surface-2);
+  --color-onsurface-2: var(--on-surface);
 
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
@@ -95,6 +95,10 @@
 
 /* BASE STYLES */
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+ 
   body {
     font-family: system-ui, sans-serif;
     @apply bg-bg text-onbg;

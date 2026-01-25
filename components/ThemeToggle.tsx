@@ -17,7 +17,7 @@ export default function ThemeToggle() {
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className="text-3xl cursor-pointer"
         >
-          {theme === 'dark' ? '🌞' : '🌚'}
+          {theme === 'dark' ? '🌛' : '🌞'}
         </button>
     );
 }
