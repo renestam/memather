@@ -32,14 +32,19 @@ const LessonPageClient = () => {
                     </h1>
                     <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>
                     <div className="px-4 sm: p-0">
-                        some text
+                        Very large numbers should be added in chunks.
+                    </div>
+                    <div>
+                        Think in thousands, not digits.
                     </div>
                 </div>
             </div>
 
-            <button onClick={onContinue} className="btn btn-primary">
-                Continue
-            </button>
+            <div className="bg-surface w-full flex justify-center p-5">
+                <button onClick={onContinue} className="btn btn-primary">
+                    Continue
+                </button>
+            </div>
 
             {/* put in middle on larger screens */}
             {/* <div className="hidden sm:block"></div> */}

@@ -3,7 +3,7 @@ import CustomizePage from "./CustomizePage.client"
 import ExercisePage from "./ExercisePage"
 import { ExerciseParam } from "./config";
 
-export default async function PracticePage({ searchParams }: PageSearchParamsProps) {
+const PracticePage = async ({ searchParams }: PageSearchParamsProps) => {
   const params = await searchParams;
 
   const meaningfulParams = Object.values(ExerciseParam);
@@ -12,3 +12,5 @@ export default async function PracticePage({ searchParams }: PageSearchParamsPro
   if (!hasParams) return <CustomizePage />
   return <ExercisePage params={params} />
 }
+
+export default PracticePage;
