@@ -1,6 +1,6 @@
 import { getLessonById, getAllLessonIds } from "@/lib/learnIndex";
 import { notFound } from "next/navigation";
-import LessonStepSwitcher from "./LessonStepSwitcher";
+import LessonPageClient from "./LessonPage.client";
 
 export const runtime = "nodejs";
 
@@ -25,11 +25,9 @@ const LessonPage = async ({
   )).default;
 
   return (
-    <div>
-      <LessonStepSwitcher>
-        <Content />
-      </LessonStepSwitcher>
-    </div>
+    <LessonPageClient>
+      <Content />
+    </LessonPageClient>
   );
 };
 

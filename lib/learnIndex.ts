@@ -10,7 +10,7 @@ export type LessonMeta = {
 };
 
 
-const DIR = path.join(process.cwd(), "lessons"); // <-- top-level lessons folder
+const DIR = path.join(process.cwd(), "lessons"); // top-level lessons folder
 
 type LessonEntry = {
   file: string; // relative path from /lessons
@@ -69,6 +69,30 @@ export function getLessonById(id: string) {
 
 export function getAllLessonIds() {
   return Object.keys(lessons);
+}
+
+export type LessonResult = {
+  id: string;
+  file: string;
+  meta: LessonMeta;
+};
+
+/**
+ * Get all lessons inside a specific folder under the top-level lessons directory.
+ * Accepts values like add, mul, or lessons/add and normalizes path separators.
+ */
+export function getLessonsInFolder(folder: string): LessonResult[] {
+  const normalized = folder.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  const rel = normalized.startsWith("lessons/") ? normalized.slice("lessons/".length) : normalized;
+
+  if (!rel) {
+    // empty - return all lessons
+    return Object.entries(lessons).map(([id, entry]) => ({ id, ...entry }));
+  }
+
+  return Object.entries(lessons)
+    .filter(([, entry]) => entry.file === rel || entry.file.startsWith(rel + "/"))
+    .map(([id, entry]) => ({ id, ...entry }));
 }
 
 // console.log("DIR = ", DIR);
