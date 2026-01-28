@@ -1,7 +1,9 @@
-const ExplanationStep = () => {
+import { ReactNode } from "react";
+
+const ExplanationStep = ({ children }: { children: ReactNode }) => {
     return (
-        <div className="w-40 h-24 bg-muted">
-            component
+        <div className="bg-muted px-7 py-5 rounded-xl">
+            {children}
         </div>
     );
 }

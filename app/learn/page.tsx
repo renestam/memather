@@ -1,35 +1,26 @@
-import LearningPath from "@/app/learn/LearningPath";
 import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
-import { getLessonsInFolder } from "@/lib/learnIndex";
+import { getLessonMetasByCategory } from "@/lib/lessons";
+import LearnPageClient from "./LearnPage.client";
+import { categories, LessonCategory, LessonMetaEntry } from "@/lessons/lessons";
+import Footer from "@/components/Footer";
 
 const LearnPage = async () => {
-  const loaders = getLessonsInFolder("add");
-  console.log(loaders);
-
-  // const steps = await Promise.all(
-  //   loaders.map(async (load) => {
-  //     const mdx = await load();
-  //     return {
-  //       Component: mdx.default,
-  //       meta: mdx.meta,
-  //     };
-  //   })
-  // );
+  const lessonsByCategory = Object.fromEntries(
+    await Promise.all(
+      categories.map(async (category) => [
+        category,
+        await getLessonMetasByCategory(category),
+      ])
+    )
+  ) as Record<LessonCategory, LessonMetaEntry[]>;
 
   return (
-    <>
+    <div className="min-h-dvh flex flex-col justify-between">
       <Navbar />
-      <Section>
-        <div className="flex gap-5">
-          <div>Addition</div>
-          <div>Subtraction</div>
-          <div>Multiplication</div>
-          <div>Division</div>
-        </div>
-        {/* <LearningPath steps={steps} /> */}
-      </Section>
-    </>
+      <LearnPageClient lessonsByCategory={lessonsByCategory} />
+      <Footer />
+    </div>
   );
 };
 
