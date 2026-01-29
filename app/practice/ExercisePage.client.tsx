@@ -4,7 +4,7 @@ import Numpad, { NumpadHandle } from "@/components/Numpad";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import ProgressBar from "./ProgressBar.client";
-import { Problem } from "./ExercisePage";
+import { Problem } from "./config";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {

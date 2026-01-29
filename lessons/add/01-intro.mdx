@@ -1,20 +1,39 @@
 export const meta = {
-    title: `Intro to addition`,
-    description: `This is the description`,
+  title: "Small additions",
+  description: "This is the description",
+  exercises: [
+    { expression: "3+7", answer: 10 },
+    { expression: "2+6", answer: 8 },
+  ],
 };
 
-<ExplanationStep>
-  1 This is important. Read it carefully.
-</ExplanationStep>
+<LessonStep
+  body={[
+    "Addition means putting numbers together.",
+    "When you add two numbers, you find the total amount.",
+  ]}
+/>
 
-<ExplanationStep>
-  2 This is important. Read it carefully.
-</ExplanationStep>
+<LessonStep
+  body={[
+    "For small numbers, start from the bigger number.",
+    "Then count up using the smaller number.",
+  ]}
+/>
 
-<ExplanationStep>
-  3 This is important. Read it carefully.
-</ExplanationStep>
+<LessonStep
+  body={[
+    "Example:",
+    "3 + 6",
+    "Start at 6.",
+    "Count 3 steps: 7, 8, 9.",
+    "The answer is 9.",
+  ]}
+/>
 
-<ExplanationStep>
-  4 This is important. Read it carefully.
-</ExplanationStep>
+<LessonStep
+  body={[
+    "This works for any small addition.",
+    "Always start with the larger number.\nIt saves time.",
+  ]}
+/>

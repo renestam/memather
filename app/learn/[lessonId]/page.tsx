@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import LessonPageClient from "./LessonPage.client";
-import { getLessonById } from "@/lessons/lessons";
+import { getLessonById, LessonMetaEntry } from "@/lessons/lessons";
 
 export const runtime = "nodejs";
 
@@ -20,8 +20,10 @@ const LessonPage = async ({
     `@/lessons/${lesson}.mdx`
   );
 
+  const metaEntry: LessonMetaEntry = { id, meta };
+
   return (
-    <LessonPageClient>
+    <LessonPageClient metaEntry={metaEntry}>
       <Content />
     </LessonPageClient>
   );

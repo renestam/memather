@@ -7,20 +7,19 @@ type Props = {
 
 const StepWrapper = ({ children, currentStep }: Props) => {
   return (
-    <div className="p-10 flex flex-col gap-2">
+    <div>
       {React.Children.toArray(children)
         .filter(
           (child) =>
             React.isValidElement(child) &&
-            // ignore empty fragments or components with no type
-            child.type !== React.Fragment
+            child.type !== React.Fragment // ignore empty fragments or components with no type
         )
         .map((child, index) => (
           <div
             key={index}
-            className={`p-4 rounded transition-colors ${
+            className={
               index === currentStep ? '' : 'hidden'
-            }`}
+            }
           >
             {child}
           </div>

@@ -1,28 +1,32 @@
+import { Problem } from "@/app/practice/config";
+
 export type LessonMeta = {
-  title: string;
-  description: string;
+  title: string,
+  description: string,
+  exercises?: Problem[],
 };
 
 export type LessonMetaEntry = {
-  id: string
+  id: string,
   meta: {
-    title: string
-    description: string
-  }
-}
+    title: string,
+    description: string,
+    exercises?: Problem[],
+  },
+};
 
 export type LessonCategory = 'add' | 'mul' | 'squ';
 export const categories: LessonCategory[] = ['add', 'mul', 'squ'];
 
 export const getCategoryFromPath = (path: string): LessonCategory =>
-  path.split('/')[0] as LessonCategory
+  path.split('/')[0] as LessonCategory;
 
 export const getLessonsByCategory = (category: LessonCategory) =>
   Object.entries(allLessons).filter(([, path]) =>
     getCategoryFromPath(path) === category
-  )
+  );
 
-export const getLessonById = (id: string) => allLessons[id]
+export const getLessonById = (id: string) => allLessons[id];
 
 export const allLessons: Record<string, string> = {
   // ADDITION
@@ -37,4 +41,4 @@ export const allLessons: Record<string, string> = {
 
   // SQUARES
   'wXkdx': 'squ/01-intro',
-}
+};

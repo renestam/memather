@@ -1,9 +1,7 @@
-import ExplanationStep from "@/app/learn/ExplanationStep";
-import ConceptStep from "./app/learn/[lessonId]/ConceptStep";
+import LessonStep from "@/app/learn/[lessonId]/LessonStep";
 
 export function useMDXComponents() {
   return {
-    ExplanationStep,
-    ConceptStep,
+    LessonStep,
   };
 }

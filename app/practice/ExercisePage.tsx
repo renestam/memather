@@ -1,10 +1,5 @@
 import ExercisePageClient from './ExercisePage.client';
-import { ExerciseParam, Operator, symbols } from './config';
-
-export interface Problem {
-  expression: string;
-  answer: number;
-}
+import { ExerciseParam, Operator, Problem, symbols } from './config';
 
 const generateProblems = (
   operator: Operator, 

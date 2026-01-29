@@ -146,7 +146,7 @@
 
   /* buttons */
   .btn {
-    @apply inline-flex items-center justify-center text-xl sm:text-2xl font-semibold px-4 sm:px-6 py-3 sm:py-4 rounded-xl;
+    @apply flex items-center justify-center text-xl sm:text-2xl font-semibold px-4 sm:px-6 py-3 sm:py-4 rounded-xl;
     @apply cursor-pointer transition-colors disabled:opacity-50 disabled:pointer-events-none;
   }
 

@@ -1,3 +1,8 @@
+export interface Problem {
+  expression: string;
+  answer: number;
+}
+
 export enum ExerciseParam {
     OPERATOR = 'a',
     MIN = 'b',
