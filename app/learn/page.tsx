@@ -1,5 +1,4 @@
 import Navbar from "@/components/Navbar";
-import Section from "@/components/Section";
 import { getLessonMetasByCategory } from "@/lib/lessons";
 import LearnPageClient from "./LearnPage.client";
 import { categories, LessonCategory, LessonMetaEntry } from "@/lessons/lessons";

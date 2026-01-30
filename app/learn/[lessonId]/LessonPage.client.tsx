@@ -8,9 +8,9 @@ import { ReactNode, useState } from "react";
 import StepWrapper from "./StepWrapper";
 import { LessonMetaEntry } from "@/lessons/lessons";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
-import Numpad, { NumpadHandle } from "@/components/Numpad";
 import Exercise from "@/components/Exercise";
-import { AnimatePresence, motion } from "framer-motion";
+import TransitionContainer from "@/components/TransitionContainer";
+import Divider from "@/components/Divider";
 
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();
@@ -21,6 +21,14 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
 
     const onContinue = () => {
         setCurrentStep(v => v + 1);
+    }
+
+    const onRepeat = () => {
+        setCurrentStep(0);
+    }
+
+    const onFinish = () => {
+        onExit();
     }
 
     const meta = metaEntry.meta;
@@ -44,51 +52,55 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                     <ProgressBar currentStep={currentStep} stepCount={stepCount} onExit={onExit} />
                 </div>
                 
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={currentStep}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.2, ease: 'easeOut' }}
-                        className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center"
-                    >
-                        <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col text-start justify-center">
-                            {/* title */}
-                            {<h1 className={cn(
-                                "py-3 select-none px-5",
+                <TransitionContainer 
+                    keyName={currentStep} 
+                    className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center" 
+                >
+                    <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex flex-col text-start justify-center">
+                        {/* title */}
+                        {(!isExerciseStep || isFinished) && <div>
+                            <h1 className={cn(
+                                "py-3 select-none px-5 min-[25rem]:px-8",
                                 isFinished 
-                                    ? "text-5xl font-bold items-center text-center" 
+                                    ? "text-4xl sm:text-5xl font-bold items-center text-center" 
                                     : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
                             )}>
                                 {isFinished ? getEncouragingPhrase() : meta.title}
-                            </h1>}
-                            {<div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>}
-                            
-                            {/* content steps */}
-                            {!isExerciseStep && <div className="px-5 flex justify-center">
-                                <StepWrapper currentStep={currentStep}>{contentSteps}</StepWrapper>
-                            </div>}
-                            
-                            {/* button desktop */}
-                            {!isExerciseStep && <div className="flex justify-end w-full px-5">
-                                <button onClick={onContinue} className="hidden sm:block btn btn-primary">
-                                    Continue
-                                </button>
-                            </div>}
+                            </h1>
+                            <Divider />
+                        </div>}
+                        
+                        {/* content steps */}
+                        {!isExerciseStep && <div className="px-5 min-[25rem]:px-8 flex justify-start sm:justify-center">
+                            <StepWrapper currentStep={currentStep}>{contentSteps}</StepWrapper>
+                        </div>}
+                        
+                        {/* button desktop */}
+                        {!isExerciseStep && <div className="flex justify-end w-full px-5">
+                            <button onClick={onContinue} className="hidden sm:block btn btn-primary">
+                                Continue
+                            </button>
+                        </div>}
 
-                            {/* exercise numpad */}
-                            {isExerciseStep && 
-                                <div className="px-4 sm:p-0">
-                                    <Exercise 
-                                        problem={exerciseSteps[currentStep - contentSteps.length]}
-                                        onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))}
-                                    />
-                                </div>
-                            }
+                        {/* exercise numpad */}
+                        {isExerciseStep && !isFinished && <Exercise 
+                            problem={exerciseSteps[currentStep - contentSteps.length]}
+                            onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))}
+                        />}
+
+                        {/* end buttons */}
+                        {isFinished && 
+                        <div className="flex gap-3 justify-center">
+                            <button onClick={onRepeat} className="btn btn-primary">
+                                Repeat Lesson
+                            </button>
+                            <button onClick={onFinish} className="btn btn-secondary">
+                                Finish
+                            </button>
                         </div>
-                    </motion.div>
-                </AnimatePresence>
+                        }
+                    </div>
+                </TransitionContainer>
 
                 {/* button mobile */}
                 {!isExerciseStep && <div className="sm:hidden bg-surface w-full flex justify-center p-5">
@@ -97,8 +109,8 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                     </button>
                 </div>}
 
-                {/* put in middle on larger screens */}
-                <div className="hidden sm:block"></div>
+                {/* put in middle on larger screens and when finished */}
+                <div className={isFinished ? "" : "hidden sm:block"} />
             </div>
         </section>
     );

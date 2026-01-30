@@ -32,20 +32,25 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
 
             <div className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center">
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
-                    <h1 className="text-center py-3 text-5xl font-bold select-none">
-                      {isFinished ? getEncouragingPhrase() : problems[currentStep].expression}
-                    </h1>
-                    <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>
+                    {/* exercise */}
                     {!isFinished && 
-                      <div className="px-4 sm:p-0">
-                        <Exercise 
-                          problem={problems[currentStep]} 
-                          onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))} 
-                        />
-                      </div>
+                      <Exercise 
+                        problem={problems[currentStep]} 
+                        onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))} 
+                      />
                     }
+
+                    {/* end text */}
+                    {isFinished && <div className="w-full">
+                      <h1 className="text-center py-3 text-4xl sm:text-5xl font-bold select-none">
+                        {getEncouragingPhrase()}
+                      </h1>
+                      <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>
+                    </div>}
+
+                    {/* end buttons */}
                     {isFinished && 
-                      <div className="flex gap-5">
+                      <div className="flex gap-3 justify-center">
                         <button onClick={onPlayAgain} className="btn btn-primary">
                           Play Again
                         </button>

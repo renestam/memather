@@ -1,8 +1,8 @@
 import React, { ReactNode } from 'react'
 
 type Props = {
-  children: ReactNode
-  currentStep: number
+  children: ReactNode;
+  currentStep: number;
 }
 
 const StepWrapper = ({ children, currentStep }: Props) => {
@@ -27,6 +27,6 @@ const StepWrapper = ({ children, currentStep }: Props) => {
       }
     </div>
   );
-}
+};
 
-export default StepWrapper
+export default StepWrapper;

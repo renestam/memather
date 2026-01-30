@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
 import { Problem } from "@/app/practice/config";
+import Divider from "./Divider";
 
 interface ExerciseProps {
     problem: Problem;
@@ -37,17 +38,19 @@ const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
     const [answeredIncorrectly, setAnsweredIncorrectly] = useState(false);
 
     return (
-        <div>
-            <h1 className="text-center py-3 text-5xl font-bold select-none">
+        <div className="w-full flex flex-col items-center">
+            <h1 className="text-center py-2 text-5xl font-bold select-none">
                 {problem?.expression}
             </h1>
-            <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div> {/* divider */}
-            <Numpad 
-                ref={numpadRef}
-                onSubmit={onSubmit} 
-                onHint={() => {}}
-                showError={answeredIncorrectly}
-            />
+            <Divider />
+            <div className="px-3">
+                <Numpad 
+                    ref={numpadRef}
+                    onSubmit={onSubmit} 
+                    onHint={() => {}}
+                    showError={answeredIncorrectly}
+                />
+            </div>
         </div>
     );
 };
