@@ -1,6 +1,7 @@
 'use client';
 
-import { Operator, symbols } from "@/app/practice/config";
+import { Operator, Problem, symbols } from "@/app/practice/config";
+import { cn } from "@/lib/utils";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {
@@ -19,15 +20,16 @@ interface Button {
 }
 
 interface NumpadProps {
-    onSubmit?: (value: string) => void;  // Callback for submit button
-    onHint?: () => void;                 // Callback for hint button
+    onSubmit?: (value: string) => void;  // callback for submit button
+    onHint?: () => void;                 // callback for hint button
+    problem?: Problem;
     showError: boolean;
 }
 
 export interface NumpadHandle {
     clear: () => void;
     getValue: () => string;
-}
+};
 
 const BUTTON_SYMBOLS = {
     delete: '⬅️',
@@ -37,7 +39,7 @@ const BUTTON_SYMBOLS = {
 } as const;
 
 const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) => {
-    const { onSubmit, onHint, showError } = props;
+    const { onSubmit, onHint, problem, showError } = props;
 
     const rows: Button[][] = [
         [
@@ -101,7 +103,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
     };
 
     const submit = () => {
-        if (!answer) return;
+        if (!answer) return; 
         onSubmit?.(answer);
     };
 
@@ -120,10 +122,11 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
     };
 
     const getInputClass = () => {
-        let className = 'w-full border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 focus:outline-none focus:border-primary ';
+        let className = `w-full border-4 border-primary bg-muted text-4xl placeholder:font-semibold placeholder:text-2xl 
+            text-onprimary font-bold rounded-2xl aspect-4/1 pl-4 focus:outline-none focus:border-primary `;
         if (showError) className += '!bg-error-2 !border-error';
         return className;
-    }
+    };
 
     return (
         <div className="max-w-sm w-full flex flex-col gap-3">
@@ -150,9 +153,16 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
                         key={idx}
                         className={getButtonClass(button)}
                         onClick={() => handleButtonClick(button)}
-                        disabled={button.type === ButtonType.EMPTY || (button.type === ButtonType.SUBMIT && !answer.length)}
+                        disabled={
+                            button.type == ButtonType.EMPTY || 
+                            (button.type == ButtonType.SUBMIT && !answer.length) ||
+                            (button.type == ButtonType.HINT && true)
+                        }
                     >
-                        <div className="text-center text-xl min-[15rem]:text-2xl min-[20rem]:text-3xl sm:text-4xl text-onprimary font-bold">
+                        <div className={cn(
+                            "text-center text-xl min-[15rem]:text-2xl min-[20rem]:text-3xl sm:text-4xl", 
+                            "text-onprimary font-bold"
+                        )}>
                             {button.label}
                         </div>
                     </button>

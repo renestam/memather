@@ -29,7 +29,7 @@ const InputField = ({ title, placeholder, value, onChange }: InputFieldProps) =>
             />
         </div>
     );
-}
+};
 
 const CustomizePage = () => {
     const router = useRouter();

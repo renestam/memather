@@ -1,50 +1,27 @@
 'use client';
 
-import Numpad, { NumpadHandle } from "@/components/Numpad";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import ProgressBar from "./ProgressBar.client";
 import { Problem } from "./config";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
+import Exercise from "@/components/Exercise";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();
 
   const onExit = () => {
       router.replace('/practice');
-  }
+  };
 
   const onPlayAgain = () => {
     setCurrentStep(0);
     router.refresh();
-  }
-
-  const numpadRef = useRef<NumpadHandle>(null);
-
-  const onSubmit = (answer: string) => {
-    let isCorrect = true;
-    try {
-      const answerValue = Number(answer.trim().replace(',', '.'));
-      if (answerValue != problems[currentStep].answer) isCorrect = false;
-    } catch {
-      isCorrect = false;
-    }
-
-    if (isCorrect) {
-      setAnsweredIncorrectly(false);
-      setCurrentStep(prev => Math.min(prev + 1, stepCount)); // increment step
-      numpadRef.current?.clear(); // clear after submit
-    } else {
-      setAnsweredIncorrectly(true);
-    }
-  }
-  
+  };
 
   const stepCount = problems.length;
   const [currentStep, setCurrentStep] = useState(0);
   const isFinished = currentStep == stepCount;
-
-  const [answeredIncorrectly, setAnsweredIncorrectly] = useState(false);
 
   return (
     <section className="flex justify-center lg:px-10">
@@ -61,12 +38,10 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
                     <div className="bg-surface sm:bg-surface-2 h-1 w-full"></div>
                     {!isFinished && 
                       <div className="px-4 sm:p-0">
-                          <Numpad 
-                            ref={numpadRef}
-                            onSubmit={onSubmit} 
-                            onHint={() => {}}
-                            showError={answeredIncorrectly}
-                          />
+                        <Exercise 
+                          problem={problems[currentStep]} 
+                          onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))} 
+                        />
                       </div>
                     }
                     {isFinished && 
@@ -86,7 +61,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
             <div className={isFinished ? '' : 'hidden sm:block'}></div>
         </div>
     </section>
-  )
+  );
 }
 
 export default ExercisePageClient;
