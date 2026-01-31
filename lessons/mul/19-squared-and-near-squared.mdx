@@ -1,0 +1,33 @@
+export const meta = {
+  title: "Squared & near-squared numbers",
+  description: "Multiply numbers that are the same or almost the same efficiently.",
+  exercises: [
+    { expression: "48²", answer: 2304 },
+    { expression: "52×48", answer: 2496 },
+    { expression: "49²", answer: 2401 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Numbers close to each other or the same can use special tricks.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 48² → (50−2)² → 2500 − 200 + 4 = 2304",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 52×48 → (50+2)(50−2) = 50²−2² = 2500−4=2496",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Use these patterns to multiply mentally faster.",
+  ]}
+/>

@@ -1,0 +1,31 @@
+export const meta = {
+  title: "Numbers near powers of 10",
+  description: "Multiply numbers near 1000, 10000, etc.",
+  exercises: [
+    { expression: "997×1003", answer: 1000000 },
+    { expression: "1004×996", answer: 1000000 },
+    { expression: "1098×1102", answer: 1210000 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Identify the base power of 10.",
+    "Example: 997×1003 → base 1000",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Subtract each number from base: 1000−997=3, 1003−1000=3",
+    "Left part: 1000 + (−3)+3 = 1000",
+    "Right part: 3×3=9 → pad zeros → 1000000",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This is the generalized base method.",
+    "It scales to larger powers of 10 effortlessly.",
+  ]}
+/>

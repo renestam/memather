@@ -12,12 +12,12 @@ const LessonPage = async ({
   params = await params;
 
   const id = params.lessonId;
-  const lesson = getLessonById(id);
+  const lessonPath = getLessonById(id);
 
-  if (!lesson) notFound();
+  if (!lessonPath) notFound();
 
   const { default: Content, meta } = await import(
-    `@/lessons/${lesson}.mdx`
+    `@/lessons/${lessonPath}.mdx`
   );
 
   const metaEntry: LessonMetaEntry = { id, meta };

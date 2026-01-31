@@ -1,0 +1,31 @@
+export const meta = {
+  title: "Numbers near 100",
+  description: "Multiply numbers close to 100 efficiently.",
+  exercises: [
+    { expression: "98×97", answer: 9506 },
+    { expression: "103×96", answer: 9888 },
+    { expression: "99×95", answer: 9405 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Subtract each number from 100 and use the base method.",
+    "Example: 98×97 → differences: 100−98=2, 100−97=3",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Subtract cross: 98−3=95 or 97−2=95 → left part",
+    "Multiply differences: 2×3=6 → right part",
+    "Result: 9506",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This trick works for numbers near any power of 10.",
+    "Practice with multiple examples.",
+  ]}
+/>

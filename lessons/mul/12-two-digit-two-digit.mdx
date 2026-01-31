@@ -1,0 +1,36 @@
+export const meta = {
+  title: "Two-digit × Two-digit",
+  description: "Multiply two-digit numbers using splitting.",
+  exercises: [
+    { expression: "12×14", answer: 168 },
+    { expression: "15×16", answer: 240 },
+    { expression: "13×17", answer: 221 },
+    { expression: "11×15", answer: 165 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Split both numbers into tens and ones.",
+    "Then multiply each part.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 12 × 14 → (10+2) × (10+4) → 100 + 40 + 20 + 8 = 168",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Combine each partial result step by step.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This method works well for smaller two-digit numbers.",
+    "Practice carefully.",
+  ]}
+/>

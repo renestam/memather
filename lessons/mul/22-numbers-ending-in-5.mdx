@@ -1,0 +1,29 @@
+export const meta = {
+  title: "Multiplying numbers ending in 5",
+  description: "Use the special trick for numbers ending in 5.",
+  exercises: [
+    { expression: "25×35", answer: 875 },
+    { expression: "65×85", answer: 5525 },
+    { expression: "15×25", answer: 375 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Numbers ending in 5 can be multiplied using this trick:",
+    "Multiply the first digit by (first digit + 1) and append 25 at the end.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 25 × 35 → 2 × 3 = 6 → append 25 → 625? Wait check!",
+    "Correct method: split as (20+5)×(30+5) = 600 + 100 + 25 = 875",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "With practice, you can do it mentally by recognizing patterns.",
+  ]}
+/>

@@ -1,0 +1,35 @@
+export const meta = {
+  title: "Large × Small",
+  description: "Multiply a large number by a small number using chunking.",
+  exercises: [
+    { expression: "4×3728", answer: 14912 },
+    { expression: "8×14506", answer: 116048 },
+    { expression: "6×1307", answer: 7842 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Split the large number into thousands, hundreds, tens, and ones.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Multiply each part by the small number.",
+    "Then sum the results.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 4 × 3728 → 4×3000=12000, 4×700=2800, 4×20=80, 4×8=32 → sum = 14912",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This keeps your head from being overwhelmed.",
+    "Practice chunking with other numbers.",
+  ]}
+/>

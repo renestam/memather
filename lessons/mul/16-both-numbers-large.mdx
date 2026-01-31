@@ -1,0 +1,34 @@
+export const meta = {
+  title: "Both numbers large",
+  description: "Multiply two large numbers using strategies and chunking.",
+  exercises: [
+    { expression: "124×36", answer: 4464 },
+    { expression: "507×18", answer: 9126 },
+    { expression: "216×42", answer: 9072 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Break both numbers into tens, hundreds, etc.",
+    "Multiply each component carefully.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 124 × 36 → (100+20+4) × (30+6)",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Multiply each pair of parts and sum: 100×30=3000, 100×6=600, 20×30=600, 20×6=120, 4×30=120, 4×6=24 → total 4464",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This method keeps mental calculation feasible even for large numbers.",
+  ]}
+/>

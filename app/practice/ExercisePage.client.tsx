@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ProgressBar from "./ProgressBar.client";
-import { Problem } from "./config";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import Exercise from "@/components/Exercise";
+import { Problem } from "@/types/problem";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();

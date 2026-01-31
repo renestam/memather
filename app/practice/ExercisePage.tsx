@@ -1,5 +1,6 @@
+import { Problem } from '@/types/problem';
 import ExercisePageClient from './ExercisePage.client';
-import { ExerciseParam, Operator, Problem, symbols } from './config';
+import { ExerciseParam, Operator, symbols } from './config';
 
 const generateProblems = (
   operator: Operator, 

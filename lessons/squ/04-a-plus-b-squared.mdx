@@ -1,0 +1,28 @@
+export const meta = {
+  title: "Using (a+b)² formula",
+  description: "Square numbers mentally using (a+b)² = a² + 2ab + b².",
+  exercises: [
+    { expression: "13²", answer: 169 },
+    { expression: "17²", answer: 289 },
+    { expression: "24²", answer: 576 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Break numbers into tens and ones.",
+    "Example: 24² → (20+4)²",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Apply the formula: 20² + 2×20×4 + 4² = 400 + 160 + 16 = 576",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This technique works for any number that can be split mentally.",
+  ]}
+/>

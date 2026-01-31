@@ -1,0 +1,31 @@
+export const meta = {
+  title: "Cross multiplication",
+  description: "Multiply two-digit numbers using the cross multiplication method.",
+  exercises: [
+    { expression: "25×69", answer: 1725 },
+    { expression: "34×47", answer: 1598 },
+    { expression: "12×36", answer: 432 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Split each number into tens and ones.",
+    "Example: 25 × 69 → (20+5) × (60+9)",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Multiply tens: 20 × 60 = 1200",
+    "Multiply outer cross: 20×9 + 5×60 = 180 + 300 = 480",
+    "Multiply ones: 5 × 9 = 45",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Add them together: 1200 + 480 + 45 = 1725",
+    "This is cross multiplication.",
+  ]}
+/>

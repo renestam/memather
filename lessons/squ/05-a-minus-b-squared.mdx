@@ -1,0 +1,27 @@
+export const meta = {
+  title: "Using (a−b)² formula",
+  description: "Square numbers below a base using (a−b)² = a² − 2ab + b².",
+  exercises: [
+    { expression: "98²", answer: 9604 },
+    { expression: "97²", answer: 9409 },
+    { expression: "93²", answer: 8649 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Example: 98² → (100−2)² = 100² − 2×100×2 + 2² = 10000 − 400 + 4 = 9604",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Similarly, 97² → (100−3)² = 10000 − 600 + 9 = 9409",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This trick is extremely fast for numbers near 100, 50, 1000, etc.",
+  ]}
+/>

@@ -1,0 +1,29 @@
+export const meta = {
+  title: "Numbers ending in 5",
+  description: "Square numbers ending in 5 using the n(n+1)25 trick.",
+  exercises: [
+    { expression: "25²", answer: 625 },
+    { expression: "35²", answer: 1225 },
+    { expression: "65²", answer: 4225 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Split the number: 25 → 2 and 5",
+    "Multiply the first part by (first+1): 2×3=6",
+    "Append 25 → 625",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 35² → 3×4=12 → append 25 → 1225",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This is a fast mental trick for all numbers ending in 5.",
+  ]}
+/>

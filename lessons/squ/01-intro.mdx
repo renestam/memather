@@ -1,9 +1,29 @@
 export const meta = {
-    title: `Intro to Squares`,
-    description: `Learn what squares are and why they're useful.`,
+  title: "What is a square",
+  description: "Understand what it means to square a number.",
+  exercises: [
+    { expression: "2²", answer: 4 },
+    { expression: "3²", answer: 9 },
+    { expression: "4²", answer: 16 },
+  ],
 };
 
-<ExplanationStep>
-This is important. Read it carefully.
-</ExplanationStep>
+<LessonStep
+  body={[
+    "A square is a number multiplied by itself.",
+    "Example: 5² means 5 × 5 = 25",
+  ]}
+/>
 
+<LessonStep
+  body={[
+    "Squares are used in area calculations, patterns, and many mental math tricks.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Try to visualize squares as a square grid of dots.",
+    "It makes the concept concrete.",
+  ]}
+/>

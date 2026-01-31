@@ -1,0 +1,35 @@
+export const meta = {
+  title: "Near tens",
+  description: "Multiply numbers near 10, 20, 30, etc., efficiently.",
+  exercises: [
+    { expression: "19×21", answer: 399 },
+    { expression: "29×31", answer: 899 },
+    { expression: "18×22", answer: 396 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Look for numbers close to a round number (10, 20, 100).",
+    "Multiply the base then adjust by the difference.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 19 × 21 → (20 − 1) × (20 + 1) = 400 − 1 = 399",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This is called the difference of squares trick.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Use this for numbers just below or above tens.",
+    "Practice with examples.",
+  ]}
+/>

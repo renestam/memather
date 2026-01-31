@@ -1,0 +1,32 @@
+export const meta = {
+  title: "Cross multiplication with carry",
+  description: "Manage carries in cross multiplication for accurate results.",
+  exercises: [
+    { expression: "47×68", answer: 3196 },
+    { expression: "59×76", answer: 4484 },
+    { expression: "86×73", answer: 6278 },
+  ],
+};
+
+<LessonStep
+  body={[
+    "Sometimes the middle term sums over 100.",
+    "Carry the hundreds to the next slot.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 47 × 68 → (40+7)×(60+8)",
+    "Tens × tens: 40×60 = 2400",
+    "Cross: 40×8 + 7×60 = 320 + 420 = 740",
+    "Ones: 7×8 = 56",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Add: 2400 + 740 = 3140 → + 56 = 3196",
+    "Always keep track of the carry from each step.",
+  ]}
+/>
