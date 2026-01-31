@@ -14,7 +14,7 @@ const TransitionContainer = ({ children, keyName, className }: TransitionContain
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
                 className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center"
             >
                 <div className={className}>

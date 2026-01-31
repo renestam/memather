@@ -6,6 +6,7 @@ import ProgressBar from "./ProgressBar.client";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import Exercise from "@/components/Exercise";
 import { Problem } from "@/types/problem";
+import TransitionContainer from "@/components/TransitionContainer";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();
@@ -30,7 +31,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
                 <ProgressBar currentStep={currentStep} stepCount={stepCount} onExit={onExit} />
             </div>
 
-            <div className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center">
+            <TransitionContainer keyName={isFinished} className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center">
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
                     {/* exercise */}
                     {!isFinished && 
@@ -60,7 +61,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
                       </div>
                     }
                 </div>
-            </div>
+            </TransitionContainer>
 
             {/* center content */}
             <div className={isFinished ? '' : 'hidden sm:block'}></div>

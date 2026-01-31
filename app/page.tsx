@@ -48,10 +48,10 @@ const HomePage = () => {
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
 
-          <Card title="Learn 📝">
-            <p className="pb-3 text-md text-onsurface">
-              Learn how to quickly do real-world calculations, going from the basics, all the way to the top.
-            </p>
+          <Card 
+            title="Learn 📝" 
+            description="Learn how to quickly do real-world calculations, going from the basics, all the way to the top."
+          >
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
               <Link href="/learn" className={cardLinkClasses}>
                 <h3 className="text-xl text-center text-onmuted">All Courses</h3>
@@ -64,10 +64,10 @@ const HomePage = () => {
             </div>
           </Card>
 
-          <Card title="Practice 🏋️">
-            <p className="pb-3 text-md text-onsurface">
-              Sharpen those skills of yours by practicing different methods and scenarios.
-            </p>
+          <Card 
+            title="Practice 🏋️"
+            description="Sharpen those skills of yours by practicing different methods and scenarios."
+          >
             <div className="grid grid-cols-2 gap-2.5">
               {practiceLinks.map((link, idx) => 
                 <Link key={idx} href={link.path} className={practiceLinkClasses}>
@@ -79,10 +79,10 @@ const HomePage = () => {
             </div>
           </Card>
 
-          <Card title="Battles ⚔️">
-            <p className="pb-3 text-md text-onsurface">
-              Put your skills to the test by going head to head against real people around the globe.
-            </p>
+          <Card 
+            title="Battles ⚔️"
+            description="Put your skills to the test by going head to head against real people around the globe."
+          >
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
               <Link href="/battle" className={cardLinkClasses}>
                 <h3 className="text-xl text-onmuted ">Survival</h3>

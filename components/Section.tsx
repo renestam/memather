@@ -1,16 +1,21 @@
+'use client';
+
+import TransitionContainer from "./TransitionContainer";
+
 type SectionProps = {
   className?: string;
+  transitionKey?: any;
   children: React.ReactNode;
 };
 
-const Section = ({ className = "", children }: SectionProps) => {
+const Section = ({ className = "", transitionKey, children }: SectionProps) => {
   return (
     <section className="flex justify-center px-4 py-6 sm:px-10 sm:py-12">
-      <div className="max-w-5xl w-full">
-        <div className={className}>
-          {children}
-        </div>
-      </div>
+      <TransitionContainer keyName={transitionKey} className="max-w-5xl w-full">
+          <div className={className}>
+            {children}
+          </div>
+      </TransitionContainer>
     </section>
   );
 };

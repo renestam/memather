@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
-import Divider from "./Divider";
 import { Problem } from "@/types/problem";
 
 interface ExerciseProps {
@@ -42,7 +41,7 @@ const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
             <h1 className="text-center py-2 text-5xl font-bold select-none">
                 {problem?.expression}
             </h1>
-            <Divider />
+            <div className="divider-2" />
             <div className="px-3">
                 <Numpad 
                     ref={numpadRef}

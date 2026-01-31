@@ -12,11 +12,11 @@ type Props = {
 }
 
 const LearnPageClient = ({ lessonsByCategory }: Props) => {
-  const [selectedCategory, setCategory] = useState<LessonCategory>('add')
+  const [category, setCategory] = useState<LessonCategory>('add')
 
-  const lessons = lessonsByCategory[selectedCategory]
+  const lessons = lessonsByCategory[category]
 
-  const selectedLessonId = 'as73w';
+  const selectedLessonId = lessons[0].id;
 
   const getCategoryName = (cat: LessonCategory, fullName: boolean): string => {
     switch (cat) {
@@ -34,7 +34,7 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={selectedCategory}
+        key={category}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -44,45 +44,54 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
           <h1>Lesson paths</h1>
 
           {/* tabs */}
-          <div className="flex gap-3 mb-7">
-            {(Object.keys(lessonsByCategory) as LessonCategory[]).map((category) => (
+          <div className="flex gap-3 mb-6">
+            {(Object.keys(lessonsByCategory) as LessonCategory[]).map((cat) => (
                 <button
-                    key={category}
-                    onClick={() => setCategory(category)}
+                    key={cat}
+                    onClick={() => setCategory(cat)}
                     className={cn(
-                      'btn py-2',
-                      selectedCategory == category ? 'btn-primary text-2xl!' : 'btn-secondary', 
-                      category == 'squ' ? 'text-4xl' : 'text-5xl',
-                      category != 'squ' && selectedCategory != category ? 'pb-4' : ''
+                      'btn p-0 h-18',
+                      category == cat ? 'btn-primary text-xl min-[25rem]:text-2xl px-5 w-[calc(50%-.3rem)]' : 'btn-secondary w-[calc(25%-.6rem)]', 
+                      category != cat && cat == 'add' && 'text-[4rem] pb-3',
+                      category != cat && cat == 'mul' && 'text-[3.45rem] pb-2',
+                      category != cat && cat == 'squ' && 'text-[2.6rem] pb-1.5 pl-2',
                     )}
                 >
-                {getCategoryName(category, selectedCategory === category)}
+                {getCategoryName(cat, category === cat)}
                 </button>
             ))}
           </div>
 
           {/* lesson list */}
-          <div className="grid grid-cols-1 gap-3">
-            {lessons.map(({ id, meta }) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 justify-between gap-3">
+            {lessons.map(({ id, meta }, idx) => (
                 <a 
                   key={id} 
                   href={`/learn/${id}`} 
                   className={cn(
-                    'rounded-xl px-7 py-6 border-2',
+                    'rounded-xl px-7 py-6 border-2 flex justify-between items-center gap-10',
                     id == selectedLessonId 
                       ? 'border-primary bg-muted hover:bg-primary' 
                       : 'border-muted-3 bg-surface hover:bg-muted',
                   )}
                 >
-                    <h3 className={id == selectedLessonId ? 'text-onprimary' : 'text-onsurface'}>
-                      {meta.title}
+                  <div>
+                    <h3 className={cn(
+                      'pb-2',
+                      id == selectedLessonId ? 'text-onprimary' : 'text-onsurface',
+                    )}>
+                      {`${idx + 1}. ${meta.title}`}
                     </h3>
                     <p className={id == selectedLessonId ? 'text-onprimary' : 'text-onsurface'}>
                       {meta.description}
                     </p>
+                  </div>
+
+                  {selectedLessonId == id && <div className="text-3xl">👈</div>}
                 </a>
             ))}
           </div>
+          
         </Section>
       </motion.div>
     </AnimatePresence>

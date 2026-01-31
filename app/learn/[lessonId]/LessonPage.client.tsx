@@ -10,25 +10,34 @@ import { LessonMetaEntry } from "@/lessons/lessons";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
-import Divider from "@/components/Divider";
 
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();
 
     const onExit = () => {
-        router.back();
+        router.push('/learn');
     }
 
     const onContinue = () => {
         setCurrentStep(v => v + 1);
     }
 
-    const onRepeat = () => {
+    const onRepeatLesson = () => {
         setCurrentStep(0);
     }
 
-    const onFinish = () => {
+    const onFinishLesson = async () => {
+        await saveLessonProgress();
         onExit();
+    }
+
+    const onNextLesson = async () => {
+        await saveLessonProgress();
+        router.push('/learn');
+    }
+
+    const saveLessonProgress = async () => {
+        // *** save lesson progress to db ***
     }
 
     const meta = metaEntry.meta;
@@ -67,7 +76,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                             )}>
                                 {isFinished ? getEncouragingPhrase() : meta.title}
                             </h1>
-                            <Divider />
+                            <div className="divider-2" />
                         </div>}
                         
                         {/* content steps */}
@@ -90,12 +99,15 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
 
                         {/* end buttons */}
                         {isFinished && 
-                        <div className="flex gap-3 justify-center">
-                            <button onClick={onRepeat} className="btn btn-primary">
-                                Repeat Lesson
+                        <div className="flex gap-3 justify-center flex-wrap px-3">
+                            <button onClick={onNextLesson} className="btn btn-primary">
+                                Next Lesson
                             </button>
-                            <button onClick={onFinish} className="btn btn-secondary">
-                                Finish
+                            <button onClick={onFinishLesson} className="btn btn-secondary">
+                                Go Back
+                            </button>
+                            <button onClick={onRepeatLesson} className="btn btn-secondary">
+                                Repeat
                             </button>
                         </div>
                         }

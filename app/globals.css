@@ -103,9 +103,9 @@
     font-family: system-ui, sans-serif;
     @apply bg-bg text-onbg;
   }
-
+ 
   h1 {
-    @apply text-3xl font-semibold text-onbg pb-5 sm:pb-8 pt-6;
+    @apply text-3xl font-semibold text-onbg pb-5 sm:pb-8 pt-6;  
   }
 
   h2 {
@@ -162,28 +162,19 @@
     @apply bg-accent text-onaccent hover:opacity-90;
   }
 
-  /* inputs */
+  /* other */
   .input {
     @apply w-full rounded-xl border border-border bg-bg px-3 py-2 text-onbg placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary;
   }
 
-  /* cards */
-  .card {
-    @apply bg-surface text-onsurface border border-border rounded-2xl p-4;
+  .divider {
+    @apply bg-surface-2 h-1 w-full my-4;
   }
 
-  /* badges */
-  .badge {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  .divider-2 {
+    @apply h-1 w-full my-4 bg-surface sm:bg-surface-2;
   }
-
-  .badge-primary {
-    @apply bg-primary text-onprimary;
-  }
-
-  .badge-accent {
-    @apply bg-accent text-onaccent;
-  }
+  
 }
 
 /* UTILITIES */
