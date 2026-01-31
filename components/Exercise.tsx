@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
-import { Problem } from "@/app/practice/config";
 import Divider from "./Divider";
+import { Problem } from "@/types/problem";
 
 interface ExerciseProps {
     problem: Problem;

@@ -1,7 +1,8 @@
 'use client';
 
-import { Operator, Problem, symbols } from "@/app/practice/config";
+import { Operator, symbols } from "@/app/practice/config";
 import { cn } from "@/lib/utils";
+import { Problem } from "@/types/problem";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {
