@@ -1,7 +1,7 @@
 'use client';
 
 import { Operator, symbols } from "@/app/practice/config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/className";
 import { Problem } from "@/types/problem";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 

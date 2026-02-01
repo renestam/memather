@@ -4,31 +4,43 @@ import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
 import Link from "next/link";
 
-const Users = () => {
-  return <div className="min-h-dvh flex flex-col justify-between">
-        <Navbar />
+const BattleHomePage = () => {
+  return (
+    <div className="min-h-dvh flex flex-col justify-between">
+      {/* seo/search result text */}
+      <div className="hidden">Put your math skills to the test with MeMather! Choose between two different modes, Survival and Quickfire, and battle against fellow Mathers around the globe!</div>
 
-        <Section>
-            <h1 className="pl-3.5 md:pl-1 pb-4 sm:pb-6">Battles</h1>
-            <Card 
-              title="Battles ⚔️"
-              description="Put your skills to the test by going head to head against real people around the globe."
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <Link href="/battle" className="bg-muted hover:bg-primary border-2 border-primary text-onmuted rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
-                  <h3 className="text-xl text-onmuted ">Survival</h3>
-                  <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
-                </Link>
-                <Link href="/battle" className="bg-muted hover:bg-primary border-2 border-primary text-onmuted rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center">
-                  <h3 className="text-xl text-onmuted">Quickfire</h3>
-                  <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
-                </Link>
-              </div>
-            </Card>
-        </Section>
+      <Navbar />
 
-        <Footer />
-    </div>;
+      <Section>
+        <h1 className="pl-3.5 md:pl-1">Choose your battle!</h1>
+
+        <div className='w-full flex flex-col items-start md:grid md:grid-cols-2 gap-5'>
+
+          <Card 
+            title="Survival" 
+            description="The person who gets the most questions right in 2 minutes wins. But beware! If you get 3 wrong answers you won't get any more questions."
+          >
+            <Link href="/battle" className="card card-primary">
+              <h3 className="text-xl text-center text-onmuted">Play Survival!</h3>
+            </Link>
+          </Card>
+
+          <Card 
+            title="Quickfire"
+            description="First person to answer correctly gets a point. If you answer incorrectly there's a 3 second cooldown before you can try again. The one with the highest score after 15 rounds is victorious."
+          >
+            <Link href="/battle" className="card card-primary">
+              <h3 className="text-xl text-onmuted ">Play Quickfire!</h3>
+            </Link>
+          </Card>
+
+        </div>
+      </Section>
+
+      <Footer />
+    </div>
+  );
 }
 
-export default Users;
+export default BattleHomePage;

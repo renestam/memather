@@ -11,11 +11,11 @@ const TransitionContainer = ({ children, keyName, className }: TransitionContain
         <AnimatePresence mode="wait">
             <motion.div
                 key={keyName}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center"
+                exit={{ opacity: 0, y: 0 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className="sm:max-w-5xl w-full flex items-center"
             >
                 <div className={className}>
                     {children}

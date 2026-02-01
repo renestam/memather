@@ -1,5 +1,3 @@
-'use client';
-
 interface ProgressBarProps {
   currentStep: number;
   stepCount: number;
@@ -25,7 +23,7 @@ const ProgressBar = ({ currentStep, stepCount, onExit }: ProgressBarProps) => {
 
       <div className="w-full h-4.5 bg-muted-2 rounded-full overflow-hidden">
         <div
-          className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+          className="h-full min-w-4.5 rounded-full bg-primary transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>

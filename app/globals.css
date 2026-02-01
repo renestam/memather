@@ -32,25 +32,25 @@
 /* LIGHT THEME */
 .light {
   --bg: #eaebf3;
-  --on-bg: #0d0d0e;
+  --on-bg: #2e2e2e;
 
-  --primary: #127124;
+  --primary: #28993d;
   --on-primary: #ffffff;
 
-  --secondary: #048a83;
+  --secondary: #76b8b5;
   --on-secondary: #ffffff;
 
   --accent: #e6e81e;
   --on-accent: #1f2937;
 
   --surface: #ffffff;
-  --on-surface: #111827;
+  --on-surface: #444444; 
   --surface-2: #d3d4db;
-  --on-surface-2: #111827;
+  --on-surface-2: #353535;  
 
-  --muted: #549f4c;
-  --muted-2: #6f9f62;
-  --muted-3: #769f6a;
+  --muted: #6fa869;
+  --muted-2: #869e80;
+  --muted-3: #94aa8e;
   --onmuted: #ffffff;
 
   --error: #a90e15;
@@ -151,7 +151,7 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-onprimary hover:opacity-90;
+    @apply bg-primary text-onprimary; 
   }
 
   .btn-secondary {
@@ -160,6 +160,23 @@
 
   .btn-accent {
     @apply bg-accent text-onaccent hover:opacity-90;
+  }
+
+  /* cards */
+  .card {
+    @apply border-2 rounded-lg px-3 sm:px-4.5 py-3 flex flex-col justify-center items-center;
+  }
+
+  .card-primary {
+    @apply bg-muted hover:bg-primary border-primary text-onmuted hover:text-onprimary;
+  }
+
+  .card-surface {
+    @apply bg-surface hover:bg-muted border-muted-3 hover:border-muted text-onsurface hover:text-onmuted;
+  }
+
+  .card-muted {
+    @apply bg-muted-2 hover:bg-muted border-muted hover:border-muted text-onmuted;
   }
 
   /* other */

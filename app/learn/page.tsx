@@ -16,6 +16,7 @@ const LearnPage = async () => {
 
   return (
     <div className="min-h-dvh flex flex-col justify-between">
+      <div className="hidden">Learn mental math with MeMather! Learn new concepts step by step with tons of lessons, learning theory and practicing real problems.</div>
       <Navbar />
       <LearnPageClient lessonsByCategory={lessonsByCategory} />
       <Footer />

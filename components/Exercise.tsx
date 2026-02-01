@@ -38,7 +38,7 @@ const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
 
     return (
         <div className="w-full flex flex-col items-center">
-            <h1 className="text-center py-2 text-5xl font-bold select-none">
+            <h1 className="text-center py-2 text-5xl text-onbg sm:text-onsurface font-bold select-none">
                 {problem?.expression}
             </h1>
             <div className="divider-2" />

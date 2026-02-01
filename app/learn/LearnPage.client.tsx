@@ -4,7 +4,7 @@ import Section from '@/components/Section'
 import { LessonCategory, LessonMetaEntry } from '@/lessons/lessons'
 import { useState } from 'react'
 import { Operator, operatorLabels } from '../practice/config'
-import { cn } from '@/lib/utils'
+import { cn } from '@/utils/className'
 import { motion, AnimatePresence } from 'framer-motion'
 
 type Props = {
@@ -69,10 +69,8 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
                   key={id} 
                   href={`/learn/${id}`} 
                   className={cn(
-                    'rounded-xl px-7 py-6 border-2 flex justify-between items-center gap-10',
-                    id == selectedLessonId 
-                      ? 'border-primary bg-muted hover:bg-primary' 
-                      : 'border-muted-3 bg-surface hover:bg-muted',
+                    'card rounded-xl! hover:*:*:text-onmuted px-7 py-6 border-2 flex-row justify-between items-center gap-10',
+                    id == selectedLessonId ? 'card-primary' : 'card-surface',
                   )}
                 >
                   <div>
@@ -82,7 +80,9 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
                     )}>
                       {`${idx + 1}. ${meta.title}`}
                     </h3>
-                    <p className={id == selectedLessonId ? 'text-onprimary' : 'text-onsurface'}>
+                    <p 
+                      className={id == selectedLessonId ? 'text-onprimary' : 'text-onsurface'}
+                    >
                       {meta.description}
                     </p>
                   </div>

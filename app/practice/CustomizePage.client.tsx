@@ -7,7 +7,7 @@ import { ExerciseParam, Operator, operatorLabels } from "./config";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
 import Footer from "@/components/Footer";
-import TransitionContainer from "@/components/TransitionContainer";
+import { generateRandomPractice } from "@/lib/randomPractice";
 
 interface InputFieldProps {
     title: string;
@@ -19,13 +19,13 @@ interface InputFieldProps {
 const InputField = ({ title, placeholder, value, onChange }: InputFieldProps) => {
     return (
         <div className="">
-            <label className="block text-md pb-2 pl-0.5 sm:pl-1 text-lg">{title}</label>
+            <label className="block text-md pb-1 pl-0.5 sm:pl-1 text-lg">{title}</label>
             <input
                 type="number"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
-                className="bg-muted-2 border-muted border-2 px-3 py-2 w-full rounded-xl min-h-15 text-2xl text-onmuted font-semibold placeholder:text-lg"
+                className="card card-muted px-3 py-2 w-full min-h-15 text-2xl font-semibold placeholder:text-lg"
                 inputMode="numeric"
             />
         </div>
@@ -52,31 +52,29 @@ const CustomizePage = () => {
     };
 
     const shuffleOptions = () => {
-        const randomMin = Math.floor(Math.random() * 50) + 1;
-        const randomMax = Math.floor(Math.random() * 50) + randomMin + 1;
-        const randomCount = Math.floor(Math.random() * 30) + 5;
-        const randomOperator = Object.values(Operator)[Math.floor(Math.random() * Object.values(Operator).length)];
+        const random = generateRandomPractice();
 
-        setMinValue(randomMin.toString());
-        setMaxValue(randomMax.toString());
-        setExerciseCountValue(randomCount.toString());
-        setChosenOperator(randomOperator);
+        setMinValue(random.min);
+        setMaxValue(random.max);
+        setExerciseCountValue(random.count);
+        setChosenOperator(random.operator);
     }
 
     return <div className="min-h-dvh flex flex-col justify-between">
+        <div className="hidden">Customize your mental math practice with MeMather! Choose from different modes and settings and get right into practicing. All progress is saved on your profile.</div>
         <Navbar />
         <Section>
-            <h1 className="pl-3.5 md:pl-1 pb-4 sm:pb-6">Customized practice</h1>
+            <h1 className="pl-3.5 md:pl-1">Customized practice</h1>
             <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 w-full items-stretch lg:items-start">
 
                 {/* OPERATORS */}
                 <Card title="Operations">
-                    <div className="grid grid-cols-1 min-[17rem]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 min-[17rem]:grid-cols-2 min-[22rem]:grid-cols-3 lg:grid-cols-2 gap-2">
                         {Object.values(Operator).map((operator, idx) => (
                             <button 
                                 key={idx}
                                 onClick={() => setChosenOperator(operator)} 
-                                className={`${operator === chosenOperator ? 'bg-primary' : 'bg-muted-2 border-muted border-2'} btn py-0 min-h-15 rounded-xl`}
+                                className={`card btn py-0 min-h-15 ${operator === chosenOperator ? 'card-primary bg-primary' : 'card-muted'}`}
                             >
                                 <div 
                                     className={`${[Operator.SQU, Operator.CUB].includes(operator) ? 'text-2xl pb-1!' : 'text-4xl'} text-center pb-2.5 text-onmuted break-all`}>
@@ -89,7 +87,7 @@ const CustomizePage = () => {
                 
                 {/* SETTINGS */}
                 <Card title="Settings">
-                    <div className="grid grid-cols-1 min-[25rem]:grid-cols-3 lg:grid-cols-2 gap-x-2.5 gap-y-4">
+                    <div className="grid grid-cols-1 min-[25rem]:grid-cols-3 lg:grid-cols-2 gap-x-2 gap-y-3">
                         <InputField 
                             title="Min value" 
                             placeholder="Min value..." 
@@ -115,7 +113,7 @@ const CustomizePage = () => {
                 
                 {/* BUTTONS */}
                 <Card title="Actions">
-                    <div className="flex flex-col sm:flex-row lg:flex-col h-full w-full justify-start items-start content-between gap-3">
+                    <div className="flex flex-col sm:flex-row lg:flex-col h-full w-full justify-start items-start content-between gap-2.5">
                         <button onClick={shuffleOptions} className="btn btn-secondary w-full">
                             Shuffle Options
                         </button>

@@ -1,7 +1,7 @@
 'use client';
 
 import ProgressBar from "@/app/practice/ProgressBar.client";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/className";
 import { useRouter } from "next/navigation";
 import React, { useRef } from "react";
 import { ReactNode, useState } from "react";
@@ -54,6 +54,8 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
     const isExerciseStep = currentStep >= contentSteps.length;
     const isFinished = currentStep == stepCount;
 
+    const transitionKey = !isExerciseStep ? currentStep : isFinished; // don't transition between exercises
+
     return (
         <section className="flex justify-center lg:px-10">
             <div className="max-w-5xl w-full min-h-dvh flex flex-col items-center justify-between">
@@ -62,7 +64,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                 </div>
                 
                 <TransitionContainer 
-                    keyName={currentStep} 
+                    keyName={transitionKey} 
                     className="py-4 sm:px-6 sm:max-w-5xl w-full flex items-center" 
                 >
                     <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex flex-col text-start justify-center">
