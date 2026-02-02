@@ -34,7 +34,7 @@ const Navbar = () => {
     <div className="sticky top-0 z-50 flex justify-center px-4 py-4 sm:py-4 sm:px-10 drop-shadow-xl">
       <div className="h-12 flex max-w-5xl w-full justify-center sm:justify-between items-center">
         {/* left side */}
-        <Link href="/" className="hidden sm:flex items-center gap-3 no-underline mr-2 sm:mr-3">
+        <Link href="/" className="hidden md:flex items-center gap-3 no-underline mr-2 sm:mr-3">
           <div className="relative size-9 sm:size-11">
             <Image
               src="/logo.svg"
@@ -49,8 +49,8 @@ const Navbar = () => {
         </Link>
         
         {/* middle side */}
-        <div className="md:absolute md:top-4 md:left-[50%] md:-translate-x-[50%] overflow-x-visible flex items-center justify-between gap-5 bg-surface border-2 border-muted-3 sm:border-none p-2 rounded-full">
-          <div className="flex items-center gap-2">
+        <div className="md:absolute md:top-4 md:left-[50%] md:-translate-x-[50%] overflow-x-visible flex items-center justify-between gap-5 bg-surface sm:bg-transparent md:bg-surface border-2 border-muted-3 sm:border-none p-2 sm:p-0 md:p-2 rounded-full">
+          <div className="flex items-center gap-1 md:gap-2">
             <Link href="/" className={linkClass('/')}>
               Home
             </Link>
@@ -67,8 +67,22 @@ const Navbar = () => {
         </div>
 
         {/* right side */}
-        <div className="hidden md:block">
-          <ThemeToggle />
+        <div className="gap-4 hidden sm:flex">
+          <div className="pb-[0.1rem] hidden sm:block"><ThemeToggle /></div>
+          <div className="flex">
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: {
+                      width: 35,
+                      height: 35,
+                    },
+                  },
+                }}
+              />
+            </SignedIn>
+          </div>
         </div>
       </div>
     </div>

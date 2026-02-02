@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Operator, operatorLabels } from './practice/config';
 import Card from '@/components/Card';
 import LoginButtons from '@/components/LoginButtons';
+import { SignedIn, UserButton } from '@clerk/nextjs';
 
 interface LinkButton {
   text: string;
@@ -30,9 +31,23 @@ const HomePage = () => {
       <Navbar />
 
       <Section>
-        <LoginButtons />
-
-        <h1 className="pl-3.5 md:pl-1">Welcome, Donald!</h1>
+        <div className="flex gap-3 items-center">
+          <div className="pb-0.5">
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: {
+                      width: 50,
+                      height: 50,
+                    },
+                  },
+                }}
+              />
+            </SignedIn>
+          </div>
+          <h1 className="pl-3.5 md:pl-1">Welcome, Donald!</h1>
+        </div>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
 
@@ -68,7 +83,7 @@ const HomePage = () => {
           </Card>
 
           <Card 
-            title="Battles ⚔️"
+            title="Battle ⚔️"
             description="Put your skills to the test by going head to head against real people around the globe."
           >
             <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">

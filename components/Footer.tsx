@@ -1,3 +1,4 @@
+import { SignedIn, UserButton } from "@clerk/nextjs";
 import ThemeToggle from "./ThemeToggle";
 
 const Footer = () => {
@@ -7,7 +8,23 @@ const Footer = () => {
         © 2025 MeMather. All rights reserved.
       </div>
       <div className="md:hidden">
-        <ThemeToggle />
+        <div className="gap-4 hidden sm:flex">
+          <div className="pb-[0.1rem] hidden sm:block"><ThemeToggle /></div>
+          <div className="flex">
+            <SignedIn>
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: {
+                      width: 35,
+                      height: 35,
+                    },
+                  },
+                }}
+              />
+            </SignedIn>
+          </div>
+        </div>
       </div>
     </footer>
   )
