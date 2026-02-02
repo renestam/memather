@@ -1,0 +1,22 @@
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import Section from "@/components/Section";
+import { SignIn } from "@clerk/nextjs";
+
+const LoginPage = () => {
+    return <>
+        <div className="min-h-dvh flex flex-col justify-between">
+            <div className="hidden">Sign in to your account on MeMather to improve your mental math skills! Follow tutorials, customize your practice, and battle against fellow Mathers around the globe!</div>
+
+            <Navbar />
+
+            <Section className="flex flex-col items-center">
+                <SignIn />
+            </Section>
+
+            <Footer />
+        </div>
+    </>;
+}
+
+export default LoginPage;
