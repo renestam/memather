@@ -8,6 +8,7 @@ export type LessonMeta = {
 
 export type LessonMetaEntry = {
   id: string,
+  nextId?: string, // ID of the following lesson
   meta: {
     title: string,
     description: string,
@@ -27,6 +28,13 @@ export const getLessonsByCategory = (category: LessonCategory) =>
   );
 
 export const getLessonById = (id: string) => allLessonPaths[id];
+export const getNextLessonIdById = (id: string) => {
+  const category = getCategoryFromPath(getLessonById(id));
+  const lessons = getLessonsByCategory(category);
+  const index = lessons.findIndex(([lessonId]) => lessonId === id);
+  if (index === -1 || index + 1 >= lessons.length) return undefined;
+  return lessons[index + 1][0];
+};
 
 export const allLessonPaths: Record<string, string> = {
   // ADDITION

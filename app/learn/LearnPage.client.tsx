@@ -6,12 +6,15 @@ import { useState } from 'react'
 import { Operator, operatorLabels } from '../practice/config'
 import { cn } from '@/utils/className'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useRouter } from 'next/navigation'
 
 type Props = {
   lessonsByCategory: Record<LessonCategory, LessonMetaEntry[]>
 }
 
 const LearnPageClient = ({ lessonsByCategory }: Props) => {
+  const router = useRouter();
+
   const [category, setCategory] = useState<LessonCategory>('add')
 
   const lessons = lessonsByCategory[category]
@@ -29,6 +32,10 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
       default: 
         return 'Unknown';
     }
+  }
+
+  const openLesson = (id: string) => {
+    router.push(`/learn/${id}`)
   }
 
   return (
@@ -65,12 +72,12 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
           {/* lesson list */}
           <div className="grid grid-cols-1 md:grid-cols-2 justify-between gap-3">
             {lessons.map(({ id, meta }, idx) => (
-                <a 
+                <button 
                   key={id} 
-                  href={`/learn/${id}`} 
+                  onClick={() => openLesson(id)} 
                   className={cn(
-                    'card rounded-xl! hover:*:*:text-onmuted px-7 py-6 border-2 flex-row justify-between items-center gap-10',
-                    id == selectedLessonId ? 'card-primary' : 'card-surface',
+                    'card rounded-xl! text-start hover:*:*:text-onmuted px-7 py-6 border-2 flex-row justify-between items-center gap-10',
+                    id == selectedLessonId ? 'card-primary' : 'card-surface hover:bg-primary hover:border-primary',
                   )}
                 >
                   <div>
@@ -88,7 +95,7 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
                   </div>
 
                   {selectedLessonId == id && <div className="text-3xl">👈</div>}
-                </a>
+                </button>
             ))}
           </div>
           

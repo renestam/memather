@@ -4,6 +4,7 @@ import Section from '@/components/Section';
 import Link from 'next/link';
 import { Operator, operatorLabels } from './practice/config';
 import Card from '@/components/Card';
+import LoginButtons from '@/components/LoginButtons';
 
 interface LinkButton {
   text: string;
@@ -29,6 +30,8 @@ const HomePage = () => {
       <Navbar />
 
       <Section>
+        <LoginButtons />
+
         <h1 className="pl-3.5 md:pl-1">Welcome, Donald!</h1>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>

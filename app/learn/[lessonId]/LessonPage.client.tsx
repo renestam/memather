@@ -3,7 +3,7 @@
 import ProgressBar from "@/app/practice/ProgressBar.client";
 import { cn } from "@/utils/className";
 import { useRouter } from "next/navigation";
-import React, { useRef } from "react";
+import React from "react";
 import { ReactNode, useState } from "react";
 import StepWrapper from "./StepWrapper";
 import { LessonMetaEntry } from "@/lessons/lessons";
@@ -33,7 +33,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
 
     const onNextLesson = async () => {
         await saveLessonProgress();
-        router.push('/learn');
+        router.push(`/learn/${metaEntry.nextId}`);
     }
 
     const saveLessonProgress = async () => {
@@ -76,7 +76,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                                     ? "text-4xl sm:text-5xl font-bold items-center text-center" 
                                     : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
                             )}>
-                                {isFinished ? getEncouragingPhrase() : meta.title}
+                                {isFinished ? (metaEntry.nextId ? getEncouragingPhrase() : 'Course complete!') : meta.title}
                             </h1>
                             <div className="divider-2" />
                         </div>}
@@ -102,10 +102,10 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                         {/* end buttons */}
                         {isFinished && 
                         <div className="flex gap-3 justify-center flex-wrap px-3">
-                            <button onClick={onNextLesson} className="btn btn-primary">
+                            {metaEntry.nextId && <button onClick={onNextLesson} className="btn btn-primary">
                                 Next Lesson
-                            </button>
-                            <button onClick={onFinishLesson} className="btn btn-secondary">
+                            </button>}
+                            <button onClick={onFinishLesson} className={metaEntry.nextId ? "btn btn-secondary" : "btn btn-primary"}>
                                 Go Back
                             </button>
                             <button onClick={onRepeatLesson} className="btn btn-secondary">
