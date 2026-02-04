@@ -1,11 +1,11 @@
 import Footer from '@/components/Footer';
-import Navbar from '@/components/Navbar';
 import Section from '@/components/Section';
 import Link from 'next/link';
-import { Operator, operatorLabels } from './practice/config';
 import Card from '@/components/Card';
-import LoginButtons from '@/components/LoginButtons';
+import { Operator, operatorLabels } from './practice/config';
 import { SignedIn, UserButton } from '@clerk/nextjs';
+import { auth, currentUser } from '@clerk/nextjs/server';
+import Navbar from '@/components/Navbar';
 
 interface LinkButton {
   text: string;
@@ -13,7 +13,7 @@ interface LinkButton {
   textClass?: string;
 }
 
-const HomePage = () => {
+const HomePage = async () => {
   const practiceLinks: LinkButton[] = [
     { text: operatorLabels[Operator.MUL], path: '/practice?a=c&b=2&c=14', textClass: 'text-4xl' },
     { text: operatorLabels[Operator.DIV], path: '/practice?a=d', textClass: 'text-4xl' },
@@ -22,6 +22,13 @@ const HomePage = () => {
     { text: operatorLabels[Operator.SQU], path: '/practice?a=e', textClass: 'text-3xl' },
     { text: 'Custom', path: '/practice', textClass: 'text-xl font-semibold' }
   ];
+
+  const { isAuthenticated } = await auth()
+  const user = await currentUser();
+
+  const welcomeMessage = isAuthenticated 
+    ? `Welcome, ${user?.firstName ?? user?.username}!`
+    : 'Welcome!'
 
   return (
     <div className="min-h-dvh flex flex-col justify-between">
@@ -46,7 +53,7 @@ const HomePage = () => {
               />
             </SignedIn>
           </div>
-          <h1 className="pl-3.5 md:pl-1">Welcome, Donald!</h1>
+          <h1 className="pl-3.5 md:pl-1">{welcomeMessage}</h1>
         </div>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
