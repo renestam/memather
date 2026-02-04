@@ -110,7 +110,7 @@ const Navbar = () => {
         )}
 
         {/* RIGHT SIDE */}
-        <div className="flex gap-1 md:gap-2 items-center">
+        <div className="flex gap-2 items-center">
           <SignedOut>
             <Link href="/login" className={`${linkClass('/login')} h-11.25`} onClick={() => setMobileMenuOpen(false)}>Login</Link>
           </SignedOut>
@@ -125,8 +125,8 @@ const Navbar = () => {
               appearance={{
                 elements: {
                   userButtonAvatarBox: {
-                    width: 48,
-                    height: 48,
+                    width: 45,
+                    height: 45,
                   },
                 },
               }}
