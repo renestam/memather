@@ -28,7 +28,7 @@ const HomePage = async () => {
 
   const welcomeMessage = isAuthenticated 
     ? `Welcome, ${user?.firstName ?? user?.username}!`
-    : 'Welcome!'
+    : 'Welcome to MeMather!'
 
   return (
     <div className="min-h-dvh flex flex-col justify-between">
@@ -39,8 +39,8 @@ const HomePage = async () => {
 
       <Section>
         <div className="flex gap-3 items-center">
-          <div className="pb-0.5">
-            <SignedIn>
+          <SignedIn>
+            <div className="pb-0.5">
               <UserButton
                 appearance={{
                   elements: {
@@ -51,9 +51,9 @@ const HomePage = async () => {
                   },
                 }}
               />
-            </SignedIn>
-          </div>
-          <h1 className="pl-3.5 md:pl-1">{welcomeMessage}</h1>
+            </div>
+          </SignedIn>
+          <h1 className="pl-3.5 md:pl-1 text-2xl! min-[25rem]:text-3xl!">{welcomeMessage}</h1>
         </div>
 
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
