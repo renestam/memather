@@ -3,10 +3,10 @@ import { pgTable, text, uuid, timestamp, boolean, integer } from 'drizzle-orm/pg
 /* USERS */
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
-  email: text('email').notNull().unique(),
-  username: text('username').unique(),
-  displayName: text('display_name'),
+  clerkId: text('clerk_id').notNull().unique(),
+  username: text('username').unique().notNull(),
   createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 /* BATTLES */
