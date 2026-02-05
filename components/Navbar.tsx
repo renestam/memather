@@ -93,18 +93,6 @@ const Navbar = () => {
               <Link href="/learn" className={linkClass('/learn')} onClick={() => setMobileMenuOpen(false)}>Learn</Link>
               <Link href="/practice" className={linkClass('/practice')} onClick={() => setMobileMenuOpen(false)}>Practice</Link>
               <Link href="/battle" className={linkClass('/battle')} onClick={() => setMobileMenuOpen(false)}>Battle</Link>
-              
-                <SignedOut>
-                  <div className="md:hidden">
-                    <Link href="/login" className={linkClass('/login')} onClick={() => setMobileMenuOpen(false)}>Login</Link>
-                  </div>
-                </SignedOut>
-              
-              <SignedOut>
-                <div className="md:hidden">
-                  <Link href="/register" className={linkClass('/register')} onClick={() => setMobileMenuOpen(false)}>Register</Link>
-                </div>
-              </SignedOut>
             </div>
           </div>
         )}
