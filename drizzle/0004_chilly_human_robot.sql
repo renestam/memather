@@ -1,0 +1,1 @@
+ALTER TABLE "attempts" ALTER COLUMN "given_answer" SET DATA TYPE text;

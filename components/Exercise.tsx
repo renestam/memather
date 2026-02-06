@@ -18,15 +18,13 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
         if (!isLoaded! || !isSignedIn) return; // don't register if not signed in
         
         try {
-            await fetch('/api/attempts', {
+            await fetch('/api/exercise', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     mode: mode,
                     expression: problem.expression,
-                    correctAnswer: problem.answer,
-                    givenAnswer: givenAnswer,
-                    timeMs: 10000, // **replace later**
+                    answer: givenAnswer,
                 }),
             });
         } catch (err: any) {} // disregard failure for now
@@ -43,26 +41,23 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
             isCorrect = false;
         }
 
+        if (!hasAnswered) registerAttempt(answer);
+
         // correct answer
         if (isCorrect) {
-            if (!hasAnswered) registerAttempt(answer);
-            setAnsweredIncorrectly(false);
+            setHasAnswered(false);
             numpadRef.current?.clear(); // clear after submit
             onCorrectAnswer();
         } 
         
         // incorrect answer
         else {
-            if (!hasAnswered) registerAttempt(answer);
-            setAnsweredIncorrectly(true);
+            setHasAnswered(true);
         }
-
-        setHasAnswered(true);
     };
 
     const numpadRef = useRef<NumpadHandle>(null);
 
-    const [answeredIncorrectly, setAnsweredIncorrectly] = useState(false);
     const [hasAnswered, setHasAnswered] = useState(false);
 
     return (
@@ -76,7 +71,7 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
                     ref={numpadRef}
                     onSubmit={onSubmit} 
                     onHint={() => {}}
-                    showError={answeredIncorrectly}
+                    showError={hasAnswered}
                 />
             </div>
         </div>

@@ -4,26 +4,25 @@ import { attempts } from '@/db/schema'
 import { getUser } from '@/lib/getUser'
 import { z } from 'zod'
 import { exerciseModeValues } from '@/types'
-import { evaluateNumberExpression, getNumberFromString, isValidNumberInput } from '@/utils/sanitizeExcerciseStrings'
-import { isValidNumberExpression } from '@/utils/sanitizeExcerciseStrings';
+import { evaluateNumberExpression, sanitizeExpression } from '@/utils/expression'
+import { isValidNumberExpression } from '@/utils/expression';
+import { isValidNumberString, getNumberFromString } from '@/utils/numberString'
 
-const exerciseSchema = z.object({
+const attemptSchema = z.object({
   mode: z.enum(exerciseModeValues),
   battleId: z.string().optional().nullable(),
   expression: z.string().min(1).refine(isValidNumberExpression, {
     message: 'Invalid expression format.',
   }),
-  answer: z.string().nonempty().refine(isValidNumberInput, {
+  answer: z.string().nonempty().refine(isValidNumberString, {
     message: 'Invalid answer format.',
   }),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await getUser()
-
     const body = await req.json()
-    const parseResult = exerciseSchema.safeParse(body)
+    const parseResult = attemptSchema.safeParse(body)
     if (!parseResult.success) {
       return NextResponse.json(
         { error: 'Invalid request', details: parseResult.error.issues },
@@ -36,32 +35,32 @@ export async function POST(req: NextRequest) {
       expression,
       answer,
     } = parseResult.data;
-
-    const givenAnswer = getNumberFromString(answer);
-    const correctAnswer = evaluateNumberExpression(expression);
     
+    const sanitizedExpression = sanitizeExpression(expression);
+    const givenAnswer = getNumberFromString(answer);
+    const correctAnswer = evaluateNumberExpression(sanitizedExpression);
     const isCorrect = givenAnswer === correctAnswer;
 
-    const [exercise] = await db
+    const user = await getUser();
+    const [attempt] = await db
       .insert(attempts)
       .values({
         userId: user.id,
         mode: mode,
         battleId: mode === 'battle' ? battleId : null,
-        expression,
+        expression: sanitizedExpression,
         correctAnswer,
         givenAnswer,
         isCorrect,
-      })
-      // Insert: adjust user identifier property if needed
-      // If userId is not valid, try user.id or another property
+      } as any)
       .returning();
 
-    return NextResponse.json({ ok: true, exercise });
-  } catch (err: any) {
+    return NextResponse.json({ ok: true, attempt: attempt });
+  } 
+  catch (err: any) {
     console.error(err);
     return NextResponse.json(
-      { error: 'Failed to create attempt' },
+      { error: 'Failed to create attempt.' },
       { status: 500 },
     );
   }

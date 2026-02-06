@@ -21,18 +21,15 @@ export const battles = pgTable('battles', {
 /* ATTEMPTS (practice + battle) */
 export const attempts = pgTable('attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
-
   userId: uuid('user_id').notNull().references(() => users.id),
-  problemId: uuid('problem_id').notNull(),
 
   mode: text('mode').notNull(), // practice | battle
   battleId: uuid('battle_id').references(() => battles.id), // NULL if practice
 
   expression: text('expression').notNull(),
   correctAnswer: text('correct_answer').notNull(),
-  givenAnswer: integer('given_answer').notNull(),
+  givenAnswer: text('given_answer').notNull(),
   isCorrect: boolean('is_correct').notNull(),
-  timeMs: integer('time_ms').notNull(),
 
   createdAt: timestamp('created_at').defaultNow(),
 });

@@ -22,6 +22,20 @@
       "when": 1770321806861,
       "tag": "0002_right_shinobi_shaw",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1770413200489,
+      "tag": "0003_fearless_mordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1770415374090,
+      "tag": "0004_chilly_human_robot",
+      "breakpoints": true
     }
   ]
 }
