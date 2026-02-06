@@ -4,5 +4,5 @@ export interface Problem {
   hint?: string;
 }
 
-export const exerciseModeValues = ['practice', 'leson', 'battle'] as const;
+export const exerciseModeValues = ['practice', 'lesson', 'battle'] as const;
 export type ExerciseMode = typeof exerciseModeValues[number];
