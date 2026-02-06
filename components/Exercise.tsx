@@ -10,6 +10,31 @@ interface ExerciseProps {
 }
 
 const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
+    const registerAttempt = async () => {
+        try {
+            const res = await fetch('/api/attempts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    problemId: '7b9c2c1e-9d13-4e5d-b3b1-123456789abc',
+                    mode: 'practice',
+                    expression: '7 × 8',
+                    correctAnswer: '56',
+                    givenAnswer: 54,
+                    timeMs: 1830,
+                }),
+            });
+        const data = await res.json()
+        if (!data.ok) {
+            setError(data.error)
+        }
+        } catch (err: any) {
+            setError(err.message)
+        } finally {
+            setLoading(false)
+        }
+    };
+
     const onSubmit = (answer: string) => {
         let isCorrect = true;
         try {
