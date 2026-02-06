@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
 import { ExerciseMode, Problem } from "@/types";
 import { useAuth } from "@clerk/nextjs";
+import { getNumberFromString } from "@/utils/numberString";
+import { evaluateExpression } from "@/utils/expression";
 
 interface ExerciseProps {
     problem: Problem;
@@ -31,15 +33,10 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
     };
 
     const onSubmit = (answer: string) => {
-        answer.trim().replace(',', '.');
-        let isCorrect = true;
-
-        try {
-            const answerValue = Number(answer);
-            if (answerValue != problem.answer) isCorrect = false;
-        } catch {
-            isCorrect = false;
-        }
+        const givenAnswer = getNumberFromString(answer);
+        const correctAnswer = evaluateExpression(problem.expression);
+        const answerDifference = Math.abs((correctAnswer ?? 0) - (givenAnswer ?? 0));
+        const isCorrect = givenAnswer === correctAnswer || answerDifference < 0.001;
 
         if (!hasAnswered) registerAttempt(answer);
 

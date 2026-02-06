@@ -39,7 +39,8 @@ export async function POST(req: NextRequest) {
     const sanitizedExpression = sanitizeExpression(expression);
     const givenAnswer = getNumberFromString(answer);
     const correctAnswer = evaluateExpression(sanitizedExpression);
-    const isCorrect = givenAnswer === correctAnswer;
+    const answerDifference = Math.abs((correctAnswer ?? 0) - (givenAnswer ?? 0));
+    const isCorrect = givenAnswer === correctAnswer || answerDifference < 0.001;
 
     const user = await getUser();
     const [attempt] = await db
