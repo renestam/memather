@@ -4,14 +4,14 @@ import { attempts } from '@/db/schema'
 import { getUser } from '@/lib/getUser'
 import { z } from 'zod'
 import { exerciseModeValues } from '@/types'
-import { evaluateNumberExpression, sanitizeExpression } from '@/utils/expression'
-import { isValidNumberExpression } from '@/utils/expression';
+import { evaluateExpression, sanitizeExpression } from '@/utils/expression'
+import { isValidExpression } from '@/utils/expression';
 import { isValidNumberString, getNumberFromString } from '@/utils/numberString'
 
 const attemptSchema = z.object({
   mode: z.enum(exerciseModeValues),
   battleId: z.string().optional().nullable(),
-  expression: z.string().min(1).refine(isValidNumberExpression, {
+  expression: z.string().min(1).refine(isValidExpression, {
     message: 'Invalid expression format.',
   }),
   answer: z.string().nonempty().refine(isValidNumberString, {
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     
     const sanitizedExpression = sanitizeExpression(expression);
     const givenAnswer = getNumberFromString(answer);
-    const correctAnswer = evaluateNumberExpression(sanitizedExpression);
+    const correctAnswer = evaluateExpression(sanitizedExpression);
     const isCorrect = givenAnswer === correctAnswer;
 
     const user = await getUser();
