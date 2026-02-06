@@ -5,7 +5,7 @@ import { useState } from "react";
 import ProgressBar from "./ProgressBar.client";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import Exercise from "@/components/Exercise";
-import { Problem } from "@/types/problem";
+import { Problem } from "@/types";
 import TransitionContainer from "@/components/TransitionContainer";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
@@ -37,6 +37,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
                     {!isFinished && 
                       <Exercise 
                         problem={problems[currentStep]} 
+                        mode="practice"
                         onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))} 
                       />
                     }

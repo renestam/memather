@@ -23,7 +23,7 @@ const HomePage = async () => {
     { text: 'Custom', path: '/practice', textClass: 'text-xl font-semibold' }
   ];
 
-  const { isAuthenticated } = await auth()
+  const { isAuthenticated } = await auth();
   const user = await currentUser();
 
   const welcomeMessage = isAuthenticated 

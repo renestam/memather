@@ -2,7 +2,7 @@
 
 import { Operator, symbols } from "@/app/practice/config";
 import { cn } from "@/utils/className";
-import { Problem } from "@/types/problem";
+import { Problem } from "@/types";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {

@@ -95,6 +95,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
 
                         {/* exercise numpad */}
                         {isExerciseStep && !isFinished && <Exercise 
+                            mode='lesson'
                             problem={exerciseSteps[currentStep - contentSteps.length]}
                             onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))}
                         />}

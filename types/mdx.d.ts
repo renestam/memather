@@ -1,4 +1,4 @@
-import { Problem } from "./problem";
+import { Problem } from ".";
 
 declare module "*.mdx" {
   import { ComponentType } from "react";

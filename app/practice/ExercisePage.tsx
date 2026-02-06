@@ -1,4 +1,4 @@
-import { Problem } from '@/types/problem';
+import { Problem } from '@/types';
 import ExercisePageClient from './ExercisePage.client';
 import { ExerciseParam, Operator, symbols } from './config';
 

@@ -2,43 +2,42 @@
 
 import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
-import { Problem } from "@/types/problem";
+import { ExerciseMode, Problem } from "@/types";
+import { useAuth } from "@clerk/nextjs";
 
 interface ExerciseProps {
     problem: Problem;
+    mode: ExerciseMode;
     onCorrectAnswer: () => void;
 }
 
-const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
-    const registerAttempt = async () => {
+const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
+    const { isSignedIn, isLoaded } = useAuth();
+
+    const registerAttempt = async (givenAnswer: string) => {
+        if (!isLoaded! || !isSignedIn) return; // don't register if not signed in
+        
         try {
-            const res = await fetch('/api/attempts', {
+            await fetch('/api/attempts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    problemId: '7b9c2c1e-9d13-4e5d-b3b1-123456789abc',
-                    mode: 'practice',
-                    expression: '7 × 8',
-                    correctAnswer: '56',
-                    givenAnswer: 54,
-                    timeMs: 1830,
+                    mode: mode,
+                    expression: problem.expression,
+                    correctAnswer: problem.answer,
+                    givenAnswer: givenAnswer,
+                    timeMs: 10000, // **replace later**
                 }),
             });
-        const data = await res.json()
-        if (!data.ok) {
-            setError(data.error)
-        }
-        } catch (err: any) {
-            setError(err.message)
-        } finally {
-            setLoading(false)
-        }
+        } catch (err: any) {} // disregard failure for now
     };
 
     const onSubmit = (answer: string) => {
+        answer.trim().replace(',', '.');
         let isCorrect = true;
+
         try {
-            const answerValue = Number(answer.trim().replace(',', '.'));
+            const answerValue = Number(answer);
             if (answerValue != problem.answer) isCorrect = false;
         } catch {
             isCorrect = false;
@@ -46,6 +45,7 @@ const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
 
         // correct answer
         if (isCorrect) {
+            if (!hasAnswered) registerAttempt(answer);
             setAnsweredIncorrectly(false);
             numpadRef.current?.clear(); // clear after submit
             onCorrectAnswer();
@@ -53,13 +53,17 @@ const Exercise = ({ problem, onCorrectAnswer }: ExerciseProps) => {
         
         // incorrect answer
         else {
+            if (!hasAnswered) registerAttempt(answer);
             setAnsweredIncorrectly(true);
         }
+
+        setHasAnswered(true);
     };
 
     const numpadRef = useRef<NumpadHandle>(null);
 
     const [answeredIncorrectly, setAnsweredIncorrectly] = useState(false);
+    const [hasAnswered, setHasAnswered] = useState(false);
 
     return (
         <div className="w-full flex flex-col items-center">

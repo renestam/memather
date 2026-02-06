@@ -44,9 +44,9 @@
   --on-accent: #1f2937;
 
   --surface: #ffffff;
-  --on-surface: #444444; 
+  --on-surface: #444444;
   --surface-2: #d3d4db;
-  --on-surface-2: #353535;  
+  --on-surface-2: #353535;
 
   --muted: #6fa869;
   --muted-2: #869e80;
@@ -98,14 +98,14 @@
   * {
     box-sizing: border-box;
   }
- 
+
   body {
     font-family: system-ui, sans-serif;
     @apply bg-bg text-onbg;
   }
- 
+
   h1 {
-    @apply text-3xl font-semibold text-onbg pb-5 sm:pb-8 pt-6;  
+    @apply text-3xl font-semibold text-onbg pb-5 sm:pb-8 pt-6;
   }
 
   h2 {
@@ -155,7 +155,7 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-onprimary; 
+    @apply bg-primary text-onprimary;
   }
 
   .btn-secondary {
@@ -195,16 +195,5 @@
   .divider-2 {
     @apply h-1 w-full my-4 bg-surface sm:bg-surface-2;
   }
-  
-}
 
-/* UTILITIES */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .tap {
-    @apply active:scale-95 transition-transform;
-  }
 }
