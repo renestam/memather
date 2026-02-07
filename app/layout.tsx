@@ -16,7 +16,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'MeMather',
-  description: 'This is MeMather!',
+  description: 'Improve your mental math skills with MeMather! Follow tutorials, customize your practice, and battle against fellow Mathers around the globe!',
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon-32x32.png',
+    apple: '/favicon-16x16.png',
+    other: [
+      { rel: 'icon', url: '/favicon-192.png', sizes: '192x192' },
+      { rel: 'icon', url: '/favicon-512.png', sizes: '512x512' },
+    ],
+  },
 };
 
 export default function RootLayout({

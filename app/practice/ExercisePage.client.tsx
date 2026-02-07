@@ -12,7 +12,7 @@ const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {
   const router = useRouter();
 
   const onExit = () => {
-      router.replace('/practice');
+      router.push('/practice');
   };
 
   const onPlayAgain = () => {

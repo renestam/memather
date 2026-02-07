@@ -1,0 +1,86 @@
+'use client';
+
+import Card from "@/components/Card";
+import Link from "next/link";
+import { operatorLabels, Operator } from "./practice/config";
+import { useRouter } from "next/navigation";
+
+const HomePageClient = ({ nextLessonId }: { nextLessonId: string | null}) => {
+    interface LinkButton {
+        text: string;
+        path: string;
+        textClass?: string;
+    }
+
+    const practiceLinks: LinkButton[] = [
+        { text: operatorLabels[Operator.MUL], path: '/practice?a=c&b=2&c=20', textClass: 'text-4xl' },
+        { text: operatorLabels[Operator.DIV], path: '/practice??a=d&b=2&c=20', textClass: 'text-4xl' },
+        { text: operatorLabels[Operator.ADD], path: '/practice?a=a&b=10&c=90', textClass: 'text-4xl' },
+        { text: operatorLabels[Operator.SUB], path: '/practice?a=d&b=2&c=10', textClass: 'text-4xl' },
+        { text: operatorLabels[Operator.SQU], path: '/practice?a=e&b=5&c=30', textClass: 'text-3xl' },
+        { text: 'Custom', path: '/practice', textClass: 'text-xl font-semibold' }
+    ];
+
+    const router = useRouter();
+
+    const onStartNextStep = () => {
+        router.push(`/lesson/${nextLessonId}`);
+    }
+
+    return (
+        <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
+
+          <Card 
+            title="Learn 📝" 
+            description="Learn how to quickly do real-world calculations, going from the basics, all the way to the top."
+          >
+            <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
+              <Link href="/learn" className="card card-primary">
+                <h3 className="text-xl text-center text-onmuted">All Courses</h3>
+                <p className="text-center text-onmuted">An overview of all operators and difficulties.</p>
+              </Link>
+              {nextLessonId && 
+                <button onClick={onStartNextStep} className="card card-primary">
+                    <h3 className="text-xl text-center text-onmuted ">Next Lesson</h3>
+                    <p className="text-center text-onmuted">Pick up where you last left off.</p>
+                </button>
+              }
+            </div>
+          </Card>
+
+          <Card 
+            title="Practice 🏋️"
+            description="Sharpen those skills of yours by practicing different methods and scenarios."
+          >
+            <div className="grid grid-cols-2 gap-2.5">
+              {practiceLinks.map((link, idx) => 
+                <Link key={idx} href={link.path} className="card card-primary px-3 py-1">
+                  <div className={`${link.textClass || 'text-4xl'} text-center pb-1.5 text-onmuted break-all`}>
+                    {link.text}
+                  </div>
+                </Link>
+              )}
+            </div>
+          </Card>
+
+          <Card 
+            title="Battle ⚔️"
+            description="Put your skills to the test by going head to head against real people around the globe."
+          >
+            <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
+              <Link href="/battle" className="card card-primary">
+                <h3 className="text-xl text-onmuted ">Survival</h3>
+                <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
+              </Link>
+              <Link href="/battle" className="card card-primary">
+                <h3 className="text-xl text-onmuted">Quickfire</h3>
+                <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
+              </Link>
+            </div>
+          </Card>
+
+        </div>
+    );
+}
+
+export default HomePageClient;

@@ -90,7 +90,8 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: 
                   onClick={() => startLesson(id)} 
                   className={cn(
                     'card rounded-xl! text-start hover:*:*:text-onmuted px-7 py-6 border-2 disabled:cursor-default',
-                    'flex-row justify-between items-center gap-10 disabled:hover:bg-surface disabled:hover:border-muted-3',
+                    'flex-row justify-between items-center gap-10',
+                    'disabled:hover:bg-surface disabled:hover:border-muted-3 disabled:hover:*:*:text-onsurface',
                     id == selectedLessonId 
                       ? 'card-primary' 
                       : 'card-surface hover:bg-primary hover:border-primary',
@@ -111,7 +112,7 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: 
                   </div>
 
                   {selectedLessonId == id && <div className="text-3xl">👈</div>}
-                  {idx < selectedLessonIndex && <div className="text-2xl">✅</div>}
+                  {idx < selectedLessonIndex && <div className="text-xl">✅</div>}
                 </button>
             ))}
           </div>

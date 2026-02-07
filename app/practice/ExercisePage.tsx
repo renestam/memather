@@ -8,7 +8,9 @@ const generateProblems = (
   max: number, 
   count: number
 ): Problem[]  => {
-  const getNumber = () => Math.round(Math.random() * (max-min)) + min;
+  const decimals = 0;
+  const getNumber = () => 
+    Math.round((Math.random() * (max - min) + Number.EPSILON) * (10 ** decimals)) / (10 ** decimals) + min;
 
   const problems = [];
   for (let i = 0; i < count; i++) {
@@ -26,15 +28,16 @@ const generateProblems = (
         answer = a*b;
         break;
       case Operator.DIV:
-        answer = a/b;
+        expression = `${a*b+Number.EPSILON}${symbols[operator]}${b}`;
+        answer = a;
         break;
       case Operator.SQU:
         expression = `${a}${symbols[operator]}`;
-        answer = a*a;
+        answer = a**2;
         break;
       case Operator.CUB:
         expression = `${a}${symbols[operator]}`;
-        answer = a*a*a;
+        answer = a**3;
         break;
       default:
         answer = a + b;
@@ -53,8 +56,8 @@ const ExercisePage = ({ params }: { params: Record<string, string | string[] | u
   }
   
   const min = Number(params?.[ExerciseParam.MIN]) || 5;
-  const max = Number(params?.[ExerciseParam.MAX]) || 99;
-  const count = Number(params?.[ExerciseParam.COUNT]) || 15;
+  const max = Number(params?.[ExerciseParam.MAX]) || 40;
+  const count = Number(params?.[ExerciseParam.COUNT]) || 12;
 
   const problems = generateProblems(operator as Operator, min, max, count);
 
