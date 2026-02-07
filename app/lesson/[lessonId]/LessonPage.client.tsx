@@ -6,19 +6,26 @@ import { useRouter } from "next/navigation";
 import React from "react";
 import { ReactNode, useState } from "react";
 import StepWrapper from "./StepWrapper";
-import { LessonMetaEntry } from "@/lessons/lessons";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
+import { LessonMetaEntry } from "@/types";
 
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();
 
     const onExit = () => {
-        router.push('/learn');
+        router.push(`/learn?course=${metaEntry.course}`);
     }
 
     const onContinue = () => {
+        // lesson finished: save progress
+        if (currentStep + 1 == stepCount) {
+            console.log('yes!');
+            saveLessonProgress();
+        }
+
+        // show next step
         setCurrentStep(v => v + 1);
     }
 
@@ -26,18 +33,17 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
         setCurrentStep(0);
     }
 
-    const onFinishLesson = async () => {
-        await saveLessonProgress();
-        onExit();
-    }
-
     const onNextLesson = async () => {
-        await saveLessonProgress();
-        router.push(`/learn/${metaEntry.nextId}`);
+        router.push(`/lesson/${metaEntry.nextId}`);
     }
 
     const saveLessonProgress = async () => {
-        // *** save lesson progress to db ***
+        try {
+            await fetch('/api/lesson', {
+                method: 'POST',
+                body: JSON.stringify({ lessonId: metaEntry.id }),
+            });
+        } catch (e) {} // disregard failure for now
     }
 
     const meta = metaEntry.meta;
@@ -97,7 +103,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                         {isExerciseStep && !isFinished && <Exercise 
                             mode='lesson'
                             problem={exerciseSteps[currentStep - contentSteps.length]}
-                            onCorrectAnswer={() => setCurrentStep(prev => Math.min(prev + 1, stepCount))}
+                            onCorrectAnswer={onContinue}
                         />}
 
                         {/* end buttons */}
@@ -106,7 +112,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                             {metaEntry.nextId && <button onClick={onNextLesson} className="btn btn-primary">
                                 Next Lesson
                             </button>}
-                            <button onClick={onFinishLesson} className={metaEntry.nextId ? "btn btn-secondary" : "btn btn-primary"}>
+                            <button onClick={onExit} className={metaEntry.nextId ? "btn btn-secondary" : "btn btn-primary"}>
                                 Go Back
                             </button>
                             <button onClick={onRepeatLesson} className="btn btn-secondary">

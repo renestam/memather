@@ -1,0 +1,1 @@
+ALTER TABLE "completed_lessons" RENAME COLUMN "step_id" TO "lesson_id";

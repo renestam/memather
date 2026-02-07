@@ -1,14 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/db/client'
-import { attempts } from '@/db/schema'
-import { getUser } from '@/lib/getUser'
-import { z } from 'zod'
-import { exerciseModeValues } from '@/types'
-import { evaluateExpression, sanitizeExpression } from '@/utils/expression'
+import { createAttempt } from '@/services/exercise'
+import { exerciseModeValues } from '@/types';
 import { isValidExpression } from '@/utils/expression';
-import { isValidNumberString, getNumberFromString } from '@/utils/numberString'
+import { isValidNumberString } from '@/utils/numberString';
+import { NextRequest, NextResponse } from 'next/server'
+import { z } from 'zod';
 
-const attemptSchema = z.object({
+const registerExerciseAttemptSchema = z.object({
   mode: z.enum(exerciseModeValues),
   battleId: z.string().optional().nullable(),
   expression: z.string().min(1).refine(isValidExpression, {
@@ -19,50 +16,28 @@ const attemptSchema = z.object({
   }),
 });
 
+// register an exercise attempt
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
-    const parseResult = attemptSchema.safeParse(body)
+    const body = await req.json();
+    const parseResult = registerExerciseAttemptSchema.safeParse(body);
+
     if (!parseResult.success) {
       return NextResponse.json(
         { error: 'Invalid request', details: parseResult.error.issues },
-        { status: 400 },
-      )
+        { status: 400 }
+      );
     }
-    const {
-      mode,
-      battleId,
-      expression,
-      answer,
-    } = parseResult.data;
-    
-    const sanitizedExpression = sanitizeExpression(expression);
-    const givenAnswer = getNumberFromString(answer);
-    const correctAnswer = evaluateExpression(sanitizedExpression);
-    const answerDifference = Math.abs((correctAnswer ?? 0) - (givenAnswer ?? 0));
-    const isCorrect = givenAnswer === correctAnswer || answerDifference < 0.001;
 
-    const user = await getUser();
-    const [attempt] = await db
-      .insert(attempts)
-      .values({
-        userId: user.id,
-        mode: mode,
-        battleId: mode === 'battle' ? battleId : null,
-        expression: sanitizedExpression,
-        correctAnswer,
-        givenAnswer,
-        isCorrect,
-      } as any)
-      .returning();
+    const attempt = await createAttempt(parseResult.data);
 
-    return NextResponse.json({ ok: true, attempt: attempt });
+    return NextResponse.json({ ok: true, attempt });
   } 
-  catch (err: any) {
-    console.error(err);
+  catch (e) {
+    console.error(e);
     return NextResponse.json(
-      { error: 'Failed to create attempt.' },
-      { status: 500 },
+      { error: 'Failed to create exercise attempt.' },
+      { status: 500 }
     );
   }
 }

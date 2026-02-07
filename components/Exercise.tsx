@@ -6,6 +6,7 @@ import { ExerciseMode, Problem } from "@/types";
 import { useAuth } from "@clerk/nextjs";
 import { getNumberFromString } from "@/utils/numberString";
 import { evaluateExpression } from "@/utils/expression";
+import { isCorrectAnswer } from "@/utils/correctAnswer";
 
 interface ExerciseProps {
     problem: Problem;
@@ -22,21 +23,19 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
         try {
             await fetch('/api/exercise', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    mode: mode,
+                    mode,
                     expression: problem.expression,
                     answer: givenAnswer,
                 }),
             });
-        } catch (err: any) {} // disregard failure for now
+        } catch (e) {} // disregard failure for now
     };
 
     const onSubmit = (answer: string) => {
         const givenAnswer = getNumberFromString(answer);
         const correctAnswer = evaluateExpression(problem.expression);
-        const answerDifference = Math.abs((correctAnswer ?? 0) - (givenAnswer ?? 0));
-        const isCorrect = givenAnswer === correctAnswer || answerDifference < 0.001;
+        const isCorrect = isCorrectAnswer(givenAnswer, correctAnswer);
 
         if (!hasAnswered) registerAttempt(answer);
 

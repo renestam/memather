@@ -1,4 +1,4 @@
-import LessonStep from "@/app/learn/[lessonId]/LessonStep";
+import LessonStep from "@/app/lesson/[lessonId]/LessonStep";
 
 export function useMDXComponents() {
   return {

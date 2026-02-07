@@ -1,27 +1,39 @@
 'use client'
 
 import Section from '@/components/Section'
-import { LessonCategory, LessonMetaEntry } from '@/lessons/lessons'
 import { useState } from 'react'
 import { Operator, operatorLabels } from '../practice/config'
 import { cn } from '@/utils/className'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { CourseCategory, LessonMetaEntry } from '@/types'
 
 type Props = {
-  lessonsByCategory: Record<LessonCategory, LessonMetaEntry[]>
-}
+  lessonsByCourse: Record<CourseCategory, LessonMetaEntry[]>
+  selectedCourse: CourseCategory
+  selectedLessonId: string | null
+};
 
-const LearnPageClient = ({ lessonsByCategory }: Props) => {
+const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: Props) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [category, setCategory] = useState<LessonCategory>('add')
+  const [course, setCourse] = useState<CourseCategory>(selectedCourse)
+  const onSetCourse = (course: CourseCategory) => {
+    setCourse(course);
 
-  const lessons = lessonsByCategory[category]
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('course', course);
 
-  const selectedLessonId = lessons[0].id;
+    router.replace(`?${params.toString()}`); // updates URL without full reload
+  }
 
-  const getCategoryName = (cat: LessonCategory, fullName: boolean): string => {
+  const lessons = lessonsByCourse[course]
+  const selectedLessonIndex = selectedLessonId 
+    ? lessons.findIndex(lesson => lesson.id == selectedLessonId)
+    : 0;
+
+  const getCourseName = (cat: CourseCategory, fullName: boolean): string => {
     switch (cat) {
       case 'add':
         return fullName ? 'Addition' : operatorLabels[Operator.ADD];
@@ -34,14 +46,14 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
     }
   }
 
-  const openLesson = (id: string) => {
-    router.push(`/learn/${id}`)
+  const startLesson = (id: string) => {
+    router.push(`/lesson/${id}`)
   }
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={category}
+        key={course}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -52,19 +64,19 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
 
           {/* tabs */}
           <div className="flex gap-3 mb-6">
-            {(Object.keys(lessonsByCategory) as LessonCategory[]).map((cat) => (
+            {(Object.keys(lessonsByCourse) as CourseCategory[]).map((cat) => (
                 <button
                     key={cat}
-                    onClick={() => setCategory(cat)}
+                    onClick={() => onSetCourse(cat)}
                     className={cn(
                       'btn p-0 h-18',
-                      category == cat ? 'btn-primary text-xl min-[25rem]:text-2xl px-5 w-[calc(50%-.3rem)]' : 'btn-secondary w-[calc(25%-.6rem)]', 
-                      category != cat && cat == 'add' && 'text-[4rem] pb-3',
-                      category != cat && cat == 'mul' && 'text-[3.45rem] pb-2',
-                      category != cat && cat == 'squ' && 'text-[2.6rem] pb-1.5 pl-2',
+                      course == cat ? 'btn-primary text-xl min-[25rem]:text-2xl px-5 w-[calc(50%-.3rem)]' : 'btn-secondary w-[calc(25%-.6rem)]', 
+                      course != cat && cat == 'add' && 'text-[4rem] font-normal pb-3',
+                      course != cat && cat == 'mul' && 'text-[3.45rem] font-medium pb-2',
+                      course != cat && cat == 'squ' && 'text-[2.6rem] font-medium pb-1.5 pl-2',
                     )}
                 >
-                {getCategoryName(cat, category === cat)}
+                {getCourseName(cat, course === cat)}
                 </button>
             ))}
           </div>
@@ -74,10 +86,14 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
             {lessons.map(({ id, meta }, idx) => (
                 <button 
                   key={id} 
-                  onClick={() => openLesson(id)} 
+                  disabled={idx > selectedLessonIndex}
+                  onClick={() => startLesson(id)} 
                   className={cn(
-                    'card rounded-xl! text-start hover:*:*:text-onmuted px-7 py-6 border-2 flex-row justify-between items-center gap-10',
-                    id == selectedLessonId ? 'card-primary' : 'card-surface hover:bg-primary hover:border-primary',
+                    'card rounded-xl! text-start hover:*:*:text-onmuted px-7 py-6 border-2 disabled:cursor-default',
+                    'flex-row justify-between items-center gap-10 disabled:hover:bg-surface disabled:hover:border-muted-3',
+                    id == selectedLessonId 
+                      ? 'card-primary' 
+                      : 'card-surface hover:bg-primary hover:border-primary',
                   )}
                 >
                   <div>
@@ -95,6 +111,7 @@ const LearnPageClient = ({ lessonsByCategory }: Props) => {
                   </div>
 
                   {selectedLessonId == id && <div className="text-3xl">👈</div>}
+                  {idx < selectedLessonIndex && <div className="text-2xl">✅</div>}
                 </button>
             ))}
           </div>

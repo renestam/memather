@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import LessonPageClient from "./LessonPage.client";
-import { getLessonById, getNextLessonIdById, LessonMetaEntry } from "@/lessons/lessons";
+import { getLessonPathById, getCourseByPath, getNextLessonIdById } from "@/lib/lessons";
+import { LessonMetaEntry } from "@/types";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,8 @@ const LessonPage = async ({
   params = await params;
 
   const id = params.lessonId;
-  const lessonPath = getLessonById(id);
+  const lessonPath = getLessonPathById(id);
+  const course = getCourseByPath(lessonPath);
   const nextId = getNextLessonIdById(id);
 
   if (!lessonPath) notFound();
@@ -21,7 +23,7 @@ const LessonPage = async ({
     `@/lessons/${lessonPath}.mdx`
   );
 
-  const metaEntry: LessonMetaEntry = { id, meta, nextId };
+  const metaEntry: LessonMetaEntry = { id, meta, nextId, course };
 
   return (
     <LessonPageClient metaEntry={metaEntry}>
