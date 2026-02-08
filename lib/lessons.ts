@@ -1,5 +1,5 @@
 import { allLessonPaths } from "@/lessons/lessons"
-import { categories, CourseCategory } from "@/types"
+import { categories, CourseCategory, defaultCourse } from "@/types"
 
 export async function getLessonMetasByCategory(
   category: CourseCategory
@@ -19,6 +19,7 @@ export async function getLessonMetasByCategory(
 }
 
 export const getCourseByPath = (path: string) => {
+  if (!path) return defaultCourse;
   const course = path.split('/')[0];
   return categories.includes(course as CourseCategory) 
     ? (course as CourseCategory) 

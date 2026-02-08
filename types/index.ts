@@ -8,6 +8,7 @@ export type ExerciseMode = typeof exerciseModeValues[number];
 
 export type CourseCategory = 'add' | 'mul' | 'squ';
 export const categories: CourseCategory[] = ['add', 'mul', 'squ'];
+export const defaultCourse: CourseCategory = 'add';
 
 export type LessonMeta = {
   title: string,

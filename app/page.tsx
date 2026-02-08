@@ -15,8 +15,13 @@ const HomePage = async () => {
     ? `Welcome, ${user?.firstName ?? user?.username}!`
     : 'Welcome to MeMather!'
 
-  const lastLesson = await getLastLesson();
-  const nextLessonId = getNextLessonIdById(lastLesson.lessonId);
+  let nextLessonId;
+  try {
+    const lastLesson = await getLastLesson();
+    nextLessonId = lastLesson ? getNextLessonIdById(lastLesson.lessonId) : null;
+  } catch (e) {
+    nextLessonId = null
+  }
 
   return (
     <div className="min-h-dvh flex flex-col justify-between">

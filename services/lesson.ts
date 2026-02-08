@@ -3,25 +3,31 @@ import { completedLessons } from "@/db/schema";
 import { getUser } from "@/lib/getUser";
 import { getLessonPathById, getCourseByPath } from "@/lib/lessons";
 import { and, desc, eq } from "drizzle-orm";
+import { InferSelectModel } from 'drizzle-orm';
 
-export async function getLastLesson(course?: string) {
-	const user = await getUser();
+type CompletedLesson = InferSelectModel<typeof completedLessons>;
 
-	const where = course 
-		? and(eq(completedLessons.userId, user.id), eq(completedLessons.course, course))
-		: eq(completedLessons.userId, user.id);
+export async function getLastLesson(course?: string): Promise<CompletedLesson | null> {
+  const user = await getUser();
 
-	const [id] = await db
-		.select()
-		.from(completedLessons)
-		.where(where)
-		.orderBy(desc(completedLessons.completedAt))
-		.limit(1);
+  const where = course
+    ? and(
+        eq(completedLessons.userId, user.id),
+        eq(completedLessons.course, course)
+      )
+    : eq(completedLessons.userId, user.id);
 
-	return id ?? null;
-};
+  const [lesson] = await db
+    .select()
+    .from(completedLessons)
+    .where(where)
+    .orderBy(desc(completedLessons.completedAt))
+    .limit(1);
 
-export async function registerLesson(lessonId: string) {
+  return lesson ?? null;
+}
+
+export async function registerLesson(lessonId: string): Promise<CompletedLesson> {
   const user = await getUser();
 
   const lessonPath = getLessonPathById(lessonId);
@@ -39,4 +45,3 @@ export async function registerLesson(lessonId: string) {
 
   return lesson;
 }
-

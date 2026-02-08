@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import { getLessonMetasByCategory, getNextLessonIdById } from "@/lib/lessons";
 import LearnPageClient from "./LearnPage.client";
 import Footer from "@/components/Footer";
-import { categories, CourseCategory, LessonMetaEntry } from "@/types";
+import { categories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/types";
 import { getLastLesson } from "@/services/lesson";
 
 type Props = {
@@ -14,12 +14,23 @@ type Props = {
 const LearnPage = async ({ searchParams }: Props) => {
   searchParams = await searchParams;
   
-  const courseParam = searchParams.course;
+  const courseParam = searchParams.course && categories.includes(searchParams.course as CourseCategory)
+      ? (searchParams.course as CourseCategory)
+      : null;
 
-  const selectedCourse: CourseCategory =
-    courseParam && categories.includes(courseParam as CourseCategory)
-      ? (courseParam as CourseCategory)
-      : 'add';
+  let selectedCourse: CourseCategory = courseParam ?? defaultCourse;
+
+  let lastLesson;
+
+  if (!courseParam) {
+    try {
+      lastLesson = await getLastLesson(); // get the last lesson in any course
+      const course = lastLesson?.course;
+      if (categories.includes(course as CourseCategory)) {
+        selectedCourse = course as CourseCategory;
+      }
+    } catch (e) {}
+  }
 
   const lessonsByCourse = Object.fromEntries(
     await Promise.all(
@@ -32,13 +43,17 @@ const LearnPage = async ({ searchParams }: Props) => {
   
   let nextLessonId: string | null;
   try {
-    const lastLesson = await getLastLesson(selectedCourse);
+    // if courseParam exists, lastLesson has not yet been fetched
+    if (courseParam) {
+      lastLesson = await getLastLesson(selectedCourse);
+    }
+
     const firstLessonId = lessonsByCourse[selectedCourse][0].id;
     nextLessonId = lastLesson 
       ? getNextLessonIdById(lastLesson.lessonId) ?? firstLessonId 
       : firstLessonId;
-    console.log(nextLessonId)
-  } catch (e) {
+  } 
+  catch (e) {
     console.log(`Error fetching next lesson's ID: ${e}`);
     nextLessonId = null;
   }

@@ -21,7 +21,6 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
     const onContinue = () => {
         // lesson finished: save progress
         if (currentStep + 1 == stepCount) {
-            console.log('yes!');
             saveLessonProgress();
         }
 

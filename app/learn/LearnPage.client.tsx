@@ -94,7 +94,9 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: 
                     'disabled:hover:bg-surface disabled:hover:border-muted-3 disabled:hover:*:*:text-onsurface',
                     id == selectedLessonId 
                       ? 'card-primary' 
-                      : 'card-surface hover:bg-primary hover:border-primary',
+                      : idx < selectedLessonIndex
+                        ? 'card-muted bg-muted-3 border-muted-2 *:*:text-onmuted hover:bg-primary hover:border-primary'
+                        : 'card-surface hover:bg-primary hover:border-primary',
                   )}
                 >
                   <div>

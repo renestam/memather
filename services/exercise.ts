@@ -1,9 +1,12 @@
-import { db } from '@/db/client'
-import { exerciseAttempts } from '@/db/schema'
-import { getUser } from '@/lib/getUser'
-import { sanitizeExpression, evaluateExpression } from '@/utils/expression'
-import { isCorrectAnswer } from '@/utils/correctAnswer'
-import { getNumberFromString } from '@/utils/numberString'
+import { db } from '@/db/client';
+import { exerciseAttempts } from '@/db/schema';
+import { getUser } from '@/lib/getUser';
+import { sanitizeExpression, evaluateExpression } from '@/utils/expression';
+import { isCorrectAnswer } from '@/utils/correctAnswer';
+import { getNumberFromString } from '@/utils/numberString';
+import { InferSelectModel } from 'drizzle-orm';
+
+type ExerciseAttempt = InferSelectModel<typeof exerciseAttempts>;
 
 // register an exercise attempt
 export async function createAttempt(data: {
@@ -11,7 +14,7 @@ export async function createAttempt(data: {
   battleId?: string | null
   expression: string
   answer: string
-}) {
+}): Promise<ExerciseAttempt> {
   const sanitizedExpression = sanitizeExpression(data.expression)
   const givenAnswer = getNumberFromString(data.answer)
   const correctAnswer = evaluateExpression(sanitizedExpression)
