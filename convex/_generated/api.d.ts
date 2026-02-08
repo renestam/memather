@@ -8,13 +8,21 @@
  * @module
  */
 
+import type * as mutations_joinQueue from "../mutations/joinQueue.js";
+import type * as mutations_matchPlayers from "../mutations/matchPlayers.js";
+import type * as queries_getActiveMatch from "../queries/getActiveMatch.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  "mutations/joinQueue": typeof mutations_joinQueue;
+  "mutations/matchPlayers": typeof mutations_matchPlayers;
+  "queries/getActiveMatch": typeof queries_getActiveMatch;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

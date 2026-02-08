@@ -5,6 +5,7 @@ import { sanitizeExpression, evaluateExpression } from '@/utils/expression';
 import { isCorrectAnswer } from '@/utils/correctAnswer';
 import { getNumberFromString } from '@/utils/numberString';
 import { InferSelectModel } from 'drizzle-orm';
+import { NotSignedInError } from '@/types/errors';
 
 type ExerciseAttempt = InferSelectModel<typeof exerciseAttempts>;
 
@@ -21,6 +22,7 @@ export async function createAttempt(data: {
   const isCorrect = isCorrectAnswer(givenAnswer, correctAnswer);
 
   const user = await getUser();
+  if (!user) throw new NotSignedInError();
 
   const [attempt] = await db
     .insert(exerciseAttempts)

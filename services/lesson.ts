@@ -2,13 +2,13 @@ import { db } from "@/db/client";
 import { completedLessons } from "@/db/schema";
 import { getUser } from "@/lib/getUser";
 import { getLessonPathById, getCourseByPath } from "@/lib/lessons";
+import { CompletedLessonSelectModel } from "@/types";
+import { NotSignedInError } from "@/types/errors";
 import { and, desc, eq } from "drizzle-orm";
-import { InferSelectModel } from 'drizzle-orm';
 
-type CompletedLesson = InferSelectModel<typeof completedLessons>;
-
-export async function getLastLesson(course?: string): Promise<CompletedLesson | null> {
+export async function getLastLesson(course?: string): Promise<CompletedLessonSelectModel | null> {
   const user = await getUser();
+  if (!user) throw new NotSignedInError();
 
   const where = course
     ? and(
@@ -27,8 +27,9 @@ export async function getLastLesson(course?: string): Promise<CompletedLesson | 
   return lesson ?? null;
 }
 
-export async function registerLesson(lessonId: string): Promise<CompletedLesson> {
+export async function registerLesson(lessonId: string): Promise<CompletedLessonSelectModel> {
   const user = await getUser();
+  if (!user) throw new NotSignedInError();
 
   const lessonPath = getLessonPathById(lessonId);
   if (!lessonPath) {

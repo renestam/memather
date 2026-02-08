@@ -1,3 +1,6 @@
+import { completedLessons, users } from '@/db/schema';
+import { InferSelectModel } from 'drizzle-orm';
+
 export interface Problem {
   expression: string;
   hint?: string;
@@ -18,7 +21,7 @@ export type LessonMeta = {
 
 export type LessonMetaEntry = {
   id: string,
-  nextId: string | null, // ID of the following lesson
+  nextId: string | null, // id of the following lesson
   course: string | null,
   meta: {
     title: string,
@@ -26,3 +29,9 @@ export type LessonMetaEntry = {
     exercises?: Problem[],
   },
 };
+
+export type BattleMode = 'survival' | 'quickfire';
+
+// types from db
+export type CompletedLessonSelectModel = InferSelectModel<typeof completedLessons>;
+export type UserSelectModel = InferSelectModel<typeof users>;
