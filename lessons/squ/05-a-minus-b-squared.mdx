@@ -1,27 +1,51 @@
 export const meta = {
-  title: "Using (a−b)² formula",
-  description: "Square numbers below a base using (a−b)² = a² − 2ab + b².",
+  title: "Using (a−b)²",
+  description: "Square numbers just below a base like 100 using a fast mental method.",
   exercises: [
-    { expression: "98²", answer: 9604 },
-    { expression: "97²", answer: 9409 },
-    { expression: "93²", answer: 8649 },
+    { expression: "98²" },
+    { expression: "97²" },
+    { expression: "96²" },
+    { expression: "93²" },
+    { expression: "89²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Example: 98² → (100−2)² = 100² − 2×100×2 + 2² = 10000 − 400 + 4 = 9604",
+    "When a number is close to a base like 100, you can square it quickly.",
+    "Write it as (base − difference).",
   ]}
 />
 
 <LessonStep
   body={[
-    "Similarly, 97² → (100−3)² = 10000 − 600 + 9 = 9409",
+    "Method: (a − b)² = a² − 2ab + b²",
+    "For base 100:",
+    "Start with 10000",
+    "Subtract 200 × b",
+    "Add b²",
   ]}
 />
 
 <LessonStep
   body={[
-    "This trick is extremely fast for numbers near 100, 50, 1000, etc.",
+    "Example: 98²",
+    "98 = 100 − 2",
+    "10000 − 400 + 4 = 9604",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 97²",
+    "97 = 100 − 3",
+    "10000 − 600 + 9 = 9409",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "This works for any base like 10, 50, 100, or 1000.",
+    "The closer the number is to the base, the faster the calculation.",
   ]}
 />

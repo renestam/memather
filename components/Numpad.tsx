@@ -59,13 +59,13 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
             { type: ButtonType.NUMBER, label: '1', value: '1' },
             { type: ButtonType.NUMBER, label: '2', value: '2' },
             { type: ButtonType.NUMBER, label: '3', value: '3' },
-            { type: ButtonType.HINT, label: BUTTON_SYMBOLS.hint },
+            // { type: ButtonType.HINT, label: BUTTON_SYMBOLS.hint },
+            { type: ButtonType.SUBMIT, label: BUTTON_SYMBOLS.submit },
         ],
         [
             { type: ButtonType.NUMBER, label: '0', value: '0' },
             { type: ButtonType.NUMBER, label: ',', value: ',' },
             { type: ButtonType.NUMBER, label: symbols[Operator.SUB], value: '-' },
-            { type: ButtonType.SUBMIT, label: BUTTON_SYMBOLS.submit },
         ],
     ];
 
@@ -116,8 +116,10 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
         if (button.type === ButtonType.NUMBER && button.value === '0') className += 'aspect-square ';
         else className += 'aspect-square ';
 
-        if (button.type === ButtonType.SUBMIT) className += 'bg-muted';
+        if (button.type === ButtonType.SUBMIT) className += 'bg-muted ';
         else className += 'bg-muted-2 ';
+
+        if (button.type === ButtonType.SUBMIT) className += 'row-span-2 aspect-auto! ';
 
         return className;
     };

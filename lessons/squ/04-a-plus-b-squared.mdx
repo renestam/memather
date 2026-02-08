@@ -1,28 +1,51 @@
 export const meta = {
-  title: "Using (a+b)² formula",
-  description: "Square numbers mentally using (a+b)² = a² + 2ab + b².",
+  title: "Using (a+b)²",
+  description: "Square any number by splitting it into parts.",
   exercises: [
-    { expression: "13²", answer: 169 },
-    { expression: "17²", answer: 289 },
-    { expression: "24²", answer: 576 },
+    { expression: "13²" },
+    { expression: "17²" },
+    { expression: "24²" },
+    { expression: "32²" },
+    { expression: "46²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Break numbers into tens and ones.",
-    "Example: 24² → (20+4)²",
+    "You can square any number by splitting it into two parts.",
+    "Write the number as (a + b), then square each part.",
   ]}
 />
 
 <LessonStep
   body={[
-    "Apply the formula: 20² + 2×20×4 + 4² = 400 + 160 + 16 = 576",
+    "Rule: (a + b)² = a² + 2ab + b²",
+    "Think of it as:",
+    "square the first part",
+    "add twice their product",
+    "add the square of the last part",
   ]}
 />
 
 <LessonStep
   body={[
-    "This technique works for any number that can be split mentally.",
+    "Example: 24²",
+    "24 = 20 + 4",
+    "400 + 160 + 16 = 576",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 32²",
+    "32 = 30 + 2",
+    "900 + 120 + 4 = 1024",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Choose parts that are easy to square, like tens.",
+    "This method works for any two-digit number.",
   ]}
 />

@@ -1,31 +1,55 @@
 export const meta = {
   title: "Squares of 11–20",
-  description: "Learn squares of numbers just above 10 using patterns.",
+  description: "Square numbers near 10 using a simple mental method.",
   exercises: [
-    { expression: "11²", answer: 121 },
-    { expression: "12²", answer: 144 },
-    { expression: "13²", answer: 169 },
-    { expression: "14²", answer: 196 },
-    { expression: "15²", answer: 225 },
-    { expression: "16²", answer: 256 },
+    { expression: "11²" },
+    { expression: "12²" },
+    { expression: "13²" },
+    { expression: "14²" },
+    { expression: "15²" },
+    { expression: "16²" },
+    { expression: "17²" },
+    { expression: "18²" },
+    { expression: "19²" },
+    { expression: "20²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Numbers above 10 can be squared using mental patterns.",
-    "Example: 12² → 10² + 2×10×2 + 2² = 100 + 40 + 4 = 144",
+    "Numbers between 11 and 20 are close to 10.",
+    "You can square them by building from 10² = 100.",
   ]}
 />
 
 <LessonStep
   body={[
-    "This uses the formula (10 + n)² = 10² + 2×10×n + n²",
+    "Method: (10 + n)²",
+    "Start with 100",
+    "Add 20 × n",
+    "Then add n²",
   ]}
 />
 
 <LessonStep
   body={[
-    "Practice with 11² through 20² to get comfortable with mental expansion.",
+    "Example: 12²",
+    "12 = 10 + 2",
+    "100 + 40 + 4 = 144",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 17²",
+    "17 = 10 + 7",
+    "100 + 140 + 49 = 289",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "With practice, this becomes fast mental math.",
+    "Try to do the steps in your head.",
   ]}
 />

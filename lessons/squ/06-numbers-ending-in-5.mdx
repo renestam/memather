@@ -1,29 +1,59 @@
 export const meta = {
   title: "Numbers ending in 5",
-  description: "Square numbers ending in 5 using the n(n+1)25 trick.",
+  description: "Square numbers ending in 5 using the fast n(n+1)25 trick.",
   exercises: [
-    { expression: "25²", answer: 625 },
-    { expression: "35²", answer: 1225 },
-    { expression: "65²", answer: 4225 },
+    { expression: "15²" },
+    { expression: "25²" },
+    { expression: "35²" },
+    { expression: "45²" },
+    { expression: "55²" },
+    { expression: "65²" },
+    { expression: "75²" },
+    { expression: "85²" },
+    { expression: "95²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Split the number: 25 → 2 and 5",
-    "Multiply the first part by (first+1): 2×3=6",
-    "Append 25 → 625",
+    "Numbers ending in 5 have a special pattern when squaring.",
+    "Split the number into two parts: all digits except 5, and the 5 itself.",
   ]}
 />
 
 <LessonStep
   body={[
-    "Example: 35² → 3×4=12 → append 25 → 1225",
+    "Step 1: Take the first part (tens digit(s))",
+    "Step 2: Multiply it by (first part + 1)",
+    "Step 3: Append 25 to the result",
   ]}
 />
 
 <LessonStep
   body={[
-    "This is a fast mental trick for all numbers ending in 5.",
+    "Example: 25²",
+    "First part = 2 → multiply 2×3 = 6 → append 25 → 625",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 35²",
+    "First part = 3 → multiply 3×4 = 12 → append 25 → 1225",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 65²",
+    "First part = 6 → 6×7 = 42 → append 25 → 4225",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Try it with these numbers ending in 5: 15, 45, 55, 75, 85, 95",
+    "This trick works for any number ending in 5",
+    "It’s often faster than regular multiplication",
   ]}
 />

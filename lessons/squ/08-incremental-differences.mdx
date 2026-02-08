@@ -1,22 +1,39 @@
 export const meta = {
   title: "Incremental differences",
-  description: "Calculate the next square by adding the next odd number.",
+  description: "Calculate consecutive squares by finding the difference: the next odd number.",
   exercises: [
-    { expression: "1²→2²", answer: 4 },
-    { expression: "2²→3²", answer: 9 },
-    { expression: "3²→4²", answer: 16 },
+    { expression: "2² - 1²" },
+    { expression: "3² - 2²" },
+    { expression: "4² - 3²" },
+    { expression: "5² - 4²" },
+    { expression: "6² - 5²" },
   ],
 };
 
 <LessonStep
   body={[
-    "The difference between consecutive squares is the next odd number.",
-    "Example: 3²=9, next square 4²=9+7=16",
+    "The difference between consecutive squares is always the next odd number.",
+    "Formula: (n+1)² - n² = 2n + 1",
   ]}
 />
 
 <LessonStep
   body={[
-    "This pattern works for all consecutive numbers.",
+    "Example: 3² - 2² = 9 - 4 = 5",
+    "5 is the next odd number after 3²",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 4² - 3² = 16 - 9 = 7",
+    "7 is the next odd number after 4²",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Use this trick to quickly find the next square:",
+    "Add the difference (next odd number) to the current square to get the next square.",
   ]}
 />

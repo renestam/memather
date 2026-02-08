@@ -1,22 +1,43 @@
 export const meta = {
   title: "Squares of large tens",
-  description: "Square multiples of 10 quickly.",
+  description: "Square multiples of 10 quickly by using the tens digit.",
   exercises: [
-    { expression: "40²", answer: 1600 },
-    { expression: "50²", answer: 2500 },
-    { expression: "60²", answer: 3600 },
+    { expression: "10²" },
+    { expression: "20²" },
+    { expression: "30²" },
+    { expression: "40²" },
+    { expression: "50²" },
+    { expression: "60²" },
+    { expression: "70²" },
+    { expression: "80²" },
+    { expression: "90²" },
+    { expression: "100²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Simply multiply the tens digit by itself and append two zeros.",
-    "Example: 40² → 4²=16 → append 00 → 1600",
+    "For numbers ending in 0, just square the tens digit and append two zeros.",
+    "Example: 40² → tens digit = 4 → 4² = 16 → append 00 → 1600",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 70² → tens digit = 7 → 7² = 49 → append 00 → 4900",
   ]}
 />
 
 <LessonStep
   body={[
     "This trick works for any multiple of 10.",
+    "It’s a quick mental shortcut instead of multiplying the full number.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Try it with 10², 20², 30², 50², 80², and 100².",
+    "Notice the pattern: the square grows rapidly as the tens digit increases.",
   ]}
 />

@@ -4,28 +4,25 @@ export function evaluateExpression(expression: string): number | null {
     try {
         const cleaned = sanitizeExpression(expression);
 
-        // Allow only safe math characters
-        const sanitized = cleaned.replace(/[^0-9+\-*/^().]/g, '');
+        // Remove all spaces
+        const noSpaces = cleaned.replace(/\s+/g, '');
 
-        // Reject if anything was removed (means invalid characters were present)
-        if (sanitized !== cleaned) return null;
+        // Allow only safe characters: digits, operators, parentheses, caret
+        const sanitized = noSpaces.replace(/[^0-9+\-*/^().]/g, '');
 
-        // Prevent dangerous patterns
-        if (
-            /[\d)]([+\-*/^]{2,})/.test(sanitized) || // consecutive operators
-            /\(\)/.test(sanitized)                   // empty parentheses
-        ) {
+        if (sanitized !== noSpaces) return null; // invalid chars
+
+        // Prevent consecutive operators
+        if (/[\d)]([+\-*/^]{2,})/.test(sanitized) || /\(\)/.test(sanitized)) {
             return null;
         }
 
         // Convert ^ to JS exponentiation
-        const evalExpr = sanitized.replace(/\^/g, '**');
+        const jsExpr = sanitized.replace(/\^/g, '**');
 
-        const result = Function(`"use strict"; return (${evalExpr})`)();
+        const result = Function(`"use strict"; return (${jsExpr})`)();
 
-        return typeof result === 'number' && isFinite(result)
-            ? result
-            : null;
+        return typeof result === 'number' && isFinite(result) ? result : null;
     } catch {
         return null;
     }
@@ -59,8 +56,11 @@ export function isValidExpression(expression: string): boolean {
 export function sanitizeExpression(expression: string): string {
     if (typeof expression !== 'string' || expression.length === 0) return expression;
 
+    // Remove spaces upfront
+    let normalized = expression.replace(/\s+/g, '');
+
     // Normalize common math symbols
-    let normalized = expression
+    normalized = normalized
         .replace(/÷/g, '/')
         .replace(/[–−]/g, '-')   // en dash + unicode minus
         .replace(/×/g, '*')
@@ -72,18 +72,15 @@ export function sanitizeExpression(expression: string): string {
         '⁻': '-', '⁺': '+', '⁽': '(', '⁾': ')'
     };
 
-    const withCaret = normalized.replace(
-        /([0-9\)])([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g,
-        (match, base, sup) => {
-            const mapped = sup.split('').map((ch: string | number) => SUP_MAP[ch] ?? ch).join('');
-            return base + '^' + mapped;
-        }
-    );
+    // Replace all superscripts with ^ notation
+    normalized = normalized.replace(/([0-9\)\-+])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (match, base, sup) => {
+        const mapped = sup.split('').map((ch: string | number) => SUP_MAP[ch] ?? ch).join('');
+        return base + '^' + mapped;
+    });
 
-    const final = withCaret.replace(
-        /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁽⁾]/g,
-        ch => SUP_MAP[ch] ?? ch
-    );
+    // Replace remaining superscripts (standalone)
+    normalized = normalized.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, ch => SUP_MAP[ch] ?? ch);
 
-    return final;
+    return normalized;
 }
+

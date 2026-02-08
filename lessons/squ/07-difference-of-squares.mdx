@@ -1,21 +1,49 @@
 export const meta = {
   title: "Difference of squares",
-  description: "Use a² − b² = (a−b)(a+b) to calculate squares near each other.",
+  description: "Use a² − b² = (a−b)(a+b) to calculate squares near each other quickly.",
   exercises: [
-    { expression: "49²", answer: 2401 },
-    { expression: "51²", answer: 2601 },
-    { expression: "52²", answer: 2704 },
+    { expression: "48²" },
+    { expression: "49²" },
+    { expression: "50²" },
+    { expression: "51²" },
+    { expression: "52²" },
+    { expression: "53²" },
   ],
 };
 
 <LessonStep
   body={[
-    "Example: 51² − 49² → (51−49)(51+49) = 2×100 = 200",
+    "The difference of squares formula: a² − b² = (a−b)(a+b).",
+    "This is useful when you know a nearby square.",
   ]}
 />
 
 <LessonStep
   body={[
-    "Use this trick to calculate squares near a known square quickly.",
+    "Example: 51² − 49²",
+    "Subtract the squares of two close numbers:",
+    "(51−49) × (51+49) = 2 × 100 = 200",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "If you know 49² = 2401, then 51² = 49² + 200 = 2601",
+    "This trick is faster than multiplying 51 × 51 directly.",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Example: 52² − 50²",
+    "(52−50) × (52+50) = 2 × 102 = 204",
+    "If 50² = 2500, then 52² = 2500 + 204 = 2704",
+  ]}
+/>
+
+<LessonStep
+  body={[
+    "Try using this with squares near 40, 60, or 100 for practice.",
+    "It works for any numbers close to each other.",
   ]}
 />
