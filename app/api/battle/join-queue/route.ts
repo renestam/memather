@@ -5,11 +5,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
     try {
-        useMutation(internal.mutations.joinQueue, {
-            userId: 'userId'
-        });
-        const lesson = await registerLesson(lessonId);
-        return NextResponse.json({ ok: true, lesson });
+        useMutation(internal.mutations.joinQueue);
+        return NextResponse.json({ ok: true });
     } 
     catch (e) {
         console.log('Error joining queue', e)
