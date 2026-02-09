@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
     try {
-        useMutation(internal.mutations.joinQueue);
+        //useMutation(internal.mutations.joinQueue);
         return NextResponse.json({ ok: true });
     } 
     catch (e) {
