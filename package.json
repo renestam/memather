@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others \"npm run next:dev\" \"npm run convex:dev\"",
+    "dev": "npx next dev",
+    "build": "npx convex deploy --cmd 'npm run build'",
     "next:dev": "npx next dev",
     "next:build": "npx next build",
     "next:start": "npx next start",
