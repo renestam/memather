@@ -55,8 +55,8 @@ const ExercisePage = ({ params }: { params: Record<string, string | string[] | u
     operator = Operator.ADD;
   }
   
-  const min = Number(params?.[ExerciseParam.MIN]) || 5;
-  const max = Number(params?.[ExerciseParam.MAX]) || 40;
+  const min = Number(params?.[ExerciseParam.MIN]) ?? 5;
+  const max = Number(params?.[ExerciseParam.MAX]) ?? 40;
   const count = Number(params?.[ExerciseParam.COUNT]) || 12;
 
   const problems = generateProblems(operator as Operator, min, max, count);

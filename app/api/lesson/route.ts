@@ -1,19 +1,19 @@
-import { getLastLesson, registerLesson } from '@/services/lesson';
+import { getLastLessonPerCourse, registerLesson } from '@/services/lesson';
+import { NotSignedInError } from '@/types/errors';
 import { NextRequest, NextResponse } from 'next/server';
+import { notSignedInResponse, unexpectedResponse } from '../responses';
 
-// get the lesson after the last completed one
-export async function GET(req: NextRequest) {
+// get the last completed lessons for each course
+export async function GET() {
     try {
-        const course = req.nextUrl.searchParams.get('course');
-        const nextLesson = await (course ? getLastLesson(course) : getLastLesson());
-        return NextResponse.json({ ok: true, nextLesson });
+        const lastLessons = await getLastLessonPerCourse();
+        return NextResponse.json({ ok: true, lastLessons });
     } 
     catch (e) {
+        if (e instanceof NotSignedInError) return notSignedInResponse;
+
         console.log('Error fetching the next lesson.', e);
-        return NextResponse.json(
-            { message: 'An unexpected error occurred while fetching lesson.'},
-            { status: 500 },
-        );
+        return unexpectedResponse;
     }
 };
 
@@ -32,10 +32,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, lesson });
     } 
     catch (e) {
+        if (e instanceof NotSignedInError) return notSignedInResponse;
+
         console.log('Error registering complete lesson.', e)
-        return NextResponse.json(
-            { message: 'An unexpected error occurred while registering lesson.'},
-            { status: 500 },
-        );
+        return unexpectedResponse;
     }
 }

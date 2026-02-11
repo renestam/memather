@@ -4,6 +4,8 @@ import { isValidExpression } from '@/utils/expression';
 import { isValidNumberString } from '@/utils/numberString';
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod';
+import { notSignedInResponse, unexpectedResponse } from '../responses';
+import { NotSignedInError } from '@/types/errors';
 
 const registerExerciseAttemptSchema = z.object({
   mode: z.enum(exerciseModeValues),
@@ -34,10 +36,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, attempt });
   } 
   catch (e) {
+    if (e instanceof NotSignedInError) return notSignedInResponse;
+
     console.error(e);
-    return NextResponse.json(
-      { error: 'Failed to create exercise attempt.' },
-      { status: 500 }
-    );
+    return unexpectedResponse;
   }
 }

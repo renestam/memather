@@ -1,63 +1,48 @@
 import Navbar from "@/components/Navbar";
-import { getLessonMetasByCategory, getNextLessonIdById } from "@/lib/lessons";
+import { getFirstLessonIdByCourse, getLessonMetasByCourse, getNextLessonIdById } from "@/lib/lessons";
 import LearnPageClient from "./LearnPage.client";
 import Footer from "@/components/Footer";
-import { categories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/types";
-import { getLastLesson } from "@/services/lesson";
+import { CompletedLessonSelectModel, courseCategories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/types";
+import { getLastLessonPerCourse } from "@/services/lesson";
 
 type Props = {
-  searchParams: {
-    course?: string;
-  };
+  searchParams: { course?: string }
 };
 
 const LearnPage = async ({ searchParams }: Props) => {
+  // SELECTED COURSE
   searchParams = await searchParams;
-  
-  const courseParam = searchParams.course && categories.includes(searchParams.course as CourseCategory)
+  const courseParam = searchParams.course && courseCategories.includes(searchParams.course as CourseCategory)
       ? (searchParams.course as CourseCategory)
       : null;
 
   let selectedCourse: CourseCategory = courseParam ?? defaultCourse;
 
-  let lastLesson;
+  // SELECTED LESSONS
+  let lastLessons: Record<CourseCategory, CompletedLessonSelectModel | null> = {} as Record<CourseCategory, CompletedLessonSelectModel | null>; // the last completed lessons in each course
+  let nextLessonIds: (string | null )[] = []; // the lesson the user should do next in each course
 
-  if (!courseParam) {
-    try {
-      lastLesson = await getLastLesson(); // get the last lesson in any course
-      const course = lastLesson?.course;
-      if (categories.includes(course as CourseCategory)) {
-        selectedCourse = course as CourseCategory;
-      }
-    } catch (e) {}
-  }
+  try {
+    lastLessons = await getLastLessonPerCourse();
+  } finally {}
 
+  nextLessonIds = courseCategories.map(course => 
+    lastLessons[course]
+      ? getNextLessonIdById(lastLessons[course]?.lessonId) // next lesson in course
+      : getFirstLessonIdByCourse(defaultCourse) // first lesson in default course
+  );
+
+  // LIST OF ALL LESSONS
   const lessonsByCourse = Object.fromEntries(
     await Promise.all(
-      categories.map(async (category) => [
+      courseCategories.map(async (category) => [
         category,
-        await getLessonMetasByCategory(category),
+        await getLessonMetasByCourse(category),
       ])
     )
   ) as Record<CourseCategory, LessonMetaEntry[]>;
-  
-  let nextLessonId: string | null;
-  try {
-    // if courseParam exists, lastLesson has not yet been fetched
-    if (courseParam) {
-      lastLesson = await getLastLesson(selectedCourse);
-    }
 
-    const firstLessonId = lessonsByCourse[selectedCourse][0].id;
-    nextLessonId = lastLesson 
-      ? getNextLessonIdById(lastLesson.lessonId) ?? firstLessonId 
-      : firstLessonId;
-  } 
-  catch (e) {
-    console.log(`Error fetching next lesson's ID: ${e}`);
-    nextLessonId = null;
-  }
-
+  // PAGE CONTENT
   return (
     <div className="min-h-dvh flex flex-col justify-between">
       <div className="hidden">Learn mental math with MeMather! Learn new concepts step by step with tons of lessons, learning theory and practicing real problems.</div>
@@ -65,7 +50,7 @@ const LearnPage = async ({ searchParams }: Props) => {
       <LearnPageClient 
         lessonsByCourse={lessonsByCourse} 
         selectedCourse={selectedCourse} 
-        selectedLessonId={nextLessonId}
+        selectedLessonIds={nextLessonIds}
       />
       <Footer />
     </div>

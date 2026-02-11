@@ -10,7 +10,7 @@ export const exerciseModeValues = ['practice', 'lesson', 'battle'] as const;
 export type ExerciseMode = typeof exerciseModeValues[number];
 
 export type CourseCategory = 'add' | 'mul' | 'squ';
-export const categories: CourseCategory[] = ['add', 'mul', 'squ'];
+export const courseCategories: CourseCategory[] = ['add', 'mul', 'squ'];
 export const defaultCourse: CourseCategory = 'add';
 
 export type LessonMeta = {

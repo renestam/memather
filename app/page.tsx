@@ -4,25 +4,32 @@ import { SignedIn, UserButton } from '@clerk/nextjs';
 import { auth, currentUser } from '@clerk/nextjs/server';
 import Navbar from '@/components/Navbar';
 import HomePageClient from './HomePageClient';
-import { getLastLesson } from '@/services/lesson';
-import { getNextLessonIdById } from '@/lib/lessons';
+import { getLastLessonOverall } from '@/services/lesson';
+import { getCourseByPath, getLessonByPath, getLessonPathById, getNextLessonIdById } from '@/lib/lessons';
+import { getCourseName } from '@/utils/courseName';
 
 const HomePage = async () => {
+  // WELCOME MESSAGE
   const { isAuthenticated } = await auth();
   const user = await currentUser();
 
   const welcomeMessage = isAuthenticated 
-    ? `Welcome, ${user?.firstName ?? user?.username}!`
-    : 'Welcome to MeMather!'
-
+    ? `Hi, ${user?.firstName ?? user?.username}!`
+    : 'Welcome to MeMather!';
+  
+  // NEXT LESSON
   let nextLessonId;
+  let nextLessonText;
   try {
-    const lastLesson = await getLastLesson();
+    const lastLesson = await getLastLessonOverall();
     nextLessonId = lastLesson ? getNextLessonIdById(lastLesson.lessonId) : null;
-  } catch (e) {
-    nextLessonId = null
-  }
+    const lessonPath = getLessonPathById(nextLessonId);
+    const { Content, meta } = await getLessonByPath(lessonPath);
+    const nextLesson = { Content, meta };
+    nextLessonText = `${getCourseName(getCourseByPath(lessonPath), true)}: ${nextLesson.meta.description}`;
+  } finally {}
 
+  // CONTENT
   return (
     <div className="min-h-dvh flex flex-col justify-between">
       {/* seo/search result text */}
@@ -31,25 +38,25 @@ const HomePage = async () => {
       <Navbar />
 
       <Section>
-        <div className="flex gap-3 items-center">
+        <div className="flex gap-3 items-center py-4 sm:pb-6">
           <SignedIn>
-            <div className="pb-0.5">
+            <div>
               <UserButton
                 appearance={{
                   elements: {
-                    userButtonAvatarBox: {
-                      width: 50,
-                      height: 50,
-                    },
+                    userButtonAvatarBox: { width: 50, height: 50 },
                   },
                 }}
               />
             </div>
           </SignedIn>
-          <h1 className="pl-3.5 md:pl-1 text-2xl! min-[25rem]:text-3xl!">{welcomeMessage}</h1>
+          <h1 className="pt-0 pb-1 sm:pb-2 pl-3.5 md:pl-1 text-2xl! min-[25rem]:text-3xl!">{welcomeMessage}</h1>
         </div>
 
-        <HomePageClient nextLessonId={nextLessonId} />
+        <HomePageClient 
+          nextLessonId={nextLessonId}
+          nextLessonText={nextLessonText}
+        />
       </Section>
 
       <Footer />

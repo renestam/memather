@@ -6,47 +6,27 @@ import { Operator, operatorLabels } from '../practice/config'
 import { cn } from '@/utils/className'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { CourseCategory, LessonMetaEntry } from '@/types'
+import { courseCategories, CourseCategory, LessonMetaEntry } from '@/types'
+import { getCourseName } from '@/utils/courseName'
 
 type Props = {
   lessonsByCourse: Record<CourseCategory, LessonMetaEntry[]>
   selectedCourse: CourseCategory
-  selectedLessonId: string | null
+  selectedLessonIds: (string | null)[]
 };
 
-const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: Props) => {
+const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonIds }: Props) => {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const [course, setCourse] = useState<CourseCategory>(selectedCourse)
-  const onSetCourse = (course: CourseCategory) => {
-    setCourse(course);
-
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('course', course);
-
-    router.replace(`?${params.toString()}`); // updates URL without full reload
-  }
 
   const lessons = lessonsByCourse[course]
+  const selectedLessonId = selectedLessonIds?.[courseCategories.indexOf(course)];
   const selectedLessonIndex = selectedLessonId 
     ? lessons.findIndex(lesson => lesson.id == selectedLessonId)
-    : 0;
+    : lessons.length;
 
-  const getCourseName = (cat: CourseCategory, fullName: boolean): string => {
-    switch (cat) {
-      case 'add':
-        return fullName ? 'Addition' : operatorLabels[Operator.ADD];
-      case 'mul':
-        return fullName ? 'Multiplication' : operatorLabels[Operator.MUL];
-      case 'squ':
-        return fullName ? 'Squares' : operatorLabels[Operator.SQU];
-      default: 
-        return 'Unknown';
-    }
-  }
-
-  const startLesson = (id: string) => {
+  const onStartLesson = (id: string) => {
     router.push(`/lesson/${id}`)
   }
 
@@ -67,7 +47,7 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: 
             {(Object.keys(lessonsByCourse) as CourseCategory[]).map((cat) => (
                 <button
                     key={cat}
-                    onClick={() => onSetCourse(cat)}
+                    onClick={() => setCourse(cat)}
                     className={cn(
                       'btn p-0 h-18',
                       course == cat ? 'btn-primary text-xl min-[25rem]:text-2xl px-5 w-[calc(50%-.3rem)]' : 'btn-secondary w-[calc(25%-.6rem)]', 
@@ -87,7 +67,7 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonId }: 
                 <button 
                   key={id} 
                   disabled={idx > selectedLessonIndex}
-                  onClick={() => startLesson(id)} 
+                  onClick={() => onStartLesson(id)} 
                   className={cn(
                     'card rounded-xl! text-start hover:*:*:text-onmuted px-7 py-6 border-2 disabled:cursor-default',
                     'flex-row justify-between items-center gap-10',

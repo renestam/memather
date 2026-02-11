@@ -24,7 +24,7 @@ export const completedLessons = pgTable(
   {
     userId: uuid('user_id').notNull().references(() => users.id),
     lessonId: text('lesson_id').notNull(),
-    course: text('course'),
+    course: text('course').notNull(),
     completedAt: timestamp('completed_at').defaultNow(),
   },
   (table) => [
