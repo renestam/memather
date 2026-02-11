@@ -5,6 +5,7 @@ import Link from "next/link";
 import { operatorLabels, Operator } from "./practice/config";
 import { useRouter } from "next/navigation";
 import { cn } from "@/utils/className";
+import { BattleMode } from "@/types";
 
 type Props = {
   nextLessonId: string | null
@@ -12,6 +13,8 @@ type Props = {
 };
 
 const HomePageClient = ({ nextLessonId, nextLessonText }: Props) => {
+  const router = useRouter();
+
   interface LinkButton {
       text: string;
       path: string;
@@ -27,10 +30,12 @@ const HomePageClient = ({ nextLessonId, nextLessonText }: Props) => {
       { text: 'Custom', path: '/practice', textClass: 'text-xl font-semibold' }
   ];
 
-  const router = useRouter();
-
   const onStartNextStep = () => {
-      router.push(`/lesson/${nextLessonId}`);
+    router.push(`/lesson/${nextLessonId}`);
+  }
+
+  const onStartBattle = (mode: BattleMode) => {
+    router.push(`/battle?mode=${mode}`);
   }
 
   return (
@@ -80,14 +85,14 @@ const HomePageClient = ({ nextLessonId, nextLessonText }: Props) => {
           description="Put your skills to the test by going head to head against real people around the globe."
         >
           <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
-            <Link href="/battle" className="card card-primary">
+            <button onClick={() => onStartBattle('survival')} className="card card-primary">
               <h3 className="text-xl text-onmuted ">Survival</h3>
               <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
-            </Link>
-            <Link href="/battle" className="card card-primary">
+            </button>
+            <button onClick={() => onStartBattle('quickfire')} className="card card-primary">
               <h3 className="text-xl text-onmuted">Quickfire</h3>
               <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
-            </Link>
+            </button>
           </div>
         </Card>
 

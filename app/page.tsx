@@ -1,12 +1,13 @@
-import Footer from '@/components/Footer';
-import Section from '@/components/Section';
 import { SignedIn, UserButton } from '@clerk/nextjs';
 import { auth, currentUser } from '@clerk/nextjs/server';
-import Navbar from '@/components/Navbar';
-import HomePageClient from './HomePageClient';
 import { getLastLessonOverall } from '@/services/lesson';
 import { getCourseByPath, getLessonByPath, getLessonPathById, getNextLessonIdById } from '@/lib/lessons';
 import { getCourseName } from '@/utils/courseName';
+
+import Footer from '@/components/Footer';
+import Section from '@/components/Section';
+import Navbar from '@/components/Navbar';
+import HomePageClient from './HomePageClient';
 
 const HomePage = async () => {
   // WELCOME MESSAGE

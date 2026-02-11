@@ -31,6 +31,7 @@ export type LessonMetaEntry = {
 };
 
 export type BattleMode = 'survival' | 'quickfire';
+export const battleModes = ['survival', 'quickfire'];
 
 // types from db
 export type CompletedLessonSelectModel = InferSelectModel<typeof completedLessons>;

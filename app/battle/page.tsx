@@ -1,13 +1,19 @@
 'use client';
 
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/convex/_generated/api";
+import { battleModes } from "@/types";
 import { useQuery, useMutation } from "convex/react";
-import { useState } from "react";
-import BattlePage from "./BattlePage";
+
 import BattleHomePage from "./BattleHomePage";
+import BattlePage from "./BattlePage";
 import BattleQueuePage from "./BattleQueuePage";
 
 const BattleManagerPage = () => {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  
   const activeBattle = useQuery(api.battles.getActiveBattle);
   const queueEntry = useQuery(api.queue.getQueueEntry);
   
@@ -22,24 +28,27 @@ const BattleManagerPage = () => {
       await joinQueue({ mode });
     } catch (err) {
       console.error("Failed to join:", err);
+    } finally {
       setIsRequesting(false);
     }
   };
 
-  const onCancelQueue = async () => {
-    try {
-      await leaveQueue();
-    } catch (err) {
-      console.error("Failed to leave queue:", err);
+  // no ongoing battle - start one from params if available
+  useEffect(() => {
+    const mode = searchParams.get('mode') ?? '';
+    if (battleModes.includes(mode) && !activeBattle && !queueEntry && !isRequesting) {
+      onJoinQueue(mode);
+      router.replace('/battle'); // remove params from route
     }
-  };
+  }, [searchParams, activeBattle, queueEntry, router]);
 
+  // page returns
   if (activeBattle) {
     return <BattlePage activeBattle={activeBattle} />;
   }
   
   if (isRequesting || queueEntry) {
-    return <BattleQueuePage onCancelQueue={onCancelQueue} />
+    return <BattleQueuePage onCancelQueue={() => leaveQueue()} />
   }
 
   return <BattleHomePage onJoinQueue={onJoinQueue} />;
