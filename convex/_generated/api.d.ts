@@ -8,8 +8,8 @@
  * @module
  */
 
-import type * as mutations_joinQueue from "../mutations/joinQueue.js";
-import type * as queries_getActiveMatch from "../queries/getActiveMatch.js";
+import type * as battles from "../battles.js";
+import type * as queue from "../queue.js";
 
 import type {
   ApiFromModules,
@@ -18,8 +18,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  "mutations/joinQueue": typeof mutations_joinQueue;
-  "queries/getActiveMatch": typeof queries_getActiveMatch;
+  battles: typeof battles;
+  queue: typeof queue;
 }>;
 
 /**

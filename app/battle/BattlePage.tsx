@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
 
-const BattlePage = () => {
+const BattlePage = ({ activeBattle }: { activeBattle: any}) => {
     return (
         <div>
             <Navbar />

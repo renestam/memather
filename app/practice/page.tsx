@@ -1,6 +1,6 @@
 import { PageSearchParamsProps } from "../types";
 import CustomizePage from "./CustomizePage.client"
-import ExercisePage from "./ExercisePage"
+import ExercisePage from "./PracticePage"
 import { ExerciseParam } from "./config";
 
 const PracticePage = async ({ searchParams }: PageSearchParamsProps) => {

@@ -1,46 +1,48 @@
-import Card from "@/components/Card";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import Section from "@/components/Section";
-import Link from "next/link";
+'use client';
 
-const BattleHomePage = () => {
-  return (
-    <div className="min-h-dvh flex flex-col justify-between">
-      {/* seo/search result text */}
-      <div className="hidden">Put your math skills to the test with MeMather! Choose between two different modes, Survival and Quickfire, and battle against fellow Mathers around the globe!</div>
+import { api } from "@/convex/_generated/api";
+import { useQuery, useMutation } from "convex/react";
+import { useState } from "react";
+import BattlePage from "./BattlePage";
+import BattleHomePage from "./BattleHomePage";
+import BattleQueuePage from "./BattleQueuePage";
 
-      <Navbar />
+const BattleManagerPage = () => {
+  const activeBattle = useQuery(api.battles.getActiveBattle);
+  const queueEntry = useQuery(api.queue.getQueueEntry);
+  
+  const joinQueue = useMutation(api.queue.joinQueue);
+  const leaveQueue = useMutation(api.queue.leaveQueue);
 
-      <Section>
-        <h1 className="pl-3.5 md:pl-1">Choose your battle!</h1>
+  const [isRequesting, setIsRequesting] = useState(false);
 
-        <div className='w-full flex flex-col items-start md:grid md:grid-cols-2 gap-5'>
+  const onJoinQueue = async (mode: string) => {
+    setIsRequesting(true);
+    try {
+      await joinQueue({ mode });
+    } catch (err) {
+      console.error("Failed to join:", err);
+      setIsRequesting(false);
+    }
+  };
 
-          <Card 
-            title="Survival" 
-            description="The person who gets the most questions right in 2 minutes wins. But beware! If you get 3 wrong answers you won't get any more questions."
-          >
-            <Link href="/battle" className="card card-primary">
-              <h3 className="text-xl text-center text-onmuted">Play Survival!</h3>
-            </Link>
-          </Card>
+  const onCancelQueue = async () => {
+    try {
+      await leaveQueue();
+    } catch (err) {
+      console.error("Failed to leave queue:", err);
+    }
+  };
 
-          <Card 
-            title="Quickfire"
-            description="First person to answer correctly gets a point. If you answer incorrectly there's a 3 second cooldown before you can try again. The one with the highest score after 15 rounds is victorious."
-          >
-            <Link href="/battle" className="card card-primary">
-              <h3 className="text-xl text-onmuted ">Play Quickfire!</h3>
-            </Link>
-          </Card>
+  if (activeBattle) {
+    return <BattlePage activeBattle={activeBattle} />;
+  }
+  
+  if (isRequesting || queueEntry) {
+    return <BattleQueuePage onCancelQueue={onCancelQueue} />
+  }
 
-        </div>
-      </Section>
-
-      <Footer />
-    </div>
-  );
+  return <BattleHomePage onJoinQueue={onJoinQueue} />;
 }
 
-export default BattleHomePage;
+export default BattleManagerPage;

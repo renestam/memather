@@ -14,7 +14,8 @@
     "lint": "npx eslint"
   },
   "dependencies": {
-    "@clerk/nextjs": "^6.37.1",
+    "@clerk/nextjs": "^6.37.3",
+    "@convex-dev/auth": "^0.0.90",
     "@heroui/button": "^2.2.29",
     "@heroui/navbar": "^2.2.27",
     "@heroui/react": "^2.8.7",
