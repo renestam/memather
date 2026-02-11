@@ -29,7 +29,7 @@ const LearnPage = async ({ searchParams }: Props) => {
   nextLessonIds = courseCategories.map(course => 
     lastLessons[course]
       ? getNextLessonIdById(lastLessons[course]?.lessonId) // next lesson in course
-      : getFirstLessonIdByCourse(defaultCourse) // first lesson in default course
+      : getFirstLessonIdByCourse(course) // first lesson in default course
   );
 
   // LIST OF ALL LESSONS
