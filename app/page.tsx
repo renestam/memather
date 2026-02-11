@@ -18,8 +18,8 @@ const HomePage = async () => {
     : 'Welcome to MeMather!';
   
   // NEXT LESSON
-  let nextLessonId;
-  let nextLessonText;
+  let nextLessonId = null;
+  let nextLessonText = null;
   try {
     const lastLesson = await getLastLessonOverall();
     nextLessonId = lastLesson ? getNextLessonIdById(lastLesson.lessonId) : null;
@@ -27,8 +27,8 @@ const HomePage = async () => {
     const { Content, meta } = await getLessonByPath(lessonPath);
     const nextLesson = { Content, meta };
     nextLessonText = `${getCourseName(getCourseByPath(lessonPath), true)}: ${nextLesson.meta.description}`;
-  } finally {}
-
+  } catch {} 
+  
   // CONTENT
   return (
     <div className="min-h-dvh flex flex-col justify-between">

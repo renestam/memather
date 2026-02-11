@@ -42,7 +42,7 @@ const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEn
                 method: 'POST',
                 body: JSON.stringify({ lessonId: metaEntry.id }),
             });
-        } catch (e) {} // disregard failure for now
+        } catch {} // disregard failure for now
     }
 
     const meta = metaEntry.meta;

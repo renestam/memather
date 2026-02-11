@@ -24,7 +24,7 @@ const LearnPage = async ({ searchParams }: Props) => {
 
   try {
     lastLessons = await getLastLessonPerCourse();
-  } finally {}
+  } catch {}
 
   nextLessonIds = courseCategories.map(course => 
     lastLessons[course]

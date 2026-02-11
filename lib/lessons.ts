@@ -9,7 +9,7 @@ export const getLessonByPath = async (path: string | null) => {
       );
       console.log(meta.title);
       return { Content, meta };
-    } finally {}
+    } catch {}
   }
   return { Content: null, meta: null };
 }

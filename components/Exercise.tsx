@@ -29,7 +29,7 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
                     answer: givenAnswer,
                 }),
             });
-        } catch (e) {} // disregard failure for now
+        } catch {} // disregard failure for now
     };
 
     const onSubmit = (answer: string) => {
