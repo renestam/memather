@@ -1,15 +1,17 @@
 'use client';
 
-import ProgressBar from "@/app/practice/ProgressBar.client";
 import { cn } from "@/utils/className";
 import { useRouter } from "next/navigation";
-import React from "react";
+import { LessonMetaEntry } from "@/types";
 import { ReactNode, useState } from "react";
-import StepWrapper from "./StepWrapper";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
+
+import React from "react";
+import ProgressBar from "@/app/practice/ProgressBar.client";
+import StepWrapper from "./StepWrapper";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
-import { LessonMetaEntry } from "@/types";
+
 
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();

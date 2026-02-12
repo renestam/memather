@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import ProgressBar from "./ProgressBar.client";
-import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
-import Exercise from "@/components/Exercise";
 import { Problem } from "@/types";
+import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
+
+import ProgressBar from "./ProgressBar.client";
+import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
 
 const ExercisePageClient = ({ problems }: { problems: Problem[]}) => {

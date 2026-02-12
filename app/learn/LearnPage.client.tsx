@@ -1,13 +1,13 @@
 'use client'
 
-import Section from '@/components/Section'
 import { useState } from 'react'
-import { Operator, operatorLabels } from '../practice/config'
-import { cn } from '@/utils/className'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { courseCategories, CourseCategory, LessonMetaEntry } from '@/types'
 import { getCourseName } from '@/utils/courseName'
+import { cn } from '@/utils/className'
+
+import Section from '@/components/Section'
 
 type Props = {
   lessonsByCourse: Record<CourseCategory, LessonMetaEntry[]>

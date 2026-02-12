@@ -1,9 +1,10 @@
-import Navbar from "@/components/Navbar";
 import { getFirstLessonIdByCourse, getLessonMetasByCourse, getNextLessonIdById } from "@/lib/lessons";
-import LearnPageClient from "./LearnPage.client";
-import Footer from "@/components/Footer";
 import { CompletedLessonSelectModel, courseCategories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/types";
 import { getLastLessonPerCourse } from "@/services/lesson";
+
+import LearnPageClient from "./LearnPage.client";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 
 type Props = {
   searchParams: { course?: string }
