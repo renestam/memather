@@ -20,6 +20,8 @@ const BattlePageManager = () => {
   const joinQueue = useMutation(api.queue.joinQueue);
   const leaveQueue = useMutation(api.queue.leaveQueue);
 
+  const currentMode = activeBattle?.mode || queueEntry?.mode || '';
+
   const [isRequesting, setIsRequesting] = useState(false);
 
   const onJoinQueue = async (mode: string) => {
@@ -48,7 +50,7 @@ const BattlePageManager = () => {
   }
   
   if (isRequesting || queueEntry) {
-    return <BattleQueuePage onCancelQueue={() => leaveQueue()} />
+    return <BattleQueuePage mode={currentMode} onCancelQueue={() => leaveQueue()} />
   }
 
   return <BattleHomePage onJoinQueue={onJoinQueue} />;

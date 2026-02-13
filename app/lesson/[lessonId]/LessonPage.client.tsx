@@ -12,7 +12,6 @@ import StepWrapper from "./StepWrapper";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
 
-
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();
 
