@@ -6,13 +6,13 @@
   --on-bg: #e5e7eb;
 
   --primary: #28993d;
-  --on-primary: #ffffff;
+  --on-primary: #ffffff; 
 
   --secondary: #408580;
   --on-secondary: #e0ecec;
 
-  --accent: #e6e81e;
-  --on-accent: #000000;
+  --accent: #b39305;
+  --on-accent: #ffffff;
 
   --surface: #1c201d;
   --on-surface: #e5e7eb;
@@ -25,6 +25,7 @@
 
   --error: #961313;
   --error-2: #422722;
+  --on-error: #ffffff;
 
   --border: #2f3632;
 }
@@ -40,8 +41,8 @@
   --secondary: #76b8b5;
   --on-secondary: #ffffff;
 
-  --accent: #e6e81e;
-  --on-accent: #1f2937;
+  --accent: #e7bf0c; 
+  --on-accent: #ffffff;
 
   --surface: #ffffff;
   --on-surface: #444444;
@@ -55,6 +56,7 @@
 
   --error: #a90e15;
   --error-2: #800007;
+  --on-error: #ffffff;
 
   --border: #d1d5db;
 
@@ -89,6 +91,7 @@
 
   --color-error: var(--error);
   --color-error-2: var(--error-2);
+  --color-onerror: var(--onerror);
 
   --color-border: var(--border);
 }

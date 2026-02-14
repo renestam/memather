@@ -11,10 +11,9 @@ import HomePageClient from './HomePageClient';
 
 const HomePage = async () => {
   // WELCOME MESSAGE
-  const { isAuthenticated } = await auth();
   const user = await currentUser();
 
-  const welcomeMessage = isAuthenticated 
+  const welcomeMessage = !!user 
     ? `Hi, ${user?.firstName ?? user?.username}!`
     : 'Welcome to MeMather!';
   
@@ -57,6 +56,7 @@ const HomePage = async () => {
         <HomePageClient 
           nextLessonId={nextLessonId}
           nextLessonText={nextLessonText}
+          isAuthenticated={!!user}
         />
       </Section>
 

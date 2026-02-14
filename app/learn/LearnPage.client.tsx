@@ -8,6 +8,8 @@ import { getCourseName } from '@/utils/courseName'
 import { cn } from '@/utils/className'
 
 import Section from '@/components/Section'
+import Link from 'next/link'
+import NotSignedInCard from '@/components/NotSignedInCard'
 
 type Props = {
   lessonsByCourse: Record<CourseCategory, LessonMetaEntry[]>
@@ -41,6 +43,8 @@ const LearnPageClient = ({ lessonsByCourse, selectedCourse, selectedLessonIds }:
       >
         <Section>
           <h1>Lesson paths</h1>
+          
+          <NotSignedInCard className="mb-6" />
 
           {/* tabs */}
           <div className="flex gap-3 mb-6">

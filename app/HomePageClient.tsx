@@ -11,6 +11,7 @@ import Link from "next/link";
 type Props = {
   nextLessonId: string | null
   nextLessonText: string | null
+  isAuthenticated: boolean
 };
 
 const practiceLinks = [
@@ -21,7 +22,7 @@ const practiceLinks = [
   { operator: Operator.SQU, path: '/practice?a=e&b=5&c=30', textClass: 'text-3xl' },
 ];
 
-const HomePageClient = ({ nextLessonId, nextLessonText }: Props) => {
+const HomePageClient = ({ nextLessonId, nextLessonText, isAuthenticated }: Props) => {
   const router = useRouter();
 
   const onStartNextStep = () => {
@@ -29,6 +30,7 @@ const HomePageClient = ({ nextLessonId, nextLessonText }: Props) => {
   };
 
   const onStartBattle = (mode: BattleMode) => {
+    if (!isAuthenticated) return router.push('/battle');
     router.push(`/battle?mode=${mode}`);
   };
 

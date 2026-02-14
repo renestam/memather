@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
 import Footer from "@/components/Footer";
+import NotSignedInCard from "@/components/NotSignedInCard";
 
 interface InputFieldProps {
     title: string;
@@ -66,6 +67,9 @@ const CustomizePage = () => {
         <Navbar />
         <Section>
             <h1 className="pl-3.5 md:pl-1">Customized practice</h1>
+            
+            <NotSignedInCard className="mb-6" />
+
             <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 w-full items-stretch lg:items-start">
 
                 {/* OPERATORS */}
