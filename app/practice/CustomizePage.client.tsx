@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ExerciseParam, Operator, operatorLabels } from "./config";
 import { generateRandomPractice } from "@/lib/randomPractice";
 
 import Navbar from "@/components/Navbar";
@@ -10,6 +9,8 @@ import Section from "@/components/Section";
 import Card from "@/components/Card";
 import Footer from "@/components/Footer";
 import NotSignedInCard from "@/components/NotSignedInCard";
+import { Operator, operatorLabels } from "@/core/operator";
+import { ExerciseParam } from "./page";
 
 interface InputFieldProps {
     title: string;

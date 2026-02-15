@@ -1,5 +1,5 @@
-import { Operator, operatorLabels } from "@/app/practice/config";
-import { CourseCategory } from "@/types";
+import { operatorLabels, Operator } from "@/core/operator";
+import { CourseCategory } from "@/core/types";
 
 export const getCourseName = (
     cat: CourseCategory | null,

@@ -1,5 +1,5 @@
 import { getLessonPathById, getCourseByPath, getNextLessonIdById, getLessonByPath } from "@/lib/lessons";
-import { LessonMetaEntry } from "@/types";
+import { LessonMetaEntry } from "@/core/types";
 import LessonPageClient from "./LessonPage.client";
 
 export const runtime = "nodejs";

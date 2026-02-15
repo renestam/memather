@@ -5,12 +5,12 @@ import { sanitizeExpression, evaluateExpression } from '@/utils/expression';
 import { isCorrectAnswer } from '@/utils/correctAnswer';
 import { getNumberFromString } from '@/utils/numberString';
 import { InferSelectModel } from 'drizzle-orm';
-import { NotSignedInError } from '@/types/errors';
+import { NotSignedInError } from '@/core/errors';
 
 type ExerciseAttempt = InferSelectModel<typeof exerciseAttempts>;
 
 // register an exercise attempt
-export async function createAttempt(data: {
+export async function registerAttempt(data: {
   mode: string
   battleId?: string | null
   expression: string

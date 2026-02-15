@@ -1,8 +1,6 @@
 'use client';
 
-import { Operator, symbols } from "@/app/practice/config";
 import { cn } from "@/utils/className";
-import { Problem } from "@/types";
 import { forwardRef, useImperativeHandle, useState, ForwardedRef } from "react";
 
 enum ButtonType {
@@ -14,16 +12,33 @@ enum ButtonType {
     EMPTY = 'empty',
 }
 
-interface Button {
-    type: ButtonType;
-    label: string;
-    value?: string;
-}
+interface Button { type: ButtonType, label: string, value?: string }
 
-interface NumpadProps {
-    onSubmit?: (value: string) => void;  // callback for submit button
-    onHint?: () => void;                 // callback for hint button
-    problem?: Problem;
+const numpadButtons: Button[] = [
+    { type: ButtonType.NUMBER, label: '7' },
+    { type: ButtonType.NUMBER, label: '8' },
+    { type: ButtonType.NUMBER, label: '9' },
+    { type: ButtonType.DELETE, label: '⬅️'  },
+
+    { type: ButtonType.NUMBER, label: '4' },
+    { type: ButtonType.NUMBER, label: '5' },
+    { type: ButtonType.NUMBER, label: '6' },
+    { type: ButtonType.CLEAR, label: '🗑️' },
+
+    { type: ButtonType.NUMBER, label: '1' },
+    { type: ButtonType.NUMBER, label: '2' },
+    { type: ButtonType.NUMBER, label: '3' },
+    // { type: ButtonType.HINT, label: '💡' },
+    { type: ButtonType.SUBMIT, label: '✅' },
+
+    { type: ButtonType.NUMBER, label: '0' },
+    { type: ButtonType.NUMBER, label: ',' },
+    { type: ButtonType.NUMBER, label: '–', value: '-' },
+];
+
+interface Props {
+    onSubmit?: (value: string) => void;
+    onHint?: () => void;
     showError: boolean;
 }
 
@@ -32,44 +47,9 @@ export interface NumpadHandle {
     getValue: () => string;
 };
 
-const BUTTON_SYMBOLS = {
-    delete: '⬅️',
-    clear: '🗑️',
-    hint: '💡',
-    submit: '✅',
-} as const;
+const Numpad = forwardRef((props: Props, ref: ForwardedRef<NumpadHandle>) => {
+    const { onSubmit, onHint, showError } = props;
 
-const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) => {
-    const { onSubmit, onHint, problem, showError } = props;
-
-    const rows: Button[][] = [
-        [
-            { type: ButtonType.NUMBER, label: '7', value: '7' },
-            { type: ButtonType.NUMBER, label: '8', value: '8' },
-            { type: ButtonType.NUMBER, label: '9', value: '9' },
-            { type: ButtonType.DELETE, label: BUTTON_SYMBOLS.delete },
-        ],
-        [
-            { type: ButtonType.NUMBER, label: '4', value: '4' },
-            { type: ButtonType.NUMBER, label: '5', value: '5' },
-            { type: ButtonType.NUMBER, label: '6', value: '6' },
-            { type: ButtonType.CLEAR, label: BUTTON_SYMBOLS.clear },
-        ],
-        [
-            { type: ButtonType.NUMBER, label: '1', value: '1' },
-            { type: ButtonType.NUMBER, label: '2', value: '2' },
-            { type: ButtonType.NUMBER, label: '3', value: '3' },
-            // { type: ButtonType.HINT, label: BUTTON_SYMBOLS.hint },
-            { type: ButtonType.SUBMIT, label: BUTTON_SYMBOLS.submit },
-        ],
-        [
-            { type: ButtonType.NUMBER, label: '0', value: '0' },
-            { type: ButtonType.NUMBER, label: ',', value: ',' },
-            { type: ButtonType.NUMBER, label: symbols[Operator.SUB], value: '-' },
-        ],
-    ];
-
-    const buttons = rows.flat();
     const [answer, setAnswer] = useState("");
 
     // expose methods to parent
@@ -93,8 +73,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
                 submit();
                 break;
             case ButtonType.NUMBER:
-                if (button.value) setAnswer(prev => prev + button.value);
-                break;
+                setAnswer(prev => prev + (button.value ?? button.label));
         }
     };
 
@@ -113,7 +92,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
         if (button.type === ButtonType.EMPTY) className += 'bg-muted-3 inactive ';
         else className += 'disabled:bg-muted-2 cursor-pointer ';
 
-        if (button.type === ButtonType.NUMBER && button.value === '0') className += 'aspect-square ';
+        if (button.type === ButtonType.NUMBER && button.label === '0') className += 'aspect-square ';
         else className += 'aspect-square ';
 
         if (button.type === ButtonType.SUBMIT) className += 'bg-muted ';
@@ -150,7 +129,7 @@ const Numpad = forwardRef((props: NumpadProps, ref: ForwardedRef<NumpadHandle>) 
                         inputMode="numeric"
                     />
                 </form>
-                {buttons.map((button, idx) => (
+                {numpadButtons.map((button, idx) => (
                     <button
                         type="button"
                         key={idx}

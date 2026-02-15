@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { generateRandomPractice } from '@/lib/randomPractice';
-import { ExerciseParam } from './practice/config';
+import { ExerciseParam } from './practice/page';
 
 const NotFoundClient = () => {
   const router = useRouter();

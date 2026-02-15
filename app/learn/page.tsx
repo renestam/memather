@@ -1,5 +1,5 @@
 import { getFirstLessonIdByCourse, getLessonMetasByCourse, getNextLessonIdById } from "@/lib/lessons";
-import { CompletedLessonSelectModel, courseCategories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/types";
+import { CompletedLessonSelectModel, courseCategories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/core/types";
 import { getLastLessonPerCourse } from "@/services/lesson";
 
 import LearnPageClient from "./LearnPage.client";

@@ -1,11 +1,11 @@
-import { createAttempt } from '@/services/exercise'
-import { exerciseModeValues } from '@/types';
+import { registerAttempt } from '@/services/exercise'
+import { exerciseModeValues } from '@/core/types';
 import { isValidExpression } from '@/utils/expression';
 import { isValidNumberString } from '@/utils/numberString';
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod';
 import { notSignedInResponse, unexpectedResponse } from '../responses';
-import { NotSignedInError } from '@/types/errors';
+import { NotSignedInError } from '@/core/errors';
 
 const registerExerciseAttemptSchema = z.object({
   mode: z.enum(exerciseModeValues),
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const attempt = await createAttempt(parseResult.data);
+    const attempt = await registerAttempt(parseResult.data);
 
     return NextResponse.json({ ok: true, attempt });
   } 

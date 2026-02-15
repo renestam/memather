@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/convex/_generated/api";
-import { battleModes } from "@/types";
+import { battleModes } from "@/core/types";
 import { useQuery, useMutation } from "convex/react";
 
 import BattleHomePage from "./BattleHomePage";

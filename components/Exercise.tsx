@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Numpad, { NumpadHandle } from "./Numpad";
-import { ExerciseMode, Problem } from "@/types";
+import { ExerciseMode, Problem } from "@/core/types";
 import { useAuth } from "@clerk/nextjs";
 import { getNumberFromString } from "@/utils/numberString";
 import { evaluateExpression } from "@/utils/expression";

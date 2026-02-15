@@ -1,15 +1,14 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useRouter } from 'next/navigation'
-import { courseCategories, CourseCategory, LessonMetaEntry } from '@/types'
-import { getCourseName } from '@/utils/courseName'
-import { cn } from '@/utils/className'
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
+import { courseCategories, CourseCategory, LessonMetaEntry } from '@/core/types';
+import { getCourseName } from '@/utils/courseName';
+import { cn } from '@/utils/className';
 
-import Section from '@/components/Section'
-import Link from 'next/link'
-import NotSignedInCard from '@/components/NotSignedInCard'
+import Section from '@/components/Section';
+import NotSignedInCard from '@/components/NotSignedInCard';
 
 type Props = {
   lessonsByCourse: Record<CourseCategory, LessonMetaEntry[]>

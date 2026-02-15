@@ -2,7 +2,7 @@
 
 import { cn } from "@/utils/className";
 import { useRouter } from "next/navigation";
-import { LessonMetaEntry } from "@/types";
+import { LessonMetaEntry } from "@/core/types";
 import { ReactNode, useState } from "react";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 

@@ -2,8 +2,8 @@ import { db } from "@/db/client";
 import { completedLessons } from "@/db/schema";
 import { getUser } from "@/lib/getUser";
 import { getLessonPathById, getCourseByPath } from "@/lib/lessons";
-import { courseCategories, CompletedLessonSelectModel, CourseCategory } from "@/types";
-import { NotSignedInError } from "@/types/errors";
+import { courseCategories, CompletedLessonSelectModel, CourseCategory } from "@/core/types";
+import { NotSignedInError } from "@/core/errors";
 import { and, desc, eq, inArray } from "drizzle-orm";
 
 export async function getLastLessonOverall(): Promise<CompletedLessonSelectModel | null> {

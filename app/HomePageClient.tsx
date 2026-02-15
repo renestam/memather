@@ -1,12 +1,12 @@
 'use client';
 
-import { operatorLabels, Operator } from "./practice/config";
 import { useRouter } from "next/navigation";
 import { cn } from "@/utils/className";
-import { BattleMode } from "@/types";
+import { BattleMode } from "@/core/types";
 
 import Card from "@/components/Card";
 import Link from "next/link";
+import { Operator, operatorLabels } from "@/core/operator";
 
 type Props = {
   nextLessonId: string | null

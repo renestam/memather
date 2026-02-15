@@ -1,17 +1,16 @@
-import { internal } from "@/convex/_generated/api";
-import { fetchMutation } from "convex/nextjs";
+import { db } from "@/db/client";
+import { battles } from "@/db/schema";
 import { getUser } from "@/lib/getUser";
-import { BattleMode } from "@/types";
-import { NotSignedInError } from "@/types/errors";
+import { NotSignedInError } from "@/core/errors";
 
-export async function joinQueueService(mode: BattleMode) {
+export async function registerBattle() {
   const user = await getUser();
   if (!user) throw new NotSignedInError();
 
-  // await fetchMutation(internal.mutations.joinQueue, {
-  //   userId: user.id,
-  //   mode,
-  // });
+  db.insert(battles).values({
+    mode: 'survival',
+    winnerUserId: '',
+  } as any);
 
-  return { success: true, message: "Joined queue" };
-}
+  return { success: true, message: "Registered battle." };
+};

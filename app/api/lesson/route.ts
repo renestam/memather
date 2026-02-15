@@ -1,5 +1,5 @@
 import { getLastLessonPerCourse, registerLesson } from '@/services/lesson';
-import { NotSignedInError } from '@/types/errors';
+import { NotSignedInError } from '@/core/errors';
 import { NextRequest, NextResponse } from 'next/server';
 import { notSignedInResponse, unexpectedResponse } from '../responses';
 

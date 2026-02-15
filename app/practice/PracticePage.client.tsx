@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Problem } from "@/types";
+import { Problem } from "@/core/types";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 
 import ProgressBar from "./ProgressBar.client";

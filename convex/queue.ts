@@ -1,6 +1,18 @@
 import { mutation, query } from "@/convex/_generated/server";
 import { v } from "convex/values";
 
+export const getQueueEntry = query({
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) return null;
+
+    return await ctx.db
+      .query("queue")
+      .withIndex("by_user", (q) => q.eq("userId", identity.subject))
+      .unique();
+  },
+});
+
 export const joinQueue = mutation({
   args: { mode: v.string() },
   handler: async (ctx, { mode }) => {
@@ -37,30 +49,25 @@ export const joinQueue = mutation({
 
       const battleId = await db.insert("battles", {
         mode,
-        player1Id: p1.userId,
-        player2Id: p2.userId,
-        player1Score: 0,
-        player2Score: 0,
-        state: "active",
+        status: "active",
+        player1: {
+          id: p1.userId,
+          username: 'p1 username',
+          score: 0,
+        },
+        player2: {
+          id: p2.userId,
+          username: 'p2 username',
+          score: 0,
+        },
+        currentQuestionIndex: 0,
+        questions: [],
       });
       
       return { success: true, matched: true, battleId };
     }
 
     return { success: true, matched: false };
-  },
-});
-
-// convex/queue.ts
-export const getQueueEntry = query({
-  handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) return null;
-
-    return await ctx.db
-      .query("queue")
-      .withIndex("by_user", (q) => q.eq("userId", identity.subject))
-      .unique();
   },
 });
 

@@ -1,5 +1,5 @@
 import { allLessonPaths } from "@/lessons/config"
-import { courseCategories, CourseCategory, defaultCourse } from "@/types"
+import { courseCategories, CourseCategory, defaultCourse } from "@/core/types"
 
 export const getLessonByPath = async (path: string | null) => {
   if (path) {

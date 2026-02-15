@@ -13,6 +13,9 @@ export type CourseCategory = 'add' | 'mul' | 'squ';
 export const courseCategories: CourseCategory[] = ['mul', 'squ', 'add'];
 export const defaultCourse: CourseCategory = 'mul';
 
+export type BattleMode = 'survival' | 'quickfire';
+export const battleModes = ['survival', 'quickfire'];
+
 export type LessonMeta = {
   title: string,
   description: string,
@@ -30,8 +33,9 @@ export type LessonMetaEntry = {
   },
 };
 
-export type BattleMode = 'survival' | 'quickfire';
-export const battleModes = ['survival', 'quickfire'];
+export type PageSearchParamsProps = {
+  searchParams?: Record<string, string | string[] | undefined> | Promise<Record<string, string | string[] | undefined>>
+}
 
 // types from db
 export type CompletedLessonSelectModel = InferSelectModel<typeof completedLessons>;
