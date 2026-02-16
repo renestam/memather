@@ -11,7 +11,7 @@ import { isCorrectAnswer } from "@/utils/correctAnswer";
 interface ExerciseProps {
     problem: Problem;
     mode: ExerciseMode;
-    onAnswer?: () => void;
+    onAnswer?: (answer: string) => void;
     onCorrectAnswer?: () => void;
     onIncorrectAnswer?: () => void;
 }
@@ -55,7 +55,7 @@ const Exercise = ({ problem, mode, onAnswer, onCorrectAnswer, onIncorrectAnswer 
         }
 
         // any answer
-        onAnswer?.();
+        onAnswer?.(answer);
     };
 
     const numpadRef = useRef<NumpadHandle>(null);

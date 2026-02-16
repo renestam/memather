@@ -10,8 +10,8 @@ const BattlePage = ({ activeBattle }: { activeBattle: ActiveBattleReturnData }) 
 
     const problem: Problem = { expression: activeBattle.currentExpression };
     
-    const onAnswer = async () => {
-        await submitAnswer();
+    const onAnswer = (answer: string) => {
+        submitAnswer({ answer });
     };
 
     return (
