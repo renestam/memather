@@ -1,4 +1,16 @@
-import { mutation, query } from "./_generated/server";
+import { BattleMode } from '@/core/types';
+import { mutation, query } from './_generated/server';
+import { v } from 'convex/values';
+
+export interface ActiveBattleReturnData {
+  mode: BattleMode;
+  status: 'active' | 'finished';
+  myUsername: string;
+  opponentUsername: string;
+  currentQuestionIndex: number;
+  questionCount: number;
+  currentExpression: string;
+}
 
 export const getActiveBattle = query({
   args: {},
@@ -10,18 +22,18 @@ export const getActiveBattle = query({
 
     // use the index to only look at 'active' battles
     const battle = await ctx.db
-      .query("battles")
-      .withIndex("by_status", (q) => q.eq("status", "active"))
+      .query('battles')
+      .withIndex('by_status', (q) => q.eq('status', 'active'))
       .filter((q) =>
         q.or(
-          q.eq(q.field("player1.id"), userId),
-          q.eq(q.field("player2.id"), userId)
+          q.eq(q.field('player1.id'), userId),
+          q.eq(q.field('player2.id'), userId)
         )
       )
       .first();
 
     if (!battle) {
-      return { success: false, reason: "No active battle found" };
+      return null;
     }
 
     const currentPlayer = battle.player1.id === userId ? battle.player1 : battle.player2;
@@ -30,33 +42,34 @@ export const getActiveBattle = query({
     return {
       mode: battle.mode,
       status: battle.status,
-      currentUsername: currentPlayer.username,
+      myUsername: currentPlayer.username,
       opponentUsername: opponentPlayer.username,
       currentQuestionIndex: battle.currentQuestionIndex,
-      currentQuestion: battle.questions[battle.currentQuestionIndex],
+      currentExpression: battle.questions[battle.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
-    };
+    } as ActiveBattleReturnData;
   },
 });
 
 export const submitAnswer = mutation({
-  handler: async (ctx) => {
+  args: { answer: v.string() },
+  handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
-    if (!identity) throw new Error("Unauthenticated");
+    if (!identity) throw new Error('Unauthenticated');
     const userId = identity.subject;
 
     // run both queries in parallel
     const [asPlayer1, asPlayer2] = await Promise.all([
       ctx.db
-        .query("battles")
-        .withIndex("by_p1_status", (q) => 
-          q.eq("player1.id", userId).eq("status", "active")
+        .query('battles')
+        .withIndex('by_p1_status', (q) => 
+          q.eq('player1.id', userId).eq('status', 'active')
         )
         .unique(),
       ctx.db
-        .query("battles")
-        .withIndex("by_p2_status", (q) => 
-          q.eq("player2.id", userId).eq("status", "active")
+        .query('battles')
+        .withIndex('by_p2_status', (q) => 
+          q.eq('player2.id', userId).eq('status', 'active')
         )
         .unique(),
     ]);
@@ -64,10 +77,18 @@ export const submitAnswer = mutation({
     const battle = asPlayer1 ?? asPlayer2;
 
     if (!battle) {
-      return { success: false, reason: "No active battle found" };
+      return { success: false, reason: 'No active battle found' };
+    }
+    
+
+    if (args.answer === `${battle.questions[battle.currentQuestionIndex].answer}`) {
+      battle.player1.score++;
     }
 
-    // check answer...
+    if (true) {
+      // both have answered - change index
+      battle.currentQuestionIndex++;
+    }
 
     return { success: true };
   },

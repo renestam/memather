@@ -7,7 +7,7 @@ import { ReactNode, useState } from "react";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 
 import React from "react";
-import ProgressBar from "@/app/practice/ProgressBar.client";
+import ProgressBar from "@/app/practice/ProgressBar";
 import StepWrapper from "./StepWrapper";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";

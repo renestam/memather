@@ -1,7 +1,7 @@
 interface ProgressBarProps {
   currentStep: number;
   stepCount: number;
-  onExit: () => void;
+  onExit?: () => void;
 }
 
 const ProgressBar = ({ currentStep, stepCount, onExit }: ProgressBarProps) => {

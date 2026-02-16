@@ -5,7 +5,6 @@ export default defineSchema({
   battles: defineTable({
     mode: v.string(),
     status: v.union(
-      v.literal('waiting'),
       v.literal('active'),
       v.literal('finished')
     ),
@@ -19,12 +18,11 @@ export default defineSchema({
       username: v.string(),
       score: v.number(),
     }),
-    firstResponderId: v.optional(v.string()),
     questions: v.array(
       v.object({
-        equation: v.string(), // "12 * 4"
+        expression: v.string(), // "12 * 4"
         answer: v.number(),   // 48
-        winnerId: v.optional(v.string()), // Who got it right?
+        winnerId: v.optional(v.string()), // who got it right?
       })
     ),
     currentQuestionIndex: v.number(), // 0, 1, 2...

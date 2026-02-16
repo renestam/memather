@@ -11,10 +11,12 @@ import { isCorrectAnswer } from "@/utils/correctAnswer";
 interface ExerciseProps {
     problem: Problem;
     mode: ExerciseMode;
-    onCorrectAnswer: () => void;
+    onAnswer?: () => void;
+    onCorrectAnswer?: () => void;
+    onIncorrectAnswer?: () => void;
 }
 
-const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
+const Exercise = ({ problem, mode, onAnswer, onCorrectAnswer, onIncorrectAnswer }: ExerciseProps) => {
     const { isSignedIn, isLoaded } = useAuth();
 
     const registerAttempt = async (givenAnswer: string) => {
@@ -43,13 +45,17 @@ const Exercise = ({ problem, mode, onCorrectAnswer }: ExerciseProps) => {
         if (isCorrect) {
             setHasAnswered(false);
             numpadRef.current?.clear(); // clear after submit
-            onCorrectAnswer();
+            onCorrectAnswer?.();
         } 
         
         // incorrect answer
         else {
             setHasAnswered(true);
+            onIncorrectAnswer?.();
         }
+
+        // any answer
+        onAnswer?.();
     };
 
     const numpadRef = useRef<NumpadHandle>(null);

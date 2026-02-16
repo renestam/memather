@@ -4,7 +4,7 @@ import { InferSelectModel } from 'drizzle-orm';
 export interface Problem {
   expression: string;
   hint?: string;
-}
+};
 
 export const exerciseModeValues = ['practice', 'lesson', 'battle'] as const;
 export type ExerciseMode = typeof exerciseModeValues[number];
@@ -35,7 +35,7 @@ export type LessonMetaEntry = {
 
 export type PageSearchParamsProps = {
   searchParams?: Record<string, string | string[] | undefined> | Promise<Record<string, string | string[] | undefined>>
-}
+};
 
 // types from db
 export type CompletedLessonSelectModel = InferSelectModel<typeof completedLessons>;
