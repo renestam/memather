@@ -12,9 +12,8 @@ export const users = pgTable('users', {
 /* BATTLES */
 export const battles = pgTable('battles', {
   id: uuid('id').defaultRandom().primaryKey(),
-  categoryId: uuid('category_id').notNull(),
+  mode: text('mode').notNull(),
   winnerUserId: uuid('winner_user_id'), // NULL if tie
-  startedAt: timestamp('created_at').defaultNow(),
   finishedAt: timestamp('finished_at').notNull(),
 });
 
@@ -28,7 +27,8 @@ export const completedLessons = pgTable(
     completedAt: timestamp('completed_at').defaultNow(),
   },
   (table) => [
-    primaryKey({ columns: [table.userId, table.lessonId] }),
+    // lesson can be stored once per user
+    primaryKey({ columns: [table.userId, table.lessonId] }), 
   ]
 );
 
@@ -36,11 +36,8 @@ export const completedLessons = pgTable(
 export const exerciseAttempts = pgTable('exercise_attempts', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id').notNull().references(() => users.id),
-
-  createdAt: timestamp('created_at').defaultNow(),
-
   mode: text('mode').notNull(), // practice | battle | lesson
-  battleId: uuid('battle_id').references(() => battles.id), // null if practice
+  createdAt: timestamp('created_at').defaultNow(),
 
   expression: text('expression').notNull(),
   correctAnswer: text('correct_answer').notNull(),

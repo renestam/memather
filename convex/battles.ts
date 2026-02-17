@@ -79,13 +79,28 @@ export const submitAnswer = mutation({
     if (!battle) {
       return { success: false, reason: 'No active battle found' };
     }
-    
 
-    if (args.answer === `${battle.questions[battle.currentQuestionIndex].answer}`) {
-      battle.player1.score++;
+    const bothHaveAnswered = !!battle.firstToRespondId;
+    const answeredCorrectly = args.answer === `${battle.questions[battle.currentQuestionIndex].answer}`;
+
+    // go to next question
+    if (battle.currentQuestionIndex + 1 < battle.questions.length) {
+      ctx.db.patch('battles', battle._id, { 
+        currentQuestionIndex: battle.currentQuestionIndex + 1,
+      });
     }
 
-    if (true) {
+    // finish battle
+    else {
+
+    }
+    
+
+    // if () {
+    //   battle.player1.score++;
+    // }
+
+    if (bothHaveAnswered) {
       // both have answered - change index
       battle.currentQuestionIndex++;
     }

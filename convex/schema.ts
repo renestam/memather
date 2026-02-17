@@ -18,6 +18,7 @@ export default defineSchema({
       username: v.string(),
       score: v.number(),
     }),
+    firstToRespondId: v.string(),
     questions: v.array(
       v.object({
         expression: v.string(), // "12 * 4"
