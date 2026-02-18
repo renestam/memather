@@ -25,6 +25,8 @@ const BattlePage = ({ activeBattle }: { activeBattle: ActiveBattleReturnData }) 
                     {activeBattle?.myUsername ?? 'Player 1'} vs. {activeBattle?.opponentUsername ?? 'Player 2'}!
                 </div>
 
+                <div> {activeBattle.myScore}</div>
+
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
                     <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />
                 </div>

@@ -7,6 +7,8 @@ export interface ActiveBattleReturnData {
   status: 'active' | 'finished';
   myUsername: string;
   opponentUsername: string;
+  myScore: number;
+  opponentScore: number;
   currentQuestionIndex: number;
   questionCount: number;
   currentExpression: string;
@@ -44,6 +46,8 @@ export const getActiveBattle = query({
       status: battle.status,
       myUsername: currentPlayer.username,
       opponentUsername: opponentPlayer.username,
+      myScore: currentPlayer.score,
+      opponentScore: opponentPlayer.score,
       currentQuestionIndex: battle.currentQuestionIndex,
       currentExpression: battle.questions[battle.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
@@ -83,26 +87,40 @@ export const submitAnswer = mutation({
     const bothHaveAnswered = !!battle.firstToRespondId;
     const answeredCorrectly = args.answer === `${battle.questions[battle.currentQuestionIndex].answer}`;
 
-    // go to next question
-    if (battle.currentQuestionIndex + 1 < battle.questions.length) {
-      ctx.db.patch('battles', battle._id, { 
-        currentQuestionIndex: battle.currentQuestionIndex + 1,
+    // update player
+    const updatedPlayer = (id: string, score: number, username: string) => {
+      return { 
+        id, 
+        score: id === userId && answeredCorrectly ? score + 1 : score, 
+        username: username
+      };
+    };
+
+    if (answeredCorrectly) {
+      await ctx.db.patch('battles', battle._id, { 
+        player1: updatedPlayer(battle.player1.id, battle.player1.score, battle.player1.username),
+        player2: updatedPlayer(battle.player2.id, battle.player2.score, battle.player2.username),
       });
     }
 
-    // finish battle
-    else {
-
-    }
+    // update and wait for opponent
+    if (!bothHaveAnswered) {
+      await ctx.db.patch('battles', battle._id, { firstToRespondId: userId });
+    } 
     
-
-    // if () {
-    //   battle.player1.score++;
-    // }
-
-    if (bothHaveAnswered) {
-      // both have answered - change index
-      battle.currentQuestionIndex++;
+    // next step
+    else {
+      // go to next question
+      if (battle.currentQuestionIndex + 1 < battle.questions.length) {
+        await ctx.db.patch('battles', battle._id, { 
+          currentQuestionIndex: battle.currentQuestionIndex + 1,
+        });
+      } 
+      
+      // finish battle
+      else {
+        await ctx.db.patch('battles', battle._id, { status: 'finished' });
+      }
     }
 
     return { success: true };
