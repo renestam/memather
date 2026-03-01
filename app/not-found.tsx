@@ -10,9 +10,9 @@ export default function NotFoundPage() {
 
       <Section className="px-5 sm:px-10">
         <h1 className="text-6xl font-bold">404! 😓</h1>
-        <p className="text-2xl font-semibold pb-5">
+        <p className="text-2xl font-semibold pb-5 max-w-3xl">
           We couldn't find this page – that's too bad! Try using the links above to navigate elsewhere.
-          You could also click the secret button below...
+          You could also click this secret button below...
         </p>
 
         <NotFoundClient />

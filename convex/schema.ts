@@ -34,6 +34,7 @@ export default defineSchema({
 
   queue: defineTable({
     userId: v.string(),
+    username: v.string(),
     mode: v.string(),
   })
   .index('by_user', ['userId'])

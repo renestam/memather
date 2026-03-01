@@ -7,8 +7,8 @@ import { battleModes } from "@/core/types";
 import { useQuery, useMutation } from "convex/react";
 
 import BattleHomePage from "./BattleHomePage";
-import BattlePage from "./BattlePage";
-import BattleQueuePage from "./BattleQueuePage";
+import BattlePage from "./ActiveBattlePage";
+import BattleQueuePage from "./QueuePage";
 
 const BattlePageManager = () => {
   const searchParams = useSearchParams();

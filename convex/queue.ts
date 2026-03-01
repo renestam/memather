@@ -23,7 +23,7 @@ export const joinQueue = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error('Unauthenticated');
     
-    const username = identity.preferredUsername;
+    const username = identity.preferredUsername ?? 'Unknown';
     const userId = identity.subject;
     const db = ctx.db;
 
@@ -36,7 +36,7 @@ export const joinQueue = mutation({
     if (existing) return { success: false, message: 'Already in queue' };
 
     // add to queue
-    await db.insert('queue', { userId, mode });
+    await db.insert('queue', { userId, mode, username });
     
     // find the oldest 2 players for the specific mode
     const queuePlayers = await db
@@ -65,12 +65,12 @@ export const joinQueue = mutation({
         status: 'active',
         player1: {
           id: p1.userId,
-          username: 'p1 username',
+          username: p1.username,
           score: 0,
         },
         player2: {
           id: p2.userId,
-          username: 'p2 username',
+          username: p2.username,
           score: 0,
         },
         questions: questions,
