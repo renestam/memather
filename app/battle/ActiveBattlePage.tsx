@@ -1,12 +1,13 @@
 import Exercise from "@/components/Exercise";
 import { api } from "@/convex/_generated/api";
-import { ActiveBattleReturnData } from "@/convex/battles";
 import { Problem } from "@/core/types";
 import { useMutation } from "convex/react";
 import ProgressBar from "../practice/ProgressBar";
+import { ActiveBattleReturnData } from "@/convex/battle/types";
+import { capitalize } from "@/utils/string";
 
 const BattlePage = ({ activeBattle }: { activeBattle: ActiveBattleReturnData }) => {
-    const submitAnswer = useMutation(api.battles.submitAnswer);
+    const submitAnswer = useMutation(api.battle.mutations.submitAnswer);
 
     const problem: Problem = { expression: activeBattle.currentExpression };
     
@@ -21,8 +22,8 @@ const BattlePage = ({ activeBattle }: { activeBattle: ActiveBattleReturnData }) 
                     currentStep={activeBattle.currentQuestionIndex} 
                     stepCount={activeBattle.questionCount}
                 />
-                <div className="text-2xl font-semibold p-10">
-                    {activeBattle?.myUsername ?? 'Player 1'} vs. {activeBattle?.opponentUsername ?? 'Player 2'}!
+                <div className="text-3xl font-bold p-10">
+                    {capitalize(activeBattle?.myUsername)} vs. {capitalize(activeBattle?.opponentUsername)}
                 </div>
 
                 <div> {activeBattle.myScore}</div>

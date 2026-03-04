@@ -3,7 +3,7 @@ import { Pool } from "pg";
 import * as schema from "./schema";
 
 const pool = new Pool({
-  connectionString: process.env.DB_SECRET,
+  connectionString: process.env.NEON_DB_URL,
 });
 
 export const db = drizzle(pool, { schema });

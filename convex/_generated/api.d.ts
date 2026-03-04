@@ -8,8 +8,12 @@
  * @module
  */
 
-import type * as battles from "../battles.js";
-import type * as queue from "../queue.js";
+import type * as battle_mutations from "../battle/mutations.js";
+import type * as battle_queries from "../battle/queries.js";
+import type * as battle_types from "../battle/types.js";
+import type * as queue_actions from "../queue/actions.js";
+import type * as queue_mutations from "../queue/mutations.js";
+import type * as queue_queries from "../queue/queries.js";
 
 import type {
   ApiFromModules,
@@ -18,8 +22,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  battles: typeof battles;
-  queue: typeof queue;
+  "battle/mutations": typeof battle_mutations;
+  "battle/queries": typeof battle_queries;
+  "battle/types": typeof battle_types;
+  "queue/actions": typeof queue_actions;
+  "queue/mutations": typeof queue_mutations;
+  "queue/queries": typeof queue_queries;
 }>;
 
 /**

@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import NotSignedInCard from "@/components/NotSignedInCard";
 import Section from "@/components/Section";
-import { SignedIn, useAuth } from "@clerk/nextjs";
+import { useAuth } from "@clerk/nextjs";
 
 const BattleHomePage = ({ onJoinQueue }: {onJoinQueue: Function}) => {
   const auth = useAuth();

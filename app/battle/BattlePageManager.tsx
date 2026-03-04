@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/convex/_generated/api";
 import { battleModes } from "@/core/types";
-import { useQuery, useMutation } from "convex/react";
+import { useQuery, useMutation, useAction } from "convex/react";
 
 import BattleHomePage from "./BattleHomePage";
 import BattlePage from "./ActiveBattlePage";
@@ -14,15 +14,17 @@ const BattlePageManager = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   
-  const activeBattle = useQuery(api.battles.getActiveBattle);
-  const queueEntry = useQuery(api.queue.getQueueEntry);
+  const activeBattle = useQuery(api.battle.queries.getActiveBattle);
+  const queueEntry = useQuery(api.queue.queries.getQueueEntry);
   
-  const joinQueue = useMutation(api.queue.joinQueue);
-  const leaveQueue = useMutation(api.queue.leaveQueue);
+  const joinQueue = useAction(api.queue.actions.joinQueue);
+  const leaveQueue = useMutation(api.queue.mutations.leaveQueue);
 
   const currentMode = activeBattle?.mode || queueEntry?.mode || '';
 
   const [isRequesting, setIsRequesting] = useState(false);
+
+  console.log(activeBattle);
 
   const onJoinQueue = async (mode: string) => {
     setIsRequesting(true);
