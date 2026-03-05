@@ -6,7 +6,7 @@ import { internal } from "../_generated/api";
 import { v } from "convex/values";
 
 export const joinQueue = action({
-  args: { mode: v.string() },
+  args: { mode: v.union(v.literal('survival'), v.literal('quickfire')) },
   handler: async (ctx, { mode }) => {
     // verify auth
     const identity = await ctx.auth.getUserIdentity();
@@ -22,13 +22,17 @@ export const joinQueue = action({
         internal.queue.queries.isInQueue, 
         { userId: clerkUid } // use clerk id for future user lookup by auth
     );
-    if (alreadyInQueue) return { success: false, message: 'Already in queue' };
+    if (alreadyInQueue) return { success: false, error: 'Already in queue' };
 
     // add to queue
     const battleId = await ctx.runMutation(
         internal.queue.mutations.addToQueue, 
         { userId: clerkUid, username: user.username, mode }
     );
+
+    if (!battleId) {
+      return {success: false, error: 'Failed to create battle.'}
+    }
 
     return { success: true, matched: false };
   },

@@ -3,22 +3,22 @@ import { v } from 'convex/values';
 
 export default defineSchema({
   battles: defineTable({
-    mode: v.string(),
-    status: v.union(
-      v.literal('active'),
-      v.literal('finished')
-    ),
+    mode: v.union(v.literal('survival'), v.literal('quickfire')),
+    status: v.union(v.literal('active'), v.literal('finished')),
     player1: v.object({
       id: v.string(),
       username: v.string(),
+      answerCount: v.number(),
       score: v.number(),
     }),
     player2: v.object({
       id: v.string(),
       username: v.string(),
+      answerCount: v.number(),
       score: v.number(),
     }),
     firstToRespondId: v.optional(v.string()),
+    winnerId: v.optional(v.string()),
     questions: v.array(
       v.object({
         expression: v.string(), // "12 * 4"
@@ -26,7 +26,9 @@ export default defineSchema({
         winnerId: v.optional(v.string()), // who got it right?
       })
     ),
-    currentQuestionIndex: v.number(), // 0, 1, 2...
+
+    // mode-specific fields
+    currentQuestionIndex: v.number(),
   })
   .index('by_status', ['status'])
   .index("by_p1_status", ["player1.id", "status"])

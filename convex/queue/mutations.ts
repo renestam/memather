@@ -1,12 +1,13 @@
 import { internalMutation, mutation } from '@/convex/_generated/server';
 import { Operator } from '@/core/operator';
-import { Problem } from '@/core/types';
+import { BattleMode, Problem } from '@/core/types';
 import { evaluateExpression } from '@/utils/expression';
 import { generateProblems } from '@/utils/generateProblems';
 import { v } from 'convex/values';
+import { internal } from '../_generated/api';
 
 export const addToQueue = internalMutation({
-  args: { userId: v.string(), username: v.string(), mode: v.string() },
+  args: { userId: v.string(), username: v.string(), mode: v.union(v.literal('survival'), v.literal('quickfire')) },
   handler: async (ctx, { userId, username, mode }) => {
     await ctx.db.insert('queue', { userId, mode, username });
 
@@ -41,16 +42,26 @@ export const addToQueue = internalMutation({
       player1: {
         id: p1.userId,
         username: p1.username,
+        answerCount: 0,
         score: 0,
       },
       player2: {
         id: p2.userId,
         username: p2.username,
+        answerCount: 0,
         score: 0,
       },
       questions: questions,
       currentQuestionIndex: 0,
     });
+
+    // schedule finish for survival battles
+    if (mode as BattleMode == 'survival') {
+      const durationMs = 120 * 1000; 
+      await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
+        battleId: battleId,
+      });
+    }
     
     return battleId;
   }

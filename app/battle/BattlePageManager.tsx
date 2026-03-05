@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/convex/_generated/api";
-import { battleModes } from "@/core/types";
+import { BattleMode, battleModes } from "@/core/types";
 import { useQuery, useMutation, useAction } from "convex/react";
 
 import BattleHomePage from "./BattleHomePage";
 import BattlePage from "./ActiveBattlePage";
 import BattleQueuePage from "./QueuePage";
+import LoadingPage from "../loading";
 
 const BattlePageManager = () => {
   const searchParams = useSearchParams();
@@ -20,16 +21,15 @@ const BattlePageManager = () => {
   const joinQueue = useAction(api.queue.actions.joinQueue);
   const leaveQueue = useMutation(api.queue.mutations.leaveQueue);
 
+  const isLoading = activeBattle === undefined || queueEntry === undefined;
   const currentMode = activeBattle?.mode || queueEntry?.mode || '';
 
   const [isRequesting, setIsRequesting] = useState(false);
 
-  console.log(activeBattle);
-
   const onJoinQueue = async (mode: string) => {
     setIsRequesting(true);
     try {
-      await joinQueue({ mode });
+      await joinQueue({ mode: mode as BattleMode });
     } catch (err) {
       console.error("Failed to join:", err);
     } finally {
@@ -46,7 +46,11 @@ const BattlePageManager = () => {
     }
   }, [searchParams, activeBattle, queueEntry, router]);
 
-  // page returns
+  // PAGE RETURNS
+  if (isLoading) {
+    return <LoadingPage/>
+  }
+
   if (activeBattle) {
     return <BattlePage activeBattle={activeBattle} />;
   }

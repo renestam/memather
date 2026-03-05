@@ -23,7 +23,7 @@ const BattleHomePage = ({ onJoinQueue }: {onJoinQueue: Function}) => {
         <div className='w-full flex flex-col items-start md:grid md:grid-cols-2 gap-5'>
           <Card 
             title="Survival" 
-            description="The person who gets the most questions right in 2 minutes wins. But beware! If you get 3 wrong answers you won't get any more questions."
+            description="The person who gets the most questions right in 2 minutes wins. But beware! If you get 3 wrong answers you you're out of questions and can't earn any more points."
             children={
               auth.isSignedIn
               ? <button onClick={() => onJoinQueue('survival')} className="card card-primary w-full">

@@ -9,7 +9,7 @@ export const getActiveBattle = query({
 
     const userId = identity.subject;
 
-    // use the index to only look at 'active' battles
+    // use the index to only look at active battles
     const battle = await ctx.db
       .query('battles')
       .withIndex('by_status', (q) => q.eq('status', 'active'))
@@ -31,6 +31,7 @@ export const getActiveBattle = query({
     return {
       mode: battle.mode,
       status: battle.status,
+      startTime: battle._creationTime,
       myUsername: currentPlayer.username,
       opponentUsername: opponentPlayer.username,
       myScore: currentPlayer.score,
