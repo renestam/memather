@@ -1,0 +1,1 @@
+export const BATTLE_SURVIVAL_TIMER_SECONDS = 10;

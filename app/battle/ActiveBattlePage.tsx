@@ -7,11 +7,19 @@ import { useMutation } from "convex/react";
 import ProgressBar from "../practice/ProgressBar";
 import { ActiveBattleReturnData } from "@/convex/battle/types";
 import { capitalize } from "@/utils/string";
-import { useState } from "react";
 import { Timer } from "@/components/Timer";
+import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
+import { cn } from "@/utils/className";
+import { BATTLE_SURVIVAL_TIMER_SECONDS } from "@/core/config";
 
-const BattlePage = ({ activeBattle: battle }: { activeBattle: ActiveBattleReturnData }) => {
+interface Props {
+    activeBattle: ActiveBattleReturnData;
+    onJoinQueue: Function;
+}
+
+const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
     const submitAnswer = useMutation(api.battle.mutations.submitAnswer);
+    const leaveBattle = useMutation(api.battle.mutations.leaveBattle);
 
     const problem: Problem = { expression: battle.currentExpression };
     
@@ -19,11 +27,23 @@ const BattlePage = ({ activeBattle: battle }: { activeBattle: ActiveBattleReturn
         await submitAnswer({ answer });
     };
 
+    const onPlayAgain = async () => {
+        await leaveBattle();
+        await onJoinQueue(battle.mode);
+    }
+
+    const onLeave = async () => {
+        await leaveBattle();
+    }
+
+    const isFinished = battle.status === 'finished';
+    const isVictory = battle.isVictory;
+
     const myUsername = capitalize(battle?.myUsername);
     const opponentUsername = capitalize(battle?.opponentUsername);
 
     const timer = battle.mode == 'survival' ? 
-        <Timer startTimeMillis={battle.startTime} durationSeconds={120} /> 
+        <Timer startTimeMillis={battle.startTime} durationSeconds={BATTLE_SURVIVAL_TIMER_SECONDS} /> 
         : null;
 
     return (
@@ -37,8 +57,7 @@ const BattlePage = ({ activeBattle: battle }: { activeBattle: ActiveBattleReturn
                         barText={`${battle.mode.toUpperCase()}!`}
                     />
 
-                    {/* stats */}
-                    <div className="flex w-full justify-between items-center">
+                    {!isFinished && <div className="flex w-full justify-between items-center">
                         <div className="p-5 flex flex-col gap-1.5">
                             <div className="text-3xl font-bold">{myUsername}</div>
                             <div className="font-medium text-2xl">{battle.myScore} points</div>
@@ -48,15 +67,40 @@ const BattlePage = ({ activeBattle: battle }: { activeBattle: ActiveBattleReturn
                             <div className="text-3xl font-bold">{opponentUsername}</div>
                             <div className="font-medium text-2xl">{battle.opponentScore} points</div>
                         </div>
-                    </div>
+                    </div>}
                 </div>
 
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
-                    <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />
+                    {!isFinished && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
+
+                    {isFinished && <div className="w-full flex flex-col items-center">
+                        <h1 className={cn(
+                            "py-3 select-none px-5 min-[25rem]:px-8",
+                            isFinished 
+                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
+                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
+                        )}>
+                            {isVictory ? getEncouragingPhrase() : 'You lose! Naah...'}
+                        </h1>
+                        <div className="divider-2" />
+
+                        <div className="flex gap-3">
+                            <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
+                            <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
+                        </div>
+
+                        <div className="divider-2" />
+
+                        {/* stats */}
+                        <div>Stats</div>
+
+                        <div className="divider-2" />
+                    </div>}
                 </div>
 
                 {/* center content */}
-                <div className='hidden sm:block'></div>
+                {!isFinished && <div className="hidden sm:block" />}
+                {isFinished && <div />}
             </div>
         </section>
     );

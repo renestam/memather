@@ -10,12 +10,14 @@ export default defineSchema({
       username: v.string(),
       answerCount: v.number(),
       score: v.number(),
+      hasLeft: v.boolean(),
     }),
     player2: v.object({
       id: v.string(),
       username: v.string(),
       answerCount: v.number(),
       score: v.number(),
+      hasLeft: v.boolean(),
     }),
     firstToRespondId: v.optional(v.string()),
     winnerId: v.optional(v.string()),
@@ -31,8 +33,8 @@ export default defineSchema({
     currentQuestionIndex: v.number(),
   })
   .index('by_status', ['status'])
-  .index("by_p1_status", ["player1.id", "status"])
-  .index("by_p2_status", ["player2.id", "status"]),
+  .index("by_p1_status", ["player1.id", "player1.hasLeft"])
+  .index("by_p2_status", ["player2.id", "player2.hasLeft"]),
 
   queue: defineTable({
     userId: v.string(),

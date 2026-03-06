@@ -22,11 +22,12 @@ const BattlePageManager = () => {
   const leaveQueue = useMutation(api.queue.mutations.leaveQueue);
 
   const isLoading = activeBattle === undefined || queueEntry === undefined;
-  const currentMode = activeBattle?.mode || queueEntry?.mode || '';
+  const [currentMode, setCurrentMode] = useState(activeBattle?.mode || queueEntry?.mode || '');
 
   const [isRequesting, setIsRequesting] = useState(false);
 
   const onJoinQueue = async (mode: string) => {
+    setCurrentMode(mode);
     setIsRequesting(true);
     try {
       await joinQueue({ mode: mode as BattleMode });
@@ -48,11 +49,11 @@ const BattlePageManager = () => {
 
   // PAGE RETURNS
   if (isLoading) {
-    return <LoadingPage/>
+    return <LoadingPage />
   }
 
   if (activeBattle) {
-    return <BattlePage activeBattle={activeBattle} />;
+    return <BattlePage activeBattle={activeBattle} onJoinQueue={onJoinQueue} />;
   }
   
   if (isRequesting || queueEntry) {

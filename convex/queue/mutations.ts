@@ -5,6 +5,7 @@ import { evaluateExpression } from '@/utils/expression';
 import { generateProblems } from '@/utils/generateProblems';
 import { v } from 'convex/values';
 import { internal } from '../_generated/api';
+import { BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 
 export const addToQueue = internalMutation({
   args: { userId: v.string(), username: v.string(), mode: v.union(v.literal('survival'), v.literal('quickfire')) },
@@ -44,12 +45,14 @@ export const addToQueue = internalMutation({
         username: p1.username,
         answerCount: 0,
         score: 0,
+        hasLeft: false,
       },
       player2: {
         id: p2.userId,
         username: p2.username,
         answerCount: 0,
         score: 0,
+        hasLeft: false,
       },
       questions: questions,
       currentQuestionIndex: 0,
@@ -57,7 +60,7 @@ export const addToQueue = internalMutation({
 
     // schedule finish for survival battles
     if (mode as BattleMode == 'survival') {
-      const durationMs = 120 * 1000; 
+      const durationMs = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
       await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
         battleId: battleId,
       });

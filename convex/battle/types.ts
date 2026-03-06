@@ -1,4 +1,5 @@
 export interface ActiveBattleReturnData {
+  id: any;
   mode: 'survival' | 'quickfire';
   status: 'active' | 'finished';
   startTime: number;
@@ -9,4 +10,6 @@ export interface ActiveBattleReturnData {
   currentQuestionIndex: number;
   questionCount: number;
   currentExpression: string;
+  isVictory: boolean;
+  isPlayer1: boolean;
 };

@@ -9,14 +9,19 @@ export const getActiveBattle = query({
 
     const userId = identity.subject;
 
-    // use the index to only look at active battles
+    // select a battle that siu hasn't left
     const battle = await ctx.db
       .query('battles')
-      .withIndex('by_status', (q) => q.eq('status', 'active'))
       .filter((q) =>
         q.or(
-          q.eq(q.field('player1.id'), userId),
-          q.eq(q.field('player2.id'), userId)
+          q.and(
+            q.eq(q.field('player1.id'), userId), 
+            q.eq(q.field('player1.hasLeft'), false)
+          ),
+          q.and(
+            q.eq(q.field('player2.id'), userId), 
+            q.eq(q.field('player2.hasLeft'), false)
+          ),
         )
       )
       .first();
@@ -29,6 +34,7 @@ export const getActiveBattle = query({
     const opponentPlayer = battle.player2.id === userId ? battle.player1 : battle.player2;
 
     return {
+      id: battle._id,
       mode: battle.mode,
       status: battle.status,
       startTime: battle._creationTime,
@@ -39,6 +45,8 @@ export const getActiveBattle = query({
       currentQuestionIndex: battle.currentQuestionIndex,
       currentExpression: battle.questions[battle.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
+      isVictory: battle.winnerId == userId,
+      isPlayer1: battle.player1.id == userId,
     } as ActiveBattleReturnData;
   },
 });
