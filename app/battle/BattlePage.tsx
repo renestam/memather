@@ -8,7 +8,7 @@ import ProgressBar from "../practice/ProgressBar";
 import { ActiveBattleReturnData } from "@/convex/battle/types";
 import { capitalize } from "@/utils/string";
 import { Timer } from "@/components/Timer";
-import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
+import { getDefeatPhrase, getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import { cn } from "@/utils/className";
 import { BATTLE_SURVIVAL_TIMER_SECONDS } from "@/core/config";
 
@@ -57,17 +57,24 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                         barText={`${battle.mode.toUpperCase()}!`}
                     />
 
-                    {!isFinished && <div className="flex w-full justify-between items-center">
-                        <div className="p-5 flex flex-col gap-1.5">
+                    <div className="flex w-full justify-between items-center pt-5 pb-2 sm:pb-10">
+                        <div className="px-5 flex flex-col gap-1.5">
                             <div className="text-3xl font-bold">{myUsername}</div>
-                            <div className="font-medium text-2xl">{battle.myScore} points</div>
+                            <div className="font-medium text-2xl text-onbg-2 text-start">
+                                <div>Points: {battle.myScore}</div>
+                                <div>Strikes: {battle.myStrikes}</div>
+                            </div>
                         </div>
                         <div className="text-2xl font-bold -mt-9">vs.</div>
-                        <div className="p-5 flex flex-col gap-1.5 items-end">
+                        <div className="px-5 flex flex-col gap-1.5 items-end">
                             <div className="text-3xl font-bold">{opponentUsername}</div>
-                            <div className="font-medium text-2xl">{battle.opponentScore} points</div>
+                            <div className="font-medium text-2xl text-onbg-2 text-end">
+                                <div>Points: {battle.opponentScore}</div>
+                                <div>Strikes: {battle.opponentStrikes}</div>
+                            </div>
                         </div>
-                    </div>}
+                    </div>
+                    {!isFinished && <div className="sm:hidden divider-2"/>}
                 </div>
 
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
@@ -80,7 +87,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                                 ? "text-4xl sm:text-5xl font-bold items-center text-center" 
                                 : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
                         )}>
-                            {isVictory ? getEncouragingPhrase() : 'You lose! Naah...'}
+                            {isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
                         </h1>
                         <div className="divider-2" />
 
@@ -88,13 +95,6 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
                             <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
                         </div>
-
-                        <div className="divider-2" />
-
-                        {/* stats */}
-                        <div>Stats</div>
-
-                        <div className="divider-2" />
                     </div>}
                 </div>
 

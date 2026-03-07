@@ -4,6 +4,7 @@
 :root {
   --bg: #0e1311;
   --on-bg: #e5e7eb;
+  --on-bg-2: #cacccf;
 
   --primary: #28993d;
   --on-primary: #ffffff; 
@@ -34,6 +35,7 @@
 .light {
   --bg: #eaebf3;
   --on-bg: #2e2e2e;
+  --on-bg-2: #3f3f3f;
 
   --primary: #28993d;
   --on-primary: #ffffff;
@@ -69,6 +71,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-onbg: var(--on-bg);
+  --color-onbg-2: var(--on-bg-2);
 
   --color-primary: var(--primary);
   --color-onprimary: var(--on-primary);

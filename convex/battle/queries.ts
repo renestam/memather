@@ -1,12 +1,36 @@
 import { query } from '../_generated/server';
-import { ActiveBattleReturnData } from './types';
+import { ActiveBattleReturnData, ActivePlayerCounts } from './types';
+
+export const getActivePlayerCounts = query({
+  args: {},
+  handler: async (ctx) => {
+    const survivalBattles = await ctx.db
+      .query('battles')
+      .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'survival'))
+      .collect();
+
+    const quickfireBattles = await ctx.db
+      .query('battles')
+      .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'quickfire'))
+      .collect();
+
+    const queue = await ctx.db.query('queue').collect();
+    const survivalQueueLength = queue.map(v => v.mode == 'survival').length;
+    const quickfireQueueLength = queue.length - survivalQueueLength;
+
+    return { 
+      survival: survivalBattles.length * 2 + survivalQueueLength, 
+      quickfire: quickfireBattles.length * 2 + quickfireQueueLength, 
+    } as ActivePlayerCounts;
+  },
+});
 
 export const getActiveBattle = query({
   args: {},
   handler: async (ctx) => {
+    // auth check
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) return null;
-
     const userId = identity.subject;
 
     // select a battle that siu hasn't left
@@ -42,6 +66,8 @@ export const getActiveBattle = query({
       opponentUsername: opponentPlayer.username,
       myScore: currentPlayer.score,
       opponentScore: opponentPlayer.score,
+      myStrikes: 0,
+      opponentStrikes: 0,
       currentQuestionIndex: battle.currentQuestionIndex,
       currentExpression: battle.questions[battle.currentQuestionIndex].expression,
       questionCount: battle.questions.length,

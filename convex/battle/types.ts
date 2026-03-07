@@ -7,9 +7,16 @@ export interface ActiveBattleReturnData {
   opponentUsername: string;
   myScore: number;
   opponentScore: number;
+  myStrikes: number;
+  opponentStrikes: number;
   currentQuestionIndex: number;
   questionCount: number;
   currentExpression: string;
   isVictory: boolean;
   isPlayer1: boolean;
+};
+
+export interface ActivePlayerCounts {
+  survival: number;
+  quickfire: number;
 };

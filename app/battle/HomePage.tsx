@@ -3,9 +3,15 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import NotSignedInCard from "@/components/NotSignedInCard";
 import Section from "@/components/Section";
+import { ActivePlayerCounts } from "@/convex/battle/types";
 import { useAuth } from "@clerk/nextjs";
 
-const BattleHomePage = ({ onJoinQueue }: {onJoinQueue: Function}) => {
+interface Props {
+  onJoinQueue: Function;
+  activePlayerCounts: ActivePlayerCounts;
+}
+
+const BattleHomePage = ({ onJoinQueue, activePlayerCounts }: Props) => {
   const auth = useAuth();
 
   return (
@@ -28,6 +34,7 @@ const BattleHomePage = ({ onJoinQueue }: {onJoinQueue: Function}) => {
               auth.isSignedIn
               ? <button onClick={() => onJoinQueue('survival')} className="card card-primary w-full">
                   <h3 className="text-xl text-center text-onmuted">Play Survival!</h3>
+                  <div>Currently {activePlayerCounts?.survival} players online</div>
                 </button>
               : null
             }
@@ -40,6 +47,7 @@ const BattleHomePage = ({ onJoinQueue }: {onJoinQueue: Function}) => {
               auth.isSignedIn 
               ? <button onClick={() => onJoinQueue('quickfire')} className="card card-primary w-full">
                   <h3 className="text-xl text-onmuted ">Play Quickfire!</h3>
+                  <div>Currently {activePlayerCounts.quickfire} players online</div>
                 </button> 
               : null
             }

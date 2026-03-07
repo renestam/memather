@@ -68,7 +68,7 @@ const Exercise = ({ problem, mode, onAnswer, onCorrectAnswer, onIncorrectAnswer 
                 {problem?.expression}
             </h1>
             <div className="divider-2" />
-            <div className="px-3">
+            <div className="px-3 max-w-65 [@media(min-height:45rem)]:max-w-75 [@media(min-height:60rem)]:max-w-none">
                 <Numpad 
                     ref={numpadRef}
                     onSubmit={onSubmit} 

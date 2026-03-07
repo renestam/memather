@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import BattlePageManager from "./BattlePageManager";
+import BattlePageManager from "./PageManager";
 import LoadingPage from "../loading";
 
 export default function Page() {

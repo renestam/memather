@@ -32,7 +32,9 @@ export default defineSchema({
     // mode-specific fields
     currentQuestionIndex: v.number(),
   })
+  .index('by_mode', ['mode'])
   .index('by_status', ['status'])
+  .index('by_status_mode', ['status', 'mode'])
   .index("by_p1_status", ["player1.id", "player1.hasLeft"])
   .index("by_p2_status", ["player2.id", "player2.hasLeft"]),
 

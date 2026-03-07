@@ -6,8 +6,8 @@ import { api } from "@/convex/_generated/api";
 import { BattleMode, battleModes } from "@/core/types";
 import { useQuery, useMutation, useAction } from "convex/react";
 
-import BattleHomePage from "./BattleHomePage";
-import BattlePage from "./ActiveBattlePage";
+import BattleHomePage from "./HomePage";
+import BattlePage from "./BattlePage";
 import BattleQueuePage from "./QueuePage";
 import LoadingPage from "../loading";
 
@@ -17,6 +17,12 @@ const BattlePageManager = () => {
   
   const activeBattle = useQuery(api.battle.queries.getActiveBattle);
   const queueEntry = useQuery(api.queue.queries.getQueueEntry);
+  
+  let activePlayerCounts = useQuery(api.battle.queries.getActivePlayerCounts);
+  activePlayerCounts = { 
+    survival: activePlayerCounts?.survival ?? 0, 
+    quickfire: activePlayerCounts?.quickfire ?? 0 
+  };
   
   const joinQueue = useAction(api.queue.actions.joinQueue);
   const leaveQueue = useMutation(api.queue.mutations.leaveQueue);
@@ -57,10 +63,17 @@ const BattlePageManager = () => {
   }
   
   if (isRequesting || queueEntry) {
-    return <BattleQueuePage mode={currentMode} onCancelQueue={() => leaveQueue()} />
+    return <BattleQueuePage 
+      mode={(queueEntry?.mode || currentMode) as BattleMode} 
+      onCancelQueue={() => leaveQueue()} 
+      activePlayerCounts={activePlayerCounts}
+    />
   }
 
-  return <BattleHomePage onJoinQueue={onJoinQueue} />;
+  return <BattleHomePage 
+    onJoinQueue={onJoinQueue} 
+    activePlayerCounts={activePlayerCounts}
+  />;
 }
 
 export default BattlePageManager;
