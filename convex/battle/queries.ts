@@ -1,5 +1,6 @@
 import { query } from '../_generated/server';
 import { ActiveBattleReturnData, ActivePlayerCounts } from './types';
+import { getActiveBattleByUid } from './helpers';
 
 export const getActivePlayerCounts = query({
   args: {},
@@ -34,21 +35,7 @@ export const getActiveBattle = query({
     const userId = identity.subject;
 
     // select a battle that siu hasn't left
-    const battle = await ctx.db
-      .query('battles')
-      .filter((q) =>
-        q.or(
-          q.and(
-            q.eq(q.field('player1.id'), userId), 
-            q.eq(q.field('player1.hasLeft'), false)
-          ),
-          q.and(
-            q.eq(q.field('player2.id'), userId), 
-            q.eq(q.field('player2.hasLeft'), false)
-          ),
-        )
-      )
-      .first();
+    const battle = await getActiveBattleByUid(ctx, userId);
 
     if (!battle) {
       return null;

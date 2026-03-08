@@ -1,5 +1,11 @@
 import { v } from 'convex/values';
 import { internalMutation, mutation } from '../_generated/server';
+import { getActiveBattleByUid } from './helpers';
+import { Problem } from '@/core/types';
+import { BATTLE_QUICKFIRE_ROUNDS } from '@/core/config';
+import { Operator } from '@/core/operator';
+import { evaluateExpression } from '@/utils/expression';
+import { generateProblems } from '@/utils/generateProblems';
 
 export const finishBattle = internalMutation({
   args: { battleId: v.id('battles') },
@@ -7,10 +13,12 @@ export const finishBattle = internalMutation({
     const battle = await ctx.db.get(battleId);
     if (!battle || battle.status === 'finished') return;
 
-    await ctx.db.patch(battleId, { 
-      status: 'finished',
-      winnerId: battle.player1.id // **CHANGE THIS!**
-    });
+    // player with highest score wins
+    const winnerId = battle.player1.score > battle.player2.score 
+      ? battle.player1.id
+      : battle.player2.id;
+
+    await ctx.db.patch(battleId, { status: 'finished', winnerId });
   },
 });
 
@@ -22,21 +30,7 @@ export const leaveBattle = mutation({
     const userId = identity.subject;
 
     // fetch the latest battle
-    const battle = await ctx.db
-      .query('battles')
-      .filter((q) =>
-        q.or(
-          q.and(
-            q.eq(q.field('player1.id'), userId), 
-            q.eq(q.field('player1.hasLeft'), false)
-          ),
-          q.and(
-            q.eq(q.field('player2.id'), userId), 
-            q.eq(q.field('player2.hasLeft'), false)
-          ),
-        )
-      )
-      .first();
+    const battle = await getActiveBattleByUid(ctx, userId);
 
     if (!battle) return { success: true };
 
@@ -62,55 +56,45 @@ export const submitAnswer = mutation({
     if (!identity) throw new Error('Unauthenticated');
     const userId = identity.subject;
 
-    // fetch battle (parallel check)
-    const battle = await ctx.db
-      .query('battles')
-      .filter((q) =>
-        q.or(
-          q.and(
-            q.eq(q.field('player1.id'), userId), 
-            q.eq(q.field('player1.hasLeft'), false)
-          ),
-          q.and(
-            q.eq(q.field('player2.id'), userId), 
-            q.eq(q.field('player2.hasLeft'), false)
-          ),
-        )
-      )
-      .first();
-
+    // fetch battle
+    const battle = await getActiveBattleByUid(ctx, userId);
     if (!battle) return { success: false, reason: 'No active battle found' };
 
+    // create copy of player object
     const isPlayer1 = battle.player1.id == userId;
-    const updatedPlayer = { ...(isPlayer1 ? battle.player1 : battle.player2) };
+    const updatedPlayer = { ...(isPlayer1 ? battle.player1 : battle.player2) }; // copy player object
+
+    // answer calculations
+    const lastIdx = updatedPlayer.answers.length - 1;
+    const answeredLastCorrectly = 
+      updatedPlayer.answers[lastIdx][updatedPlayer.answers[lastIdx].length ?? 0].text === 
+      battle.questions[lastIdx].answer;
+
+    const currentQuestion = battle.questions[
+      answeredLastCorrectly ? updatedPlayer.answers.length : lastIdx
+    ];
+    const answeredCorrectly = args.answer === `${currentQuestion.answer}`;
     
     // MODE: SURVIVAL
     if (battle.mode == 'survival') {
-      // logic Calculations
-      const currentQuestion = battle.questions[battle.currentQuestionIndex];
-      const answeredCorrectly = args.answer === `${currentQuestion.answer}`;
-      
-      const isSecondToRespond = !!battle.firstToRespondId;
-      const nextQuestionIndex = (battle.mode === 'survival' && isSecondToRespond)
-        ? battle.currentQuestionIndex + 1
-        : battle.currentQuestionIndex;
-
-      const questionsRemain = nextQuestionIndex < battle.questions.length;
-
-      // update the CLONED player object properties
-      updatedPlayer.answerCount = updatedPlayer.answerCount + 1;
-      if (answeredCorrectly) {
-        updatedPlayer.score = updatedPlayer.score + 1;
+      // generate more questions
+      let updatedQuestions;
+      if (updatedPlayer.answers.length > battle.questions.length - 2) {
+        const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
+        const questions = problems.map(p => ({ 
+          expression: p.expression, 
+          answer: evaluateExpression(p.expression)?.toString() ?? '0',
+        }));
+        updatedQuestions = [...battle.questions, ...questions];
       }
 
-      // patch the whole player object
-      // this replaces the old player1 or player2 with our updated version
+      // update player stats
+      if (!answeredCorrectly) updatedPlayer.strikes++;
+      else updatedPlayer.score++;
+
+      // update db record
       await ctx.db.patch(battle._id, {
-        status: questionsRemain ? 'active' : 'finished',
-        currentQuestionIndex: nextQuestionIndex,
-        firstToRespondId: isSecondToRespond ? undefined : userId,
-        
-        // pass the actual object here, not a string path
+        questions: updatedQuestions,
         [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
       });
     }
@@ -121,6 +105,17 @@ export const submitAnswer = mutation({
       if (battle.firstToRespondId == userId) {
         return { success: false, error: 'User has already answered this round.'};
       }
+
+      const nextQuestionIndex = battle.currentQuestionIndex + 1;
+      const questionsRemain = nextQuestionIndex < battle.questions.length;
+
+
+      // update db record
+      await ctx.db.patch(battle._id, {
+        status: questionsRemain ? 'active' : 'finished',
+        currentQuestionIndex: nextQuestionIndex,
+        [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
+      });
     }
 
     return { success: true };

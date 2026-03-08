@@ -8,28 +8,28 @@ export default defineSchema({
     player1: v.object({
       id: v.string(),
       username: v.string(),
-      answerCount: v.number(),
+      answers: v.array(v.array(v.object({ text: v.string(), time: v.number()}))),
       score: v.number(),
+      strikes: v.number(),
       hasLeft: v.boolean(),
     }),
     player2: v.object({
       id: v.string(),
       username: v.string(),
-      answerCount: v.number(),
+      answers: v.array(v.array(v.object({ text: v.string(), time: v.number()}))),
       score: v.number(),
+      strikes: v.number(),
       hasLeft: v.boolean(),
     }),
     firstToRespondId: v.optional(v.string()),
     winnerId: v.optional(v.string()),
     questions: v.array(
       v.object({
-        expression: v.string(), // "12 * 4"
-        answer: v.number(),   // 48
-        winnerId: v.optional(v.string()), // who got it right?
+        expression: v.string(),
+        answer: v.string(),
+        winnerId: v.optional(v.string()),
       })
     ),
-
-    // mode-specific fields
     currentQuestionIndex: v.number(),
   })
   .index('by_mode', ['mode'])

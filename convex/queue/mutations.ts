@@ -5,7 +5,7 @@ import { evaluateExpression } from '@/utils/expression';
 import { generateProblems } from '@/utils/generateProblems';
 import { v } from 'convex/values';
 import { internal } from '../_generated/api';
-import { BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
+import { BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 
 export const addToQueue = internalMutation({
   args: { userId: v.string(), username: v.string(), mode: v.union(v.literal('survival'), v.literal('quickfire')) },
@@ -30,7 +30,7 @@ export const addToQueue = internalMutation({
     await ctx.db.delete(p2._id);
 
     // generate questions
-    const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, 20);
+    const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
     const questions = problems.map(p => ({ 
       expression: p.expression, 
       answer: evaluateExpression(p.expression) ?? 0,
@@ -45,6 +45,7 @@ export const addToQueue = internalMutation({
         username: p1.username,
         answerCount: 0,
         score: 0,
+        strikes: 0,
         hasLeft: false,
       },
       player2: {
@@ -52,6 +53,7 @@ export const addToQueue = internalMutation({
         username: p2.username,
         answerCount: 0,
         score: 0,
+        strikes: 0,
         hasLeft: false,
       },
       questions: questions,
@@ -59,7 +61,7 @@ export const addToQueue = internalMutation({
     });
 
     // schedule finish for survival battles
-    if (mode as BattleMode == 'survival') {
+    if (mode == 'survival') {
       const durationMs = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
       await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
         battleId: battleId,
@@ -83,6 +85,7 @@ export const leaveQueue = mutation({
       .withIndex('by_user', (q) => q.eq('userId', userId))
       .unique();
 
+    // delete user's queue entry
     if (existing) {
       await ctx.db.delete(existing._id);
     }
