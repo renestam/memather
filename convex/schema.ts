@@ -8,35 +8,35 @@ export default defineSchema({
     player1: v.object({
       id: v.string(),
       username: v.string(),
-      answers: v.array(v.array(v.object({ text: v.string(), time: v.number()}))),
+      isActive: v.boolean(),
       score: v.number(),
       strikes: v.number(),
-      hasLeft: v.boolean(),
+      lastSubmittedAt: v.optional(v.number()),
+      answeredLastCorrectly: v.boolean(),
+      currentQuestionIndex: v.number(),
     }),
     player2: v.object({
       id: v.string(),
       username: v.string(),
-      answers: v.array(v.array(v.object({ text: v.string(), time: v.number()}))),
+      isActive: v.boolean(),
       score: v.number(),
       strikes: v.number(),
-      hasLeft: v.boolean(),
+      lastSubmittedAt: v.optional(v.number()),
+      answeredLastCorrectly: v.boolean(),
+      currentQuestionIndex: v.number(),
     }),
-    firstToRespondId: v.optional(v.string()),
     winnerId: v.optional(v.string()),
-    questions: v.array(
-      v.object({
-        expression: v.string(),
-        answer: v.string(),
-        winnerId: v.optional(v.string()),
-      })
-    ),
-    currentQuestionIndex: v.number(),
+    roundWinnerId: v.optional(v.string()),
+    questions: v.array(v.object({
+      expression: v.string(),
+      answer: v.string(),
+    })),
   })
   .index('by_mode', ['mode'])
   .index('by_status', ['status'])
   .index('by_status_mode', ['status', 'mode'])
-  .index("by_p1_status", ["player1.id", "player1.hasLeft"])
-  .index("by_p2_status", ["player2.id", "player2.hasLeft"]),
+  .index("by_p1_status", ["player1.id", "player1.isActive"])
+  .index("by_p2_status", ["player2.id", "player2.isActive"]),
 
   queue: defineTable({
     userId: v.string(),

@@ -8,13 +8,13 @@ export const getActiveBattleByUid = async (ctx: GenericQueryCtx<DataModel>, uid:
       q.or(
         q.and(
           q.eq(q.field('player1.id'), uid), 
-          q.eq(q.field('player1.hasLeft'), false)
+          q.eq(q.field('player1.isActive'), true)
         ),
         q.and(
           q.eq(q.field('player2.id'), uid), 
-          q.eq(q.field('player2.hasLeft'), false)
+          q.eq(q.field('player2.isActive'), true)
         ),
       )
     )
     .first();
-}
+};

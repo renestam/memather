@@ -1,11 +1,6 @@
 import { internalMutation, mutation } from '@/convex/_generated/server';
-import { Operator } from '@/core/operator';
-import { BattleMode, Problem } from '@/core/types';
-import { evaluateExpression } from '@/utils/expression';
-import { generateProblems } from '@/utils/generateProblems';
 import { v } from 'convex/values';
 import { internal } from '../_generated/api';
-import { BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 
 export const addToQueue = internalMutation({
   args: { userId: v.string(), username: v.string(), mode: v.union(v.literal('survival'), v.literal('quickfire')) },
@@ -29,44 +24,10 @@ export const addToQueue = internalMutation({
     await ctx.db.delete(p1._id);
     await ctx.db.delete(p2._id);
 
-    // generate questions
-    const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
-    const questions = problems.map(p => ({ 
-      expression: p.expression, 
-      answer: evaluateExpression(p.expression) ?? 0,
-    }));
-
-    // create battle
-    const battleId = await ctx.db.insert('battles', {
-      mode,
-      status: 'active',
-      player1: {
-        id: p1.userId,
-        username: p1.username,
-        answerCount: 0,
-        score: 0,
-        strikes: 0,
-        hasLeft: false,
-      },
-      player2: {
-        id: p2.userId,
-        username: p2.username,
-        answerCount: 0,
-        score: 0,
-        strikes: 0,
-        hasLeft: false,
-      },
-      questions: questions,
-      currentQuestionIndex: 0,
-    });
-
-    // schedule finish for survival battles
-    if (mode == 'survival') {
-      const durationMs = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
-      await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
-        battleId: battleId,
-      });
-    }
+    const battleId = await ctx.runMutation(
+      internal.battle.mutations.createBattle, 
+      { mode, p1, p2 }
+    ) as string;
     
     return battleId;
   }

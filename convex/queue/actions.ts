@@ -26,8 +26,8 @@ export const joinQueue = action({
 
     // add to queue
     const battleId = await ctx.runMutation(
-        internal.queue.mutations.addToQueue, 
-        { userId: clerkUid, username: user.username, mode }
+      internal.queue.mutations.addToQueue, 
+      { userId: clerkUid, username: user.username, mode }
     );
 
     if (!battleId) {

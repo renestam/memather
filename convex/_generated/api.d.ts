@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as battle_helpers from "../battle/helpers.js";
 import type * as battle_mutations from "../battle/mutations.js";
 import type * as battle_queries from "../battle/queries.js";
 import type * as battle_types from "../battle/types.js";
@@ -22,6 +23,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "battle/helpers": typeof battle_helpers;
   "battle/mutations": typeof battle_mutations;
   "battle/queries": typeof battle_queries;
   "battle/types": typeof battle_types;

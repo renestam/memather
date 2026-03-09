@@ -1,11 +1,12 @@
 import { v } from 'convex/values';
 import { internalMutation, mutation } from '../_generated/server';
 import { getActiveBattleByUid } from './helpers';
-import { Problem } from '@/core/types';
-import { BATTLE_QUICKFIRE_ROUNDS } from '@/core/config';
+import { BattleMode, Problem } from '@/core/types';
+import { BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 import { Operator } from '@/core/operator';
 import { evaluateExpression } from '@/utils/expression';
 import { generateProblems } from '@/utils/generateProblems';
+import { internal } from '../_generated/api';
 
 export const finishBattle = internalMutation({
   args: { battleId: v.id('battles') },
@@ -22,6 +23,54 @@ export const finishBattle = internalMutation({
   },
 });
 
+export const createBattle = internalMutation({
+  args: { mode: v.string(), p1: v.any(), p2: v.any() },
+  handler: async (ctx, { mode, p1, p2 }): Promise<string> => {
+    // generate questions
+    const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
+    console.log(problems);
+    const questions = problems.map(p => ({ 
+      expression: p.expression, 
+      answer: evaluateExpression(p.expression)?.toString() ?? '0',
+    }));
+
+    // create battle
+    const battleId = await ctx.db.insert('battles', {
+      mode: mode as BattleMode,
+      status: 'active',
+      player1: {
+        id: p1.userId,
+        username: p1.username,
+        currentQuestionIndex: 0,
+        answeredLastCorrectly: false,
+        score: 0,
+        strikes: 0,
+        isActive: true,
+      },
+      player2: {
+        id: p2.userId,
+        username: p2.username,
+        currentQuestionIndex: 0,
+        answeredLastCorrectly: false,
+        score: 0,
+        strikes: 0,
+        isActive: true,
+      },
+      questions: questions,
+    });
+
+    // schedule finish for survival battles
+    if (mode == 'survival') {
+      const durationMs = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
+      await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
+        battleId: battleId,
+      });
+    }
+
+    return battleId;
+  },
+});
+
 export const leaveBattle = mutation({
   handler: async (ctx) => {
     // auth check
@@ -31,14 +80,13 @@ export const leaveBattle = mutation({
 
     // fetch the latest battle
     const battle = await getActiveBattleByUid(ctx, userId);
-
     if (!battle) return { success: true };
 
-    // update 'hasLeft' field in battle
+    // update 'isActive' field in battle
     const isPlayer1 = battle.player1.id == userId;
 
     const updatedPlayer = { ...(isPlayer1 ? battle.player1 : battle.player2) }
-    updatedPlayer.hasLeft = true;
+    updatedPlayer.isActive = false;
 
     await ctx.db.patch(battle._id, {
       [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
@@ -62,24 +110,24 @@ export const submitAnswer = mutation({
 
     // create copy of player object
     const isPlayer1 = battle.player1.id == userId;
-    const updatedPlayer = { ...(isPlayer1 ? battle.player1 : battle.player2) }; // copy player object
+    const currentPlayer = isPlayer1 ? battle.player1 : battle.player2;
+    const updatedPlayer = { ...currentPlayer };
+
+    // update player
+    updatedPlayer.lastSubmittedAt = Date.now();
 
     // answer calculations
-    const lastIdx = updatedPlayer.answers.length - 1;
-    const answeredLastCorrectly = 
-      updatedPlayer.answers[lastIdx][updatedPlayer.answers[lastIdx].length ?? 0].text === 
-      battle.questions[lastIdx].answer;
+    const currentQuestion = battle.questions[currentPlayer.currentQuestionIndex];
+    const answeredCorrectly = args.answer === currentQuestion.answer;
 
-    const currentQuestion = battle.questions[
-      answeredLastCorrectly ? updatedPlayer.answers.length : lastIdx
-    ];
-    const answeredCorrectly = args.answer === `${currentQuestion.answer}`;
+    console.log(args.answer);
+    console.log(currentQuestion.answer)
     
     // MODE: SURVIVAL
     if (battle.mode == 'survival') {
-      // generate more questions
-      let updatedQuestions;
-      if (updatedPlayer.answers.length > battle.questions.length - 2) {
+      // generate more questions if necessary
+      let updatedQuestions = battle.questions;
+      if (currentPlayer.currentQuestionIndex > battle.questions.length - 2) {
         const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
         const questions = problems.map(p => ({ 
           expression: p.expression, 
@@ -89,8 +137,15 @@ export const submitAnswer = mutation({
       }
 
       // update player stats
-      if (!answeredCorrectly) updatedPlayer.strikes++;
-      else updatedPlayer.score++;
+      if (answeredCorrectly) {
+        updatedPlayer.answeredLastCorrectly = true;
+        updatedPlayer.score++;
+        updatedPlayer.currentQuestionIndex++;
+      }
+      else {
+        updatedPlayer.answeredLastCorrectly = false;
+        updatedPlayer.strikes++;
+      }
 
       // update db record
       await ctx.db.patch(battle._id, {
@@ -102,20 +157,19 @@ export const submitAnswer = mutation({
     // MODE: QUICKFIRE
     else {
       // user has already answered this round
-      if (battle.firstToRespondId == userId) {
-        return { success: false, error: 'User has already answered this round.'};
-      }
+      // if (battle.firstToRespondId == userId) {
+      //   return { success: false, error: 'User has already answered this round.'};
+      // }
 
-      const nextQuestionIndex = battle.currentQuestionIndex + 1;
-      const questionsRemain = nextQuestionIndex < battle.questions.length;
+      // const nextQuestionIndex = battle.currentQuestionIndex + 1;
+      // const questionsRemain = nextQuestionIndex < battle.questions.length;
 
-
-      // update db record
-      await ctx.db.patch(battle._id, {
-        status: questionsRemain ? 'active' : 'finished',
-        currentQuestionIndex: nextQuestionIndex,
-        [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
-      });
+      // // update db record
+      // await ctx.db.patch(battle._id, {
+      //   status: questionsRemain ? 'active' : 'finished',
+      //   currentQuestionIndex: nextQuestionIndex,
+      //   [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
+      // });
     }
 
     return { success: true };

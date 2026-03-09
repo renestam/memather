@@ -28,7 +28,7 @@ export const getActivePlayerCounts = query({
 
 export const getActiveBattle = query({
   args: {},
-  handler: async (ctx) => {
+  handler: async (ctx): Promise<ActiveBattleReturnData | null> => {
     // auth check
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) return null;
@@ -55,11 +55,11 @@ export const getActiveBattle = query({
       opponentScore: opponentPlayer.score,
       myStrikes: 0,
       opponentStrikes: 0,
-      currentQuestionIndex: battle.currentQuestionIndex,
-      currentExpression: battle.questions[battle.currentQuestionIndex].expression,
+      currentQuestionIndex: currentPlayer.currentQuestionIndex,
+      currentExpression: battle.questions[currentPlayer.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
       isVictory: battle.winnerId == userId,
       isPlayer1: battle.player1.id == userId,
-    } as ActiveBattleReturnData;
+    };
   },
 });
