@@ -14,8 +14,9 @@ export const finishBattle = internalMutation({
     const battle = await ctx.db.get(battleId);
     if (!battle || battle.status === 'finished') return;
 
-    // player with highest score wins
-    const winnerId = battle.player1.score > battle.player2.score 
+    // player with highest score wins (hashtag for draw)
+    const scoreDif = battle.player1.score - battle.player2.score;
+    const winnerId = scoreDif == 0 ? '#' : scoreDif > 0
       ? battle.player1.id
       : battle.player2.id;
 
@@ -28,10 +29,9 @@ export const createBattle = internalMutation({
   handler: async (ctx, { mode, p1, p2 }): Promise<string> => {
     // generate questions
     const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
-    console.log(problems);
     const questions = problems.map(p => ({ 
       expression: p.expression, 
-      answer: evaluateExpression(p.expression)?.toString() ?? '0',
+      answer: p.answer ?? '0',
     }));
 
     // create battle
@@ -106,7 +106,7 @@ export const submitAnswer = mutation({
 
     // fetch battle
     const battle = await getActiveBattleByUid(ctx, userId);
-    if (!battle) return { success: false, reason: 'No active battle found' };
+    if (!battle) return { success: false, message: 'No active battle found' };
 
     // create copy of player object
     const isPlayer1 = battle.player1.id == userId;
@@ -119,12 +119,12 @@ export const submitAnswer = mutation({
     // answer calculations
     const currentQuestion = battle.questions[currentPlayer.currentQuestionIndex];
     const answeredCorrectly = args.answer === currentQuestion.answer;
-
-    console.log(args.answer);
-    console.log(currentQuestion.answer)
     
     // MODE: SURVIVAL
     if (battle.mode == 'survival') {
+      // check if isn't allowed to submit answer
+      if (currentPlayer.strikes >= 3) return { success: false, message: 'Player is out of moves.' };
+
       // generate more questions if necessary
       let updatedQuestions = battle.questions;
       if (currentPlayer.currentQuestionIndex > battle.questions.length - 2) {

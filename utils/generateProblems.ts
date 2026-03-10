@@ -42,7 +42,7 @@ export const generateProblems = (
         answer = a + b;
     }
 
-    problems.push({ expression, answer });
+    problems.push({ expression, answer: `${answer}` });
   }
   
   return problems;

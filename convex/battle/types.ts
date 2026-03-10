@@ -13,6 +13,8 @@ export interface ActiveBattleReturnData {
   questionCount: number;
   currentExpression: string;
   isVictory: boolean;
+  isDraw: boolean;
+  isFinished: boolean;
   isPlayer1: boolean;
 };
 

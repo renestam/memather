@@ -36,8 +36,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
         await leaveBattle();
     }
 
-    const isFinished = battle.status === 'finished';
-    const isVictory = battle.isVictory;
+    const finished = battle.isFinished;
 
     const myUsername = capitalize(battle?.myUsername);
     const opponentUsername = capitalize(battle?.opponentUsername);
@@ -74,20 +73,20 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             </div>
                         </div>
                     </div>
-                    {!isFinished && <div className="sm:hidden divider-2"/>}
+                    {!finished && <div className="sm:hidden divider-2"/>}
                 </div>
 
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
-                    {!isFinished && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
+                    {!finished && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
 
-                    {isFinished && <div className="w-full flex flex-col items-center">
+                    {finished && <div className="w-full flex flex-col items-center">
                         <h1 className={cn(
                             "py-3 select-none px-5 min-[25rem]:px-8",
-                            isFinished 
+                            finished 
                                 ? "text-4xl sm:text-5xl font-bold items-center text-center" 
                                 : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
                         )}>
-                            {isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
+                            {battle.isDraw ? 'Draw!🤨' : battle.isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
                         </h1>
                         <div className="divider-2" />
 
@@ -99,8 +98,8 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                 </div>
 
                 {/* center content */}
-                {!isFinished && <div className="hidden sm:block" />}
-                {isFinished && <div />}
+                {!finished && <div className="hidden sm:block" />}
+                {finished && <div />}
             </div>
         </section>
     );

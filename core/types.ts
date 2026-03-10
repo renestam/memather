@@ -3,6 +3,7 @@ import { InferSelectModel } from 'drizzle-orm';
 
 export interface Problem {
   expression: string;
+  answer?: string;
   hint?: string;
 };
 

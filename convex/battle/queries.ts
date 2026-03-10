@@ -53,13 +53,15 @@ export const getActiveBattle = query({
       opponentUsername: opponentPlayer.username,
       myScore: currentPlayer.score,
       opponentScore: opponentPlayer.score,
-      myStrikes: 0,
-      opponentStrikes: 0,
+      myStrikes: currentPlayer.strikes,
+      opponentStrikes: opponentPlayer.strikes,
       currentQuestionIndex: currentPlayer.currentQuestionIndex,
       currentExpression: battle.questions[currentPlayer.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
       isVictory: battle.winnerId == userId,
+      isDraw: battle.winnerId === '#',
       isPlayer1: battle.player1.id == userId,
+      isFinished: battle.status == 'finished',
     };
   },
 });
