@@ -40,26 +40,21 @@ const HomePageClient = ({ nextLessonId, nextLessonText, isAuthenticated }: Props
 
   return (
     <div className='w-full flex flex-col items-start md:grid md:grid-cols-3 gap-5'>
-      
-      {/* learn */}
+
+      {/* battle */}
       <Card 
-        title="Learn 📝" 
-        description="Learn how to quickly do real-world calculations, going from the basics, all the way to the top."
+        title="Battle ⚔️"
+        description="Put your skills to the test by going head to head against real people around the globe."
       >
-        <div className={cn(
-          "grid grid-cols-1 md:grid-cols-1 gap-2.5",
-          nextLessonId ? "min-[24rem]:grid-cols-2" : "min-[24rem]:grid-cols-1",
-        )}>
-          <Link href="/learn" className="card card-primary">
-            <h3 className="text-xl text-center text-onmuted">All Courses</h3>
-            <p className="text-center text-onmuted">An overview of all operators and difficulties.</p>
-          </Link>
-          {nextLessonId && 
-            <button onClick={onStartNextStep} className="card card-primary">
-                <h3 className="text-xl text-center text-onmuted ">Next Lesson</h3>
-                <p className="text-center text-onmuted">{nextLessonText}</p>
-            </button>
-          }
+        <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
+          <button onClick={() => onStartBattle('survival')} className="card card-primary">
+            <h3 className="text-xl text-onmuted ">Survival</h3>
+            <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
+          </button>
+          <button onClick={() => onStartBattle('quickfire')} className="card card-primary">
+            <h3 className="text-xl text-onmuted">Quickfire</h3>
+            <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
+          </button>
         </div>
       </Card>
         
@@ -88,20 +83,25 @@ const HomePageClient = ({ nextLessonId, nextLessonText, isAuthenticated }: Props
         </div>
       </Card>
         
-      {/* battle */}
+      {/* learn */}
       <Card 
-        title="Battle ⚔️"
-        description="Put your skills to the test by going head to head against real people around the globe."
+        title="Learn 📝" 
+        description="Learn how to quickly do real-world calculations, going from the basics, all the way to the top."
       >
-        <div className="grid grid-cols-1 min-[24rem]:grid-cols-2 md:grid-cols-1 gap-2.5">
-          <button onClick={() => onStartBattle('survival')} className="card card-primary">
-            <h3 className="text-xl text-onmuted ">Survival</h3>
-            <p className="text-center text-onmuted">Most questions right in 2 minutes wins. 3 strikes and you&apos;re out.</p>
-          </button>
-          <button onClick={() => onStartBattle('quickfire')} className="card card-primary">
-            <h3 className="text-xl text-onmuted">Quickfire</h3>
-            <p className="text-center text-onmuted">First to answer gets a point. Best of 15 points is victorious.</p>
-          </button>
+        <div className={cn(
+          "grid grid-cols-1 md:grid-cols-1 gap-2.5",
+          nextLessonId ? "min-[24rem]:grid-cols-2" : "min-[24rem]:grid-cols-1",
+        )}>
+          <Link href="/learn" className="card card-primary">
+            <h3 className="text-xl text-center text-onmuted">All Courses</h3>
+            <p className="text-center text-onmuted">An overview of all operators and difficulties.</p>
+          </Link>
+          {nextLessonId && 
+            <button onClick={onStartNextStep} className="card card-primary">
+                <h3 className="text-xl text-center text-onmuted ">Next Lesson</h3>
+                <p className="text-center text-onmuted">{nextLessonText}</p>
+            </button>
+          }
         </div>
       </Card>
 

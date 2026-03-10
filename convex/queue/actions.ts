@@ -20,7 +20,7 @@ export const joinQueue = action({
     // check if already in queue
     const alreadyInQueue = await ctx.runQuery(
         internal.queue.queries.isInQueue, 
-        { userId: clerkUid } // use clerk id for future user lookup by auth
+        { userId: clerkUid }
     );
     if (alreadyInQueue) return { success: false, error: 'Already in queue' };
 

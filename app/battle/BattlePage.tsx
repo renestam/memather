@@ -45,6 +45,8 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
         <Timer startTimeMillis={battle.startTime} durationSeconds={BATTLE_SURVIVAL_TIMER_SECONDS} /> 
         : null;
 
+    const showExercise = !battle.isFinished && !battle.isOutOfGuesses;
+
     return (
         <section className="flex justify-center lg:px-10">
             <div className="max-w-5xl w-full min-h-dvh py-4 sm:px-6 flex flex-col items-center justify-between">
@@ -58,13 +60,13 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
 
                     <div className="flex w-full justify-between items-center pt-5 pb-2 sm:pb-10">
                         <div className="px-5 flex flex-col gap-1.5">
-                            <div className="text-3xl font-bold">{myUsername}</div>
+                            <div className="text-3xl font-bold">{myUsername}🙋</div>
                             <div className="font-medium text-2xl text-onbg-2 text-start">
                                 <div>Points: {battle.myScore}</div>
                                 <div>Strikes: {battle.myStrikes}</div>
                             </div>
                         </div>
-                        <div className="text-2xl font-bold -mt-9">vs.</div>
+                        <div className="text-2xl font-bold -mt-17">vs.</div>
                         <div className="px-5 flex flex-col gap-1.5 items-end">
                             <div className="text-3xl font-bold">{opponentUsername}</div>
                             <div className="font-medium text-2xl text-onbg-2 text-end">
@@ -77,7 +79,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                 </div>
 
                 <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
-                    {!finished && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
+                    {showExercise && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
 
                     {finished && <div className="w-full flex flex-col items-center">
                         <h1 className={cn(
@@ -95,11 +97,31 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
                         </div>
                     </div>}
+
+                    {battle.isOutOfGuesses && !finished && <div className="w-full flex flex-col items-center">
+                        <h1 className={cn(
+                            "py-3 select-none px-5 min-[25rem]:px-8",
+                            finished 
+                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
+                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
+                        )}>
+                            3 strikes! You're out.
+                        </h1>
+                        <div className="text-center px-5 text-lg max-w-lg">
+                            But there's still a chance! Stick around to see what happens. Or do something else if you're feeling the fumes.
+                        </div>
+                        <div className="divider-2" />
+
+                        <div className="flex gap-3">
+                            <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
+                            <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
+                        </div>
+                    </div>}
                 </div>
 
                 {/* center content */}
-                {!finished && <div className="hidden sm:block" />}
-                {finished && <div />}
+                {showExercise && <div className="hidden sm:block" />}
+                {!showExercise && <div />}
             </div>
         </section>
     );

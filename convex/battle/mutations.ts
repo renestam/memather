@@ -42,7 +42,7 @@ export const createBattle = internalMutation({
         id: p1.userId,
         username: p1.username,
         currentQuestionIndex: 0,
-        answeredLastCorrectly: false,
+        answeredLastCorrectly: true,
         score: 0,
         strikes: 0,
         isActive: true,
@@ -51,7 +51,7 @@ export const createBattle = internalMutation({
         id: p2.userId,
         username: p2.username,
         currentQuestionIndex: 0,
-        answeredLastCorrectly: false,
+        answeredLastCorrectly: true,
         score: 0,
         strikes: 0,
         isActive: true,
@@ -111,6 +111,7 @@ export const submitAnswer = mutation({
     // create copy of player object
     const isPlayer1 = battle.player1.id == userId;
     const currentPlayer = isPlayer1 ? battle.player1 : battle.player2;
+    const opponentPlayer = isPlayer1 ? battle.player2 : battle.player1;
     const updatedPlayer = { ...currentPlayer };
 
     // update player
@@ -144,7 +145,18 @@ export const submitAnswer = mutation({
       }
       else {
         updatedPlayer.answeredLastCorrectly = false;
-        updatedPlayer.strikes++;
+        
+        // only one strike per question
+        if (currentPlayer.answeredLastCorrectly) {
+          updatedPlayer.strikes++;
+
+          // check if game is over
+          if (updatedPlayer.strikes >= 3 && opponentPlayer.strikes >= 3) {
+            await ctx.scheduler.runAfter(0, internal.battle.mutations.finishBattle, {
+              battleId: battle._id,
+            });
+          }
+        }
       }
 
       // update db record

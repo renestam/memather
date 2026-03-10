@@ -61,7 +61,8 @@ export const getActiveBattle = query({
       isVictory: battle.winnerId == userId,
       isDraw: battle.winnerId === '#',
       isPlayer1: battle.player1.id == userId,
-      isFinished: battle.status == 'finished',
+      isFinished: battle.status == 'finished' || (currentPlayer.strikes >= 3 && opponentPlayer.strikes >= 3),
+      isOutOfGuesses: currentPlayer.strikes >= 3,
     };
   },
 });
