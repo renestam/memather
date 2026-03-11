@@ -2,18 +2,16 @@ import { useState, useEffect } from "react";
 
 interface Props {
   startTimeMillis: number;
-  durationSeconds: number;
+  durationMillis: number;
 }
 
-export const Timer = ({ startTimeMillis, durationSeconds }: Props) => {
-  // calculate the exact end time once
-  const endTime = startTimeMillis + durationSeconds * 1000;
+export const Timer = ({ startTimeMillis, durationMillis }: Props) => {
+  const endTime = startTimeMillis + durationMillis;
 
-  // state to hold the "live" remaining milliseconds
+  // state to hold the remaining milliseconds
   const [timeLeft, setTimeLeft] = useState(endTime - Date.now());
 
   useEffect(() => {
-    // update the timer every 100ms for extra smoothness
     const interval = setInterval(() => {
       const remaining = endTime - Date.now();
       
@@ -23,7 +21,7 @@ export const Timer = ({ startTimeMillis, durationSeconds }: Props) => {
       } else {
         setTimeLeft(remaining);
       }
-    }, 100);
+    }, 1000);
 
     return () => clearInterval(interval);
   }, [endTime]);

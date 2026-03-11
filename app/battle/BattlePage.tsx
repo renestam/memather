@@ -41,22 +41,22 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
     const myUsername = capitalize(battle?.myUsername);
     const opponentUsername = capitalize(battle?.opponentUsername);
 
-    const timer = battle.mode == 'survival' ? 
-        <Timer startTimeMillis={battle.startTime} durationSeconds={BATTLE_SURVIVAL_TIMER_SECONDS} /> 
-        : null;
-
     const showExercise = !battle.isFinished && !battle.isOutOfGuesses;
 
     return (
         <section className="flex justify-center lg:px-10">
             <div className="max-w-5xl w-full min-h-dvh py-4 sm:px-6 flex flex-col items-center justify-between">
                 <div className="w-full">
-                    <ProgressBar 
+                    {battle.mode == 'survival' && <ProgressBar 
+                        barText={`${battle.mode.toUpperCase()}!`}
+                        timerStartMillis={battle.startTime}
+                        timerLengthMillis={BATTLE_SURVIVAL_TIMER_SECONDS * 1000}
+                    />}
+                    {battle.mode == 'quickfire' && <ProgressBar 
+                        barText={`${battle.mode.toUpperCase()}!`}
                         currentStep={battle.currentQuestionIndex} 
                         stepCount={battle.questionCount}
-                        rightContent={timer}
-                        barText={`${battle.mode.toUpperCase()}!`}
-                    />
+                    />}
 
                     <div className="flex w-full justify-between items-center pt-5 pb-2 sm:pb-10">
                         <div className="px-5 flex flex-col gap-1.5">

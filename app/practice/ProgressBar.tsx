@@ -1,20 +1,51 @@
+'use client';
+
+import { Timer } from "@/components/Timer";
 import { cn } from "@/utils/className";
+import { useEffect, useState } from "react";
 
 interface ProgressBarProps {
-  currentStep: number;
-  stepCount: number;
-  barText?: string;
   onExit?: () => void;
+  currentStep?: number;
+  stepCount?: number;
+  timerStartMillis?: number;
+  timerLengthMillis?: number;
+  barText?: string;
   rightContent?: React.ReactNode;
 }
 
-const ProgressBar = ({ currentStep, stepCount, onExit, rightContent, barText }: ProgressBarProps) => {
-  const progress =
-    stepCount > 0
-      ? Math.min(100, Math.max(0, (currentStep / stepCount) * 100))
-      : 0;
+const ProgressBar = ({ 
+  onExit, 
+  currentStep, 
+  stepCount, 
+  rightContent, 
+  barText, 
+  timerStartMillis, 
+  timerLengthMillis 
+}: ProgressBarProps) => {
+  let initialProgress = 0;
+  if (stepCount && currentStep) {
+    if (stepCount > 0) {
+      initialProgress = Math.min(1, Math.max(0, (currentStep / stepCount)))
+    }
+  } 
 
-  rightContent = rightContent || `${currentStep}/${stepCount}`;
+  const [progress, setProgress] = useState(initialProgress);
+  console.log(progress);
+
+  const isTimer = timerStartMillis && timerLengthMillis;
+  useEffect(() => {
+    if (!timerStartMillis || !timerLengthMillis) return;
+    const interval = setInterval(() => {
+      setProgress(initialProgress = Math.min(1, (Date.now() - timerStartMillis) / timerLengthMillis));
+    }, 10000);
+    return () => clearInterval(interval);
+  }, [timerStartMillis, timerLengthMillis]);
+
+  const timer = timerStartMillis && timerLengthMillis && 
+    <Timer startTimeMillis={timerStartMillis} durationMillis={timerLengthMillis} />;
+
+  rightContent = rightContent || timer || `${currentStep}/${stepCount}`;
 
   return (
     <div className="w-full flex gap-4 items-center justify-between px-6 py-3">
@@ -33,14 +64,16 @@ const ProgressBar = ({ currentStep, stepCount, onExit, rightContent, barText }: 
             "h-full min-w-4.5 rounded-full bg-primary transition-[width] duration-500 ease-out",
             "flex items-center justify-start px-[.4rem] pb-px text-sm font-bold"
           )}
-          style={{ width: `${progress}%` }}
+          style={{ width: `${progress*100}%` }}
         >
           {barText}
         </div>
         
       </div>
 
-      <div className="font-bold text-xl whitespace-nowrap">{rightContent}</div>
+      <div className="font-bold text-xl whitespace-nowrap">
+        {rightContent}
+      </div>
     </div>
   );
 };

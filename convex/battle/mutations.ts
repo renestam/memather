@@ -1,10 +1,9 @@
 import { v } from 'convex/values';
 import { internalMutation, mutation } from '../_generated/server';
-import { getActiveBattleByUid } from './helpers';
+import { generateQuestions, getActiveBattleByUid } from './helpers';
 import { BattleMode, Problem } from '@/core/types';
 import { BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 import { Operator } from '@/core/operator';
-import { evaluateExpression } from '@/utils/expression';
 import { generateProblems } from '@/utils/generateProblems';
 import { internal } from '../_generated/api';
 
@@ -27,13 +26,6 @@ export const finishBattle = internalMutation({
 export const createBattle = internalMutation({
   args: { mode: v.string(), p1: v.any(), p2: v.any() },
   handler: async (ctx, { mode, p1, p2 }): Promise<string> => {
-    // generate questions
-    const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
-    const questions = problems.map(p => ({ 
-      expression: p.expression, 
-      answer: p.answer ?? '0',
-    }));
-
     // create battle
     const battleId = await ctx.db.insert('battles', {
       mode: mode as BattleMode,
@@ -56,7 +48,7 @@ export const createBattle = internalMutation({
         strikes: 0,
         isActive: true,
       },
-      questions: questions,
+      questions: generateQuestions(mode),
     });
 
     // schedule finish for survival battles
@@ -129,11 +121,7 @@ export const submitAnswer = mutation({
       // generate more questions if necessary
       let updatedQuestions = battle.questions;
       if (currentPlayer.currentQuestionIndex > battle.questions.length - 2) {
-        const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, BATTLE_QUICKFIRE_ROUNDS);
-        const questions = problems.map(p => ({ 
-          expression: p.expression, 
-          answer: evaluateExpression(p.expression)?.toString() ?? '0',
-        }));
+        const questions = generateQuestions(battle.mode);
         updatedQuestions = [...battle.questions, ...questions];
       }
 
