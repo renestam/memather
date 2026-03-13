@@ -35,14 +35,14 @@ const ProgressBar = ({
 
   const isTimer = timerStartMillis && timerLengthMillis;
   useEffect(() => {
-    if (!timerStartMillis || !timerLengthMillis) return;
+    if (!isTimer) return;
     const interval = setInterval(() => {
       setProgress(initialProgress = Math.min(1, (Date.now() - timerStartMillis) / timerLengthMillis));
     }, 10000);
     return () => clearInterval(interval);
   }, [timerStartMillis, timerLengthMillis]);
 
-  const timer = timerStartMillis && timerLengthMillis && 
+  const timer = isTimer && 
     <Timer startTimeMillis={timerStartMillis} durationMillis={timerLengthMillis} />;
 
   rightContent = rightContent || timer || `${currentStep}/${stepCount}`;
@@ -62,7 +62,7 @@ const ProgressBar = ({
         <div
           className={cn(
             "h-full min-w-4.5 rounded-full bg-primary transition-[width] duration-500 ease-out",
-            "flex items-center justify-start px-[.4rem] pb-px text-sm font-bold"
+            "flex items-center justify-start px-[.4rem] pb-px text-sm font-bold text-white"
           )}
           style={{ width: `${progress*100}%` }}
         >

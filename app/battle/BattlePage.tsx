@@ -10,7 +10,8 @@ import { capitalize } from "@/utils/string";
 import { Timer } from "@/components/Timer";
 import { getDefeatPhrase, getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import { cn } from "@/utils/className";
-import { BATTLE_SURVIVAL_TIMER_SECONDS } from "@/core/config";
+import { BATTLE_QUICKFIRE_COOLDOWN_SECONDS, BATTLE_SURVIVAL_TIMER_SECONDS } from "@/core/config";
+import { useEffect, useState } from "react";
 
 interface Props {
     activeBattle: ActiveBattleReturnData;
@@ -37,11 +38,13 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
     }
 
     const finished = battle.isFinished;
+    const cooldown = battle.isCooldown;
 
     const myUsername = capitalize(battle?.myUsername);
     const opponentUsername = capitalize(battle?.opponentUsername);
 
-    const showExercise = !battle.isFinished && !battle.isOutOfGuesses;
+    const showExercise = !cooldown && !finished && !battle.isOutOfGuesses;
+    const survival = battle.mode == 'survival';
 
     return (
         <section className="flex justify-center lg:px-10">
@@ -63,7 +66,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             <div className="text-3xl font-bold">{myUsername}🙋</div>
                             <div className="font-medium text-2xl text-onbg-2 text-start">
                                 <div>Points: {battle.myScore}</div>
-                                <div>Strikes: {battle.myStrikes}</div>
+                                {survival && <div>Strikes: {battle.myStrikes}</div>}
                             </div>
                         </div>
                         <div className="text-2xl font-bold -mt-17">vs.</div>
@@ -71,7 +74,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             <div className="text-3xl font-bold">{opponentUsername}</div>
                             <div className="font-medium text-2xl text-onbg-2 text-end">
                                 <div>Points: {battle.opponentScore}</div>
-                                <div>Strikes: {battle.opponentStrikes}</div>
+                                {survival && <div>Strikes: {battle.opponentStrikes}</div>}
                             </div>
                         </div>
                     </div>
@@ -96,6 +99,19 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
                             <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
                         </div>
+                    </div>}
+
+                    {cooldown && <div className="w-full flex flex-col items-center">
+                        <h1 className={cn(
+                            "py-3 select-none px-5 min-[25rem]:px-8",
+                            finished 
+                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
+                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
+                        )}>
+                            {`Cooldown!😒`}
+                        </h1>
+                        <div className="divider-2" />
+                        <Timer startTimeMillis={Date.now()} durationMillis={BATTLE_QUICKFIRE_COOLDOWN_SECONDS*1000} />
                     </div>}
 
                     {battle.isOutOfGuesses && !finished && <div className="w-full flex flex-col items-center">

@@ -14,6 +14,7 @@ export default defineSchema({
       lastSubmittedAt: v.optional(v.number()),
       answeredLastCorrectly: v.boolean(),
       currentQuestionIndex: v.number(),
+      hasCooldown: v.boolean(),
     }),
     player2: v.object({
       id: v.string(),
@@ -24,6 +25,7 @@ export default defineSchema({
       lastSubmittedAt: v.optional(v.number()),
       answeredLastCorrectly: v.boolean(),
       currentQuestionIndex: v.number(),
+      hasCooldown: v.boolean(),
     }),
     winnerId: v.optional(v.string()),
     roundWinnerId: v.optional(v.string()),

@@ -1,6 +1,7 @@
 import { query } from '../_generated/server';
 import { ActiveBattleReturnData, ActivePlayerCounts } from './types';
 import { getActiveBattleByUid } from './helpers';
+import { BATTLE_QUICKFIRE_COOLDOWN_SECONDS } from '@/core/config';
 
 export const getActivePlayerCounts = query({
   args: {},
@@ -56,6 +57,7 @@ export const getActiveBattle = query({
       myStrikes: currentPlayer.strikes,
       opponentStrikes: opponentPlayer.strikes,
       currentQuestionIndex: currentPlayer.currentQuestionIndex,
+      lastSubmittedAt: currentPlayer.lastSubmittedAt ?? null,
       currentExpression: battle.questions[currentPlayer.currentQuestionIndex].expression,
       questionCount: battle.questions.length,
       isVictory: battle.winnerId == userId,
@@ -63,6 +65,7 @@ export const getActiveBattle = query({
       isPlayer1: battle.player1.id == userId,
       isFinished: battle.status == 'finished' || (currentPlayer.strikes >= 3 && opponentPlayer.strikes >= 3),
       isOutOfGuesses: currentPlayer.strikes >= 3,
+      isCooldown: currentPlayer.hasCooldown,
     };
   },
 });

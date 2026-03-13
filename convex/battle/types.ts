@@ -17,6 +17,8 @@ export interface ActiveBattleReturnData {
   isFinished: boolean;
   isPlayer1: boolean;
   isOutOfGuesses: boolean;
+  lastSubmittedAt: number | null;
+  isCooldown: boolean;
 };
 
 export interface ActivePlayerCounts {

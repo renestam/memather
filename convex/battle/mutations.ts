@@ -1,10 +1,8 @@
 import { v } from 'convex/values';
 import { internalMutation, mutation } from '../_generated/server';
 import { generateQuestions, getActiveBattleByUid } from './helpers';
-import { BattleMode, Problem } from '@/core/types';
-import { BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
-import { Operator } from '@/core/operator';
-import { generateProblems } from '@/utils/generateProblems';
+import { BattleMode } from '@/core/types';
+import { BATTLE_QUICKFIRE_COOLDOWN_SECONDS, BATTLE_QUICKFIRE_ROUNDS, BATTLE_SURVIVAL_TIMER_SECONDS } from '@/core/config';
 import { internal } from '../_generated/api';
 
 export const finishBattle = internalMutation({
@@ -38,6 +36,7 @@ export const createBattle = internalMutation({
         score: 0,
         strikes: 0,
         isActive: true,
+        hasCooldown: false,
       },
       player2: {
         id: p2.userId,
@@ -47,14 +46,15 @@ export const createBattle = internalMutation({
         score: 0,
         strikes: 0,
         isActive: true,
+        hasCooldown: false,
       },
       questions: generateQuestions(mode),
     });
 
     // schedule finish for survival battles
     if (mode == 'survival') {
-      const durationMs = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
-      await ctx.scheduler.runAfter(durationMs, internal.battle.mutations.finishBattle, {
+      const durationMillis = BATTLE_SURVIVAL_TIMER_SECONDS * 1000; 
+      await ctx.scheduler.runAfter(durationMillis, internal.battle.mutations.finishBattle, {
         battleId: battleId,
       });
     }
@@ -105,6 +105,7 @@ export const submitAnswer = mutation({
     const currentPlayer = isPlayer1 ? battle.player1 : battle.player2;
     const opponentPlayer = isPlayer1 ? battle.player2 : battle.player1;
     const updatedPlayer = { ...currentPlayer };
+    const updatedBattle = { ...battle };
 
     // update player
     updatedPlayer.lastSubmittedAt = Date.now();
@@ -124,6 +125,7 @@ export const submitAnswer = mutation({
         const questions = generateQuestions(battle.mode);
         updatedQuestions = [...battle.questions, ...questions];
       }
+      updatedBattle.questions = updatedQuestions;
 
       // update player stats
       if (answeredCorrectly) {
@@ -146,31 +148,57 @@ export const submitAnswer = mutation({
           }
         }
       }
-
-      // update db record
-      await ctx.db.patch(battle._id, {
-        questions: updatedQuestions,
-        [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
-      });
     }
 
     // MODE: QUICKFIRE
     else {
-      // user has already answered this round
-      // if (battle.firstToRespondId == userId) {
-      //   return { success: false, error: 'User has already answered this round.'};
-      // }
+      const now = Date.now();
 
-      // const nextQuestionIndex = battle.currentQuestionIndex + 1;
-      // const questionsRemain = nextQuestionIndex < battle.questions.length;
+      // cooldown check
+      if (currentPlayer.hasCooldown) {
+        return { success: false, message: 'Cooldown active. Please wait.' };
+      }
 
-      // // update db record
-      // await ctx.db.patch(battle._id, {
-      //   status: questionsRemain ? 'active' : 'finished',
-      //   currentQuestionIndex: nextQuestionIndex,
-      //   [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
-      // });
+      // next round hasn't started
+      if (battle.roundWinnerId) {
+        return { success: false, message: 'Next round has not started yet.' };
+      }
+
+      let roundWinnerId;
+
+      // correct answer
+      if (answeredCorrectly) {
+        // update stats
+        updatedPlayer.score++;
+        updatedPlayer.currentQuestionIndex++;
+        updatedPlayer.answeredLastCorrectly = true;
+
+        // Check if this point ends the game (15 rounds total)
+        const isGameOver = updatedPlayer.currentQuestionIndex >= BATTLE_QUICKFIRE_ROUNDS;
+
+        await ctx.db.patch(battle._id, {
+          [isPlayer1 ? 'player1' : 'player2']: updatedPlayer,
+        });
+
+        if (isGameOver) {
+          await ctx.scheduler.runAfter(0, internal.battle.mutations.finishBattle, {
+            battleId: battle._id,
+          });
+        }
+      }
+
+      // incorrect answer
+      else {
+        updatedPlayer.answeredLastCorrectly = false;
+        updatedBattle.roundWinnerId = undefined;
+      }
     }
+
+    // UPDATE DB RECORD
+    if (isPlayer1) updatedBattle.player1 = updatedPlayer;
+    else updatedBattle.player2 = updatedPlayer;
+    
+    await ctx.db.patch(battle._id, updatedBattle);
 
     return { success: true };
   },
