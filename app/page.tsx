@@ -12,7 +12,6 @@ import HomePageClient from './HomePageClient';
 const HomePage = async () => {
   // WELCOME MESSAGE
   const user = await currentUser();
-
   const welcomeMessage = !!user 
     ? `Hi, ${user?.firstName ?? user?.username}!`
     : 'Welcome to MeMather!';

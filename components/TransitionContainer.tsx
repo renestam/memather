@@ -1,3 +1,4 @@
+import { cn } from "@/utils/className";
 import { AnimatePresence, motion } from "framer-motion"
 
 interface TransitionContainerProps {
@@ -15,11 +16,12 @@ const TransitionContainer = ({ children, keyName, className }: TransitionContain
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 0 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
-                className="sm:max-w-5xl w-full flex items-center"
+                className={cn(
+                    "sm:max-w-5xl w-full flex items-center",
+                    className,
+                )}
             >
-                <div className={className}>
-                    {children}
-                </div>
+                {children}
             </motion.div>
         </AnimatePresence>
     );

@@ -3,12 +3,12 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import NotSignedInCard from "@/components/NotSignedInCard";
 import Section from "@/components/Section";
-import { ActivePlayerCounts } from "@/convex/battle/types";
+import { ActivePlayerCountsData } from "@/convex/battle/types";
 import { useAuth } from "@clerk/nextjs";
 
 interface Props {
   onJoinQueue: Function;
-  activePlayerCounts: ActivePlayerCounts;
+  activePlayerCounts: ActivePlayerCountsData;
 }
 
 const BattleHomePage = ({ onJoinQueue, activePlayerCounts }: Props) => {

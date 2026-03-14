@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { api } from "@/convex/_generated/api";
-import { BattleMode, battleModes } from "@/core/types";
-import { useQuery, useMutation, useAction } from "convex/react";
+import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { api } from '@/convex/_generated/api';
+import { BattleMode, battleModes } from '@/core/types';
+import { useQuery, useMutation, useAction } from 'convex/react';
 
-import BattleHomePage from "./HomePage";
-import BattlePage from "./BattlePage";
-import BattleQueuePage from "./QueuePage";
-import LoadingPage from "../loading";
+import BattleHomePage from './HomePage';
+import BattlePage from './BattlePage';
+import BattleQueuePage from './QueuePage';
+import LoadingPage from '../loading';
 
 const BattlePageManager = () => {
   const searchParams = useSearchParams();
@@ -38,7 +38,7 @@ const BattlePageManager = () => {
     try {
       await joinQueue({ mode: mode as BattleMode });
     } catch (err) {
-      console.error("Failed to join:", err);
+      console.error('Failed to join:', err);
     } finally {
       setIsRequesting(false);
     }

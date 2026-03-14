@@ -4,17 +4,17 @@ import Exercise from "@/components/Exercise";
 import { api } from "@/convex/_generated/api";
 import { Problem } from "@/core/types";
 import { useMutation } from "convex/react";
-import ProgressBar from "../practice/ProgressBar";
-import { ActiveBattleReturnData } from "@/convex/battle/types";
+import ProgressBar from "../../components/ProgressBar";
+import { ActiveBattleData } from "@/convex/battle/types";
 import { capitalize } from "@/utils/string";
 import { Timer } from "@/components/Timer";
 import { getDefeatPhrase, getEncouragingPhrase } from "@/utils/encouragingPhrase";
 import { cn } from "@/utils/className";
-import { BATTLE_QUICKFIRE_COOLDOWN_SECONDS, BATTLE_SURVIVAL_TIMER_SECONDS } from "@/core/config";
-import { useEffect, useState } from "react";
+import { battleConfig } from "@/core/config";
+import TransitionContainer from "@/components/TransitionContainer";
 
 interface Props {
-    activeBattle: ActiveBattleReturnData;
+    activeBattle: ActiveBattleData;
     onJoinQueue: Function;
 }
 
@@ -39,11 +39,14 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
 
     const finished = battle.isFinished;
     const cooldown = battle.isCooldown;
+    const roundGap = battle.isRoundGap;
+
+    const transitionKey = finished ? 0 : cooldown ? 1 : roundGap ? 2 : 3;
 
     const myUsername = capitalize(battle?.myUsername);
     const opponentUsername = capitalize(battle?.opponentUsername);
 
-    const showExercise = !cooldown && !finished && !battle.isOutOfGuesses;
+    const showExercise = !cooldown && !roundGap && !finished && !battle.isOutOfGuesses;
     const survival = battle.mode == 'survival';
 
     return (
@@ -53,7 +56,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                     {battle.mode == 'survival' && <ProgressBar 
                         barText={`${battle.mode.toUpperCase()}!`}
                         timerStartMillis={battle.startTime}
-                        timerLengthMillis={BATTLE_SURVIVAL_TIMER_SECONDS * 1000}
+                        timerLengthMillis={battleConfig.survivalLengthMil}
                     />}
                     {battle.mode == 'quickfire' && <ProgressBar 
                         barText={`${battle.mode.toUpperCase()}!`}
@@ -61,18 +64,17 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                         stepCount={battle.questionCount}
                     />}
 
-                    <div className="flex w-full justify-between items-center pt-5 pb-2 sm:pb-10">
-                        <div className="px-5 flex flex-col gap-1.5">
-                            <div className="text-3xl font-bold">{myUsername}🙋</div>
-                            <div className="font-medium text-2xl text-onbg-2 text-start">
+                    <div className="flex flex-wrap gap-x-25 gap-y-5 w-full justify-center items-center sm:pt-5 pb-2 sm:pb-10 px-5">
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="text-3xl font-bold">{myUsername}</div>
+                            <div className="font-medium text-2xl text-onbg-2">
                                 <div>Points: {battle.myScore}</div>
                                 {survival && <div>Strikes: {battle.myStrikes}</div>}
                             </div>
                         </div>
-                        <div className="text-2xl font-bold -mt-17">vs.</div>
-                        <div className="px-5 flex flex-col gap-1.5 items-end">
+                        <div className="flex flex-col items-center text-center gap-1.5">
                             <div className="text-3xl font-bold">{opponentUsername}</div>
-                            <div className="font-medium text-2xl text-onbg-2 text-end">
+                            <div className="font-medium text-2xl text-onbg-2">
                                 <div>Points: {battle.opponentScore}</div>
                                 {survival && <div>Strikes: {battle.opponentStrikes}</div>}
                             </div>
@@ -81,63 +83,76 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                     {!finished && <div className="sm:hidden divider-2"/>}
                 </div>
 
-                <div className="rounded-4xl sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center">
-                    {showExercise && <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />}
+                <div className="h-full w-full flex flex-col justify-end sm:justify-center">
+                    <TransitionContainer 
+                        keyName={transitionKey}
+                        className="rounded-4xl h-full sm:h-auto sm:py-5 sm:bg-surface w-full flex gap-5 flex-col items-center justify-center"
+                    >
+                        {showExercise && <div className="w-full h-full flex items-end">
+                            <Exercise problem={problem} mode="battle" onAnswer={onAnswer} />    
+                        </div>}
 
-                    {finished && <div className="w-full flex flex-col items-center">
-                        <h1 className={cn(
-                            "py-3 select-none px-5 min-[25rem]:px-8",
-                            finished 
-                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
-                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
-                        )}>
-                            {battle.isDraw ? 'Draw!🤨' : battle.isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
-                        </h1>
-                        <div className="divider-2" />
+                        {finished && <div className="w-full flex flex-col items-center">
+                            <h1 className={cn(
+                                "py-3 select-none px-5 min-[25rem]:px-8",
+                                "text-4xl sm:text-5xl font-bold items-center text-center" ,
+                            )}>
+                                {battle.isDraw ? 'Draw!🤨' : battle.isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
+                            </h1>
+                            <div className="divider-2" />
 
-                        <div className="flex gap-3">
-                            <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
-                            <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
-                        </div>
-                    </div>}
+                            <div className="flex gap-3">
+                                <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
+                                <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
+                            </div>
+                        </div>}
 
-                    {cooldown && <div className="w-full flex flex-col items-center">
-                        <h1 className={cn(
-                            "py-3 select-none px-5 min-[25rem]:px-8",
-                            finished 
-                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
-                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
-                        )}>
-                            {`Cooldown!😒`}
-                        </h1>
-                        <div className="divider-2" />
-                        <Timer startTimeMillis={Date.now()} durationMillis={BATTLE_QUICKFIRE_COOLDOWN_SECONDS*1000} />
-                    </div>}
+                        {cooldown && <div className="w-full flex flex-col items-center">
+                            <h1 className={cn(
+                                "py-3 select-none px-5 min-[25rem]:px-8",
+                                "text-3xl font-bold items-start sm:items-center text-start sm:text-center",
+                            )}>
+                                Incorrect...😒
+                            </h1>
+                            <div className="divider-2" />
+                            <Timer startTimeMillis={Date.now()} durationMillis={battleConfig.quickfireCooldownMil} showLowTimeWarning />
+                        </div>}
 
-                    {battle.isOutOfGuesses && !finished && <div className="w-full flex flex-col items-center">
-                        <h1 className={cn(
-                            "py-3 select-none px-5 min-[25rem]:px-8",
-                            finished 
-                                ? "text-4xl sm:text-5xl font-bold items-center text-center" 
-                                : "text-3xl font-semibold items-start sm:items-center text-start sm:text-center",
-                        )}>
-                            3 strikes! You're out.
-                        </h1>
-                        <div className="text-center px-5 text-lg max-w-lg">
-                            But there's still a chance! Stick around to see what happens. Or do something else if you're feeling the fumes.
-                        </div>
-                        <div className="divider-2" />
+                        {roundGap && !finished && <div className="w-full flex flex-col items-center">
+                            <h1 className={cn(
+                                "py-3 select-none px-5 min-[25rem]:px-8",
+                                "text-3xl font-medium items-start sm:items-center text-start sm:text-center",
+                            )}>
+                                <b>{capitalize(battle.roundWinnerUsername)}</b> won this round!🥳
+                            </h1>
+                            <div className="divider-2" />
+                            <Timer startTimeMillis={Date.now()} durationMillis={battleConfig.quickfireRoundGapMil} />
+                        </div>}
 
-                        <div className="flex gap-3">
-                            <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
-                            <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
-                        </div>
-                    </div>}
+                        {battle.isOutOfGuesses && !finished && <div className="w-full flex flex-col items-center">
+                            <h1 className={cn(
+                                "py-3 select-none px-5 min-[25rem]:px-8",
+                                "text-3xl font-bold items-start sm:items-center text-start sm:text-center",
+                            )}>
+                                3 strikes! You're out.
+                            </h1>
+                            <div className="text-center px-5 text-lg max-w-lg">
+                                But there's still a chance! Stick around to see what happens. Or do something else if you're feeling the fumes.
+                            </div>
+                            <div className="divider-2" />
+
+                            <div className="flex gap-3">
+                                <button className="btn btn-primary" onClick={onPlayAgain}>Play Again</button>
+                                <button className="btn btn-secondary" onClick={onLeave}>Go Back</button>
+                            </div>
+                        </div>}
+                    </TransitionContainer>
                 </div>
 
                 {/* center content */}
-                {showExercise && <div className="hidden sm:block" />}
-                {!showExercise && <div />}
+                {/* {showExercise && <div className="hidden sm:block" />}
+                {!showExercise && <div />} */}
+                <div></div>
             </div>
         </section>
     );

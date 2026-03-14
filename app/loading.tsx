@@ -1,6 +1,5 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import Section from "@/components/Section";
 
 export default function LoadingPage() {
     return (
@@ -10,11 +9,11 @@ export default function LoadingPage() {
 
       <Navbar />
 
-      <Section>
+      <section className="">
         <div className="flex gap-3 items-center justify-center py-4 sm:pb-6">
-          <h2>Loading...</h2>
+          <h2 className="text-center">Loading...</h2>
         </div>
-      </Section>
+      </section>
 
       <Footer />
     </div>

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 interface ProgressBarProps {
   onExit?: () => void;
-  currentStep?: number;
+  currentStep?: number; // starting on 0
   stepCount?: number;
   timerStartMillis?: number;
   timerLengthMillis?: number;
@@ -23,29 +23,25 @@ const ProgressBar = ({
   timerStartMillis, 
   timerLengthMillis 
 }: ProgressBarProps) => {
-  let initialProgress = 0;
-  if (stepCount && currentStep) {
-    if (stepCount > 0) {
-      initialProgress = Math.min(1, Math.max(0, (currentStep / stepCount)))
-    }
-  } 
+  const stepProgress = stepCount && currentStep != null && stepCount > 0
+    ? Math.min(1, Math.max(0, (currentStep  / stepCount)))
+    : 0;
 
-  const [progress, setProgress] = useState(initialProgress);
-  console.log(progress);
+  const [timerProgress, setTimerProgress] = useState(0);
 
   const isTimer = timerStartMillis && timerLengthMillis;
   useEffect(() => {
     if (!isTimer) return;
     const interval = setInterval(() => {
-      setProgress(initialProgress = Math.min(1, (Date.now() - timerStartMillis) / timerLengthMillis));
-    }, 10000);
+      setTimerProgress(Math.min(1, (Date.now() - timerStartMillis) / timerLengthMillis));
+    }, 5000);
     return () => clearInterval(interval);
   }, [timerStartMillis, timerLengthMillis]);
 
   const timer = isTimer && 
-    <Timer startTimeMillis={timerStartMillis} durationMillis={timerLengthMillis} />;
+    <Timer startTimeMillis={timerStartMillis} durationMillis={timerLengthMillis} showLowTimeWarning />;
 
-  rightContent = rightContent || timer || `${currentStep}/${stepCount}`;
+  rightContent = rightContent || timer || `${Math.min(stepCount ?? 0, (currentStep ?? 0) + 1)}/${stepCount}`;
 
   return (
     <div className="w-full flex gap-4 items-center justify-between px-6 py-3">
@@ -64,7 +60,7 @@ const ProgressBar = ({
             "h-full min-w-4.5 rounded-full bg-primary transition-[width] duration-500 ease-out",
             "flex items-center justify-start px-[.4rem] pb-px text-sm font-bold text-white"
           )}
-          style={{ width: `${progress*100}%` }}
+          style={{ width: `${(stepProgress ?? timerProgress ?? 0) * 100}%` }}
         >
           {barText}
         </div>

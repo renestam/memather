@@ -11,12 +11,13 @@ import { isCorrectAnswer } from "@/utils/correctAnswer";
 interface ExerciseProps {
     problem: Problem;
     mode: ExerciseMode;
+    hideNumpad?: boolean;
     onAnswer?: (answer: string) => void;
     onCorrectAnswer?: () => void;
     onIncorrectAnswer?: () => void;
 }
 
-const Exercise = ({ problem, mode, onAnswer, onCorrectAnswer, onIncorrectAnswer }: ExerciseProps) => {
+const Exercise = ({ problem, mode, hideNumpad, onAnswer, onCorrectAnswer, onIncorrectAnswer }: ExerciseProps) => {
     const { isSignedIn, isLoaded } = useAuth();
 
     const registerAttempt = async (givenAnswer: string) => {
@@ -68,7 +69,10 @@ const Exercise = ({ problem, mode, onAnswer, onCorrectAnswer, onIncorrectAnswer 
                 {problem?.expression}
             </h1>
             <div className="divider-2" />
-            <div className="px-3 max-w-65 [@media(min-height:45rem)]:max-w-75 [@media(min-height:60rem)]:max-w-none">
+            <div 
+                className="px-3 max-w-65 [@media(min-height:45rem)]:max-w-75 [@media(min-height:60rem)]:max-w-none"
+                style={{ visibility: hideNumpad ? 'hidden' : 'visible' }}
+            >
                 <Numpad 
                     ref={numpadRef}
                     onSubmit={onSubmit} 

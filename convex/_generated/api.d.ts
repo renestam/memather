@@ -11,6 +11,7 @@
 import type * as battle_helpers from "../battle/helpers.js";
 import type * as battle_mutations from "../battle/mutations.js";
 import type * as battle_queries from "../battle/queries.js";
+import type * as battle_submitAnswer from "../battle/submitAnswer.js";
 import type * as battle_types from "../battle/types.js";
 import type * as queue_actions from "../queue/actions.js";
 import type * as queue_mutations from "../queue/mutations.js";
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   "battle/helpers": typeof battle_helpers;
   "battle/mutations": typeof battle_mutations;
   "battle/queries": typeof battle_queries;
+  "battle/submitAnswer": typeof battle_submitAnswer;
   "battle/types": typeof battle_types;
   "queue/actions": typeof queue_actions;
   "queue/mutations": typeof queue_mutations;

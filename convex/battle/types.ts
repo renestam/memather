@@ -1,10 +1,12 @@
-export interface ActiveBattleReturnData {
+export interface ActiveBattleData {
   id: any;
   mode: 'survival' | 'quickfire';
   status: 'active' | 'finished';
   startTime: number;
   myUsername: string;
   opponentUsername: string;
+  roundWinnerUsername: string;
+  battleWinnerUsername: string;
   myScore: number;
   opponentScore: number;
   myStrikes: number;
@@ -19,9 +21,10 @@ export interface ActiveBattleReturnData {
   isOutOfGuesses: boolean;
   lastSubmittedAt: number | null;
   isCooldown: boolean;
+  isRoundGap: boolean;
 };
 
-export interface ActivePlayerCounts {
+export interface ActivePlayerCountsData {
   survival: number;
   quickfire: number;
 };

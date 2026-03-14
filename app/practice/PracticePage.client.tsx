@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Problem } from "@/core/types";
 import { getEncouragingPhrase } from "@/utils/encouragingPhrase";
 
-import ProgressBar from "./ProgressBar";
+import ProgressBar from "../../components/ProgressBar";
 import Exercise from "@/components/Exercise";
 import TransitionContainer from "@/components/TransitionContainer";
 

@@ -1,5 +1,5 @@
 import Section from "@/components/Section";
-import { ActivePlayerCounts } from "@/convex/battle/types";
+import { ActivePlayerCountsData } from "@/convex/battle/types";
 import { BattleMode } from "@/core/types";
 import { capitalize } from "@/utils/string";
 import { BlinkBlur } from 'react-loading-indicators';
@@ -7,7 +7,7 @@ import { BlinkBlur } from 'react-loading-indicators';
 interface Props {
   onCancelQueue: Function;
   mode: BattleMode;
-  activePlayerCounts: ActivePlayerCounts;
+  activePlayerCounts: ActivePlayerCountsData;
 }
 
 const BattleQueuePage = ({ onCancelQueue, mode, activePlayerCounts }: Props) => {

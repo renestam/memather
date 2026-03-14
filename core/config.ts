@@ -1,3 +1,7 @@
-export const BATTLE_SURVIVAL_TIMER_SECONDS = 100;
-export const BATTLE_QUICKFIRE_ROUNDS = 15;
-export const BATTLE_QUICKFIRE_COOLDOWN_SECONDS = 3;
+export const battleConfig = {
+    // all time is in milliseconds (mil)
+    survivalLengthMil: 100 * 1000,
+    quickfireCooldownMil: 4 * 1000,
+    quickfireRoundGapMil: 3 * 1000,
+    quickfireRounds: 12,
+};
