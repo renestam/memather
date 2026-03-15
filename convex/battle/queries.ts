@@ -5,24 +5,34 @@ import { getActiveBattleByUid } from './helpers';
 export const getActivePlayerCounts = query({
   args: {},
   handler: async (ctx) => {
-    const survivalBattles = await ctx.db
-      .query('battles')
-      .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'survival'))
-      .collect();
+    const [
+      survivalBattles,
+      quickfireBattles,
+      survivalQueue,
+      quickfireQueue
+    ] = await Promise.all([
+      ctx.db
+        .query('battles')
+        .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'survival'))
+        .collect(),
+      ctx.db
+        .query('battles')
+        .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'quickfire'))
+        .collect(),
+      ctx.db
+        .query('queue')
+        .withIndex('by_mode', (q) => q.eq('mode', 'survival'))
+        .collect(),
+      ctx.db
+        .query('queue')
+        .withIndex('by_mode', (q) => q.eq('mode', 'quickfire'))
+        .collect(),
+    ]);
 
-    const quickfireBattles = await ctx.db
-      .query('battles')
-      .withIndex('by_status_mode', (q) => q.eq('status', 'active').eq('mode', 'quickfire'))
-      .collect();
-
-    const queue = await ctx.db.query('queue').collect();
-    const survivalQueueLength = queue.map(v => v.mode == 'survival').length;
-    const quickfireQueueLength = queue.length - survivalQueueLength;
-
-    return { 
-      survival: survivalBattles.length * 2 + survivalQueueLength, 
-      quickfire: quickfireBattles.length * 2 + quickfireQueueLength, 
-    } as ActivePlayerCountsData;
+    return {
+      survival: (survivalBattles.length * 2) + survivalQueue.length,
+      quickfire: (quickfireBattles.length * 2) + quickfireQueue.length,
+    };
   },
 });
 

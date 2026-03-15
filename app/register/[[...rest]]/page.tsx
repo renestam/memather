@@ -10,7 +10,7 @@ const RegisterPage = () => {
 
             <Navbar />
 
-            <Section className="flex flex-col items-center">
+            <Section className="w-full flex flex-col items-center">
                 <SignUp />
             </Section>
 
