@@ -13,8 +13,10 @@ export const users = pgTable('users', {
 export const battles = pgTable('battles', {
   id: uuid('id').defaultRandom().primaryKey(),
   mode: text('mode').notNull(),
-  winnerUserId: uuid('winner_user_id'), // NULL if tie
-  finishedAt: timestamp('finished_at').notNull(),
+  player1Id: uuid('player1_id').notNull(),
+  player2Id: uuid('player2_id').notNull(),
+  player1Won: boolean(), // NULL if tie
+  finishedAt: timestamp('finished_at').defaultNow().notNull(),
 });
 
 /* COMPLETED LESSONS */

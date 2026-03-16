@@ -5,6 +5,7 @@ import { BattleMode } from '@/core/types';
 import { battleConfig } from '@/core/config';
 import { internal } from '../_generated/api';
 import { handleSubmitAnswer } from './submitAnswer';
+import { registerBattle } from '@/services/battle';
 
 export const createBattle = internalMutation({
   args: { mode: v.string(), p1: v.any(), p2: v.any() },
@@ -36,7 +37,7 @@ export const createBattle = internalMutation({
     // schedule finish for survival battles
     if (mode == 'survival') {
       const durationMillis = battleConfig.survivalLengthMil; 
-      await ctx.scheduler.runAfter(durationMillis, internal.battle.mutations.finishBattle, {
+      await ctx.scheduler.runAfter(durationMillis, internal.battle.actions.finishBattle, {
         battleId: battleId,
       });
     }
@@ -71,19 +72,13 @@ export const startNextRound = internalMutation({
   }
 })
 
-export const finishBattle = internalMutation({
-  args: { battleId: v.id('battles') },
-  handler: async (ctx, { battleId }) => {
-    const battle = await ctx.db.get(battleId);
-    if (!battle || battle.status === 'finished') return;
-
-    // player with highest score wins (hashtag for draw)
-    const scoreDif = battle.player1.score - battle.player2.score;
-    const winnerId = scoreDif == 0 ? '#' : scoreDif > 0
-      ? battle.player1.id
-      : battle.player2.id;
-
-    await ctx.db.patch(battleId, { status: 'finished', winnerId });
+export const markFinished = internalMutation({
+  args: { battleId: v.id("battles"), winnerId: v.string() },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.battleId, { 
+      status: 'finished', 
+      winnerId: args.winnerId 
+    });
   },
 });
 

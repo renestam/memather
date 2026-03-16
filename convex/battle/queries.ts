@@ -1,10 +1,18 @@
-import { query } from '../_generated/server';
+import { internalQuery, query } from '../_generated/server';
 import { ActiveBattleData, ActivePlayerCountsData } from './types';
 import { getActiveBattleByUid } from './helpers';
+import { v } from 'convex/values';
+
+export const getBattle = internalQuery({
+  args: { battleId: v.id("battles") },
+  handler: async (ctx, args) => {
+    return await ctx.db.get(args.battleId);
+  },
+});
 
 export const getActivePlayerCounts = query({
   args: {},
-  handler: async (ctx) => {
+  handler: async (ctx): Promise<ActivePlayerCountsData> => {
     const [
       survivalBattles,
       quickfireBattles,

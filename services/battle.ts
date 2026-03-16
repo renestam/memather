@@ -1,16 +1,36 @@
-import { db } from "@/db/client";
-import { battles } from "@/db/schema";
-import { getUser } from "@/lib/getUser";
-import { NotSignedInError } from "@/core/errors";
+import { BattleMode } from '@/core/types';
+import { db } from '@/db/client';
+import { battles, users } from '@/db/schema';
+import { eq } from 'drizzle-orm';
 
-export async function registerBattle() {
-  const user = await getUser();
-  if (!user) throw new NotSignedInError();
+export async function registerBattle(data: {
+  mode: BattleMode, 
+  p1ClerkId: string,
+  p2ClerkId: string,
+  winnerClerkId: string | null,
+}) {
+  // select permanent player IDs
+  const [p1] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.clerkId, data.p1ClerkId));
 
-  db.insert(battles).values({
-    mode: 'survival',
-    winnerUserId: '',
-  } as any);
+  const [p2] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.clerkId, data.p2ClerkId));
 
-  return { success: true, message: "Registered battle." };
+  if (!p1 || !p2) {
+    throw new Error('One or both players not found in database.');
+  }
+
+  // insert the battle
+  await db.insert(battles).values({
+    mode: data.mode,
+    player1Id: p1.id,
+    player2Id: p2.id,
+    player1Won: data.winnerClerkId === null ? null : (data.winnerClerkId === data.p1ClerkId),
+  });
+
+  return { success: true, message: 'Registered battle.' };
 };
