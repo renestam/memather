@@ -55,7 +55,7 @@ export const handleSubmitAnswer = async (ctx: MutationCtx, answer: string) => {
 
         // check if game is over
         if (updatedPlayer.strikes >= 3 && opponentPlayer.strikes >= 3) {
-          await ctx.scheduler.runAfter(0, internal.battle.mutations.finishBattle, {
+          await ctx.scheduler.runAfter(0, internal.battle.actions.finishBattle, {
             battleId: battle._id,
           });
         }
@@ -85,7 +85,7 @@ export const handleSubmitAnswer = async (ctx: MutationCtx, answer: string) => {
 
       // check if game should finish
       if (updatedPlayer.currentQuestionIndex >= battleConfig.quickfireRounds) {
-        await ctx.scheduler.runAfter(0, internal.battle.mutations.finishBattle, {
+        await ctx.scheduler.runAfter(0, internal.battle.actions.finishBattle, {
           battleId: battle._id,
         });
       }

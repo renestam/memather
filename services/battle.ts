@@ -29,7 +29,7 @@ export async function registerBattle(data: {
     mode: data.mode,
     player1Id: p1.id,
     player2Id: p2.id,
-    player1Won: data.winnerClerkId === null ? null : (data.winnerClerkId === data.p1ClerkId),
+    player1Winner: data.winnerClerkId === null ? null : (data.winnerClerkId === data.p1ClerkId),
   });
 
   return { success: true, message: 'Registered battle.' };

@@ -5,7 +5,6 @@ import { BattleMode } from '@/core/types';
 import { battleConfig } from '@/core/config';
 import { internal } from '../_generated/api';
 import { handleSubmitAnswer } from './submitAnswer';
-import { registerBattle } from '@/services/battle';
 
 export const createBattle = internalMutation({
   args: { mode: v.string(), p1: v.any(), p2: v.any() },
@@ -77,7 +76,7 @@ export const markFinished = internalMutation({
   handler: async (ctx, args) => {
     await ctx.db.patch(args.battleId, { 
       status: 'finished', 
-      winnerId: args.winnerId 
+      winnerId: args.winnerId,
     });
   },
 });

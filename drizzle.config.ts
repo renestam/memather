@@ -5,6 +5,6 @@ export default {
   out: './drizzle',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DB_SECRET!,
+    url: process.env.NEON_DB_URL!,
   },
 } satisfies Config;

@@ -78,6 +78,13 @@
       "when": 1771321326513,
       "tag": "0010_nervous_silver_fox",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1773834001899,
+      "tag": "0011_green_crusher_hogan",
+      "breakpoints": true
     }
   ]
 }
