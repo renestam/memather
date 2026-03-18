@@ -30,7 +30,7 @@ const Navbar = () => {
     `;
 
     if (isActive(href)) className += 'text-onmuted bg-muted border-primary';
-    else className += 'text-onsurface-2 border-muted-3 bg-surface';
+    else className += 'text-onbg-2 border-muted-3 bg-surface';
 
     return className;
   };
@@ -79,6 +79,7 @@ const Navbar = () => {
             <Link href="/learn" className={linkClass('/learn')}>Learn</Link>
             <Link href="/practice" className={linkClass('/practice')}>Practice</Link>
             <Link href="/battle" className={linkClass('/battle')}>Battle</Link>
+            <Link href="/ranks" className={linkClass('/ranks')}>Ranks</Link>
           </div>
         </div>
 
@@ -93,6 +94,7 @@ const Navbar = () => {
               <Link href="/learn" className={linkClass('/learn')} onClick={() => setMobileMenuOpen(false)}>Learn</Link>
               <Link href="/practice" className={linkClass('/practice')} onClick={() => setMobileMenuOpen(false)}>Practice</Link>
               <Link href="/battle" className={linkClass('/battle')} onClick={() => setMobileMenuOpen(false)}>Battle</Link>
+              <Link href="/ranks" className={linkClass('/ranks')} onClick={() => setMobileMenuOpen(false)}>Ranks</Link>
             </div>
           </div>
         )}

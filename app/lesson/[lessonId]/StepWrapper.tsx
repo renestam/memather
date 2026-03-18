@@ -12,7 +12,7 @@ const StepWrapper = ({ children, currentStep }: Props) => {
         .filter(
           (child) =>
             React.isValidElement(child) &&
-            child.type !== React.Fragment // ignore empty fragments or components with no type
+            child.type !== React.Fragment // ignore empty or components with no type
         )
         .map((child, index) => (
           <div
