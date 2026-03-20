@@ -12,6 +12,7 @@ import { getDefeatPhrase, getEncouragingPhrase } from "@/utils/encouragingPhrase
 import { cn } from "@/utils/className";
 import { battleConfig } from "@/core/config";
 import TransitionContainer from "@/components/TransitionContainer";
+import { getEmojiNumber } from "@/utils/emojis";
 
 interface Props {
     activeBattle: ActiveBattleData;
@@ -49,6 +50,19 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
     const showExercise = !cooldown && !roundGap && !finished && !battle.isOutOfGuesses;
     const survival = battle.mode == 'survival';
 
+    const getStrikesText = (strikes: number) => {
+        switch (strikes) {
+            case 0: return '❤️❤️❤️';
+            case 1: return '❤️❤️🖤';
+            case 2: return '❤️🖤🖤';
+            default: return '🖤🖤🖤';
+        }
+    };
+
+    const getScoreText = (correctAnswers: number) => {
+        return '✅' + getEmojiNumber(correctAnswers);
+    };
+
     return (
         <section className="flex justify-center lg:px-10">
             <div className="max-w-5xl w-full min-h-dvh py-4 sm:px-6 flex flex-col items-center justify-between">
@@ -67,16 +81,16 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                     <div className="flex flex-wrap gap-x-25 gap-y-5 w-full justify-center items-center sm:pt-5 pb-2 sm:pb-10 px-5">
                         <div className="flex flex-col items-center text-center gap-1.5">
                             <div className="text-3xl font-bold">{myUsername}</div>
-                            <div className="font-medium text-2xl text-onbg-2">
-                                <div>Points: {battle.myScore}</div>
-                                {survival && <div>Strikes: {battle.myStrikes}</div>}
+                            <div className="font-medium text-2xl text-onbg-2 flex gap-1.5">
+                                <div>{getScoreText(battle.myStrikes)}</div>
+                                {survival && <div>{getStrikesText(battle.myStrikes)}</div>}
                             </div>
                         </div>
                         <div className="flex flex-col items-center text-center gap-1.5">
                             <div className="text-3xl font-bold">{opponentUsername}</div>
-                            <div className="font-medium text-2xl text-onbg-2">
-                                <div>Points: {battle.opponentScore}</div>
-                                {survival && <div>Strikes: {battle.opponentStrikes}</div>}
+                            <div className="font-medium text-2xl text-onbg-2 flex gap-1.5">
+                                <div>{getScoreText(battle.opponentScore)}</div>
+                                {survival && <div>{getStrikesText(battle.opponentStrikes)}</div>}
                             </div>
                         </div>
                     </div>
@@ -150,8 +164,6 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                 </div>
 
                 {/* center content */}
-                {/* {showExercise && <div className="hidden sm:block" />}
-                {!showExercise && <div />} */}
                 <div></div>
             </div>
         </section>
