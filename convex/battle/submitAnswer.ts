@@ -84,7 +84,9 @@ export const handleSubmitAnswer = async (ctx: MutationCtx, answer: string) => {
       updatedBattle.roundWinnerId = currentPlayer.id;
 
       // check if game should finish
-      if (updatedPlayer.currentQuestionIndex >= battleConfig.quickfireRounds) {
+      const noMoreRounds = updatedPlayer.currentQuestionIndex >= battleConfig.quickfireRounds;
+      const decisiveAdvantage = updatedPlayer.score > battleConfig.quickfireRounds / 2; // other player can no longer win
+      if (noMoreRounds || decisiveAdvantage) {
         await ctx.scheduler.runAfter(0, internal.battle.actions.finishBattle, {
           battleId: battle._id,
         });
@@ -95,7 +97,7 @@ export const handleSubmitAnswer = async (ctx: MutationCtx, answer: string) => {
         await ctx.scheduler.runAfter(
           battleConfig.quickfireRoundGapMil, 
           internal.battle.mutations.startNextRound, 
-          { battleId: battle._id }
+          { battleId: battle._id },
         );
       }
     }
@@ -108,7 +110,8 @@ export const handleSubmitAnswer = async (ctx: MutationCtx, answer: string) => {
       await ctx.scheduler.runAfter(
         battleConfig.quickfireCooldownMil, 
         internal.battle.mutations.removeCooldown, 
-        { battleId: battle._id, playerId: currentPlayer.id });
+        { battleId: battle._id, playerId: currentPlayer.id },
+      );
     }
   }
 

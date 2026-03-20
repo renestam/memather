@@ -82,7 +82,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                         <div className="flex flex-col items-center text-center gap-1.5">
                             <div className="text-3xl font-bold">{myUsername}</div>
                             <div className="font-medium text-2xl text-onbg-2 flex gap-1.5">
-                                <div>{getScoreText(battle.myStrikes)}</div>
+                                <div>{getScoreText(battle.myScore)}</div>
                                 {survival && <div>{getStrikesText(battle.myStrikes)}</div>}
                             </div>
                         </div>
@@ -113,6 +113,13 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             )}>
                                 {battle.isDraw ? 'Draw!🤨' : battle.isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
                             </h1>
+                            <div className="text-center px-5 text-lg max-w-lg">
+                                {battle.isDraw ? "A close battle. Well played, dear mather!" : battle.isVictory 
+                                    ? "You won this battle! Keep it going with another one?"
+                                    : "You didn't win this one, but don't worry! Just keep practicing, your time will come!🔥"
+                                }
+                            </div>
+
                             <div className="divider-2" />
 
                             <div className="flex gap-3">

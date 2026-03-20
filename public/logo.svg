@@ -1,1 +1,34 @@
-<?xml version="1.0" encoding="UTF-8"?><svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 283.46 283.46"><path d="M55.23,0h86.51v283.46H55.23c-30.48,0-55.23-24.75-55.23-55.23V55.23C0,24.75,24.75,0,55.23,0Z" fill="#00a71f"/><path d="M141.73,0h86.51c30.48,0,55.23,24.75,55.23,55.23v86.51h-141.73V0h0Z" fill="#e6e018"/><path d="M141.73,141.73h141.73v86.51c0,30.48-24.75,55.23-55.23,55.23h-86.51v-141.73h0Z" fill="#386841"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lager_2" data-name="Lager 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202.78 65.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #213415;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: #00a71f;
+      }
+
+      .cls-4 {
+        fill: #008a1f;
+        font-family: Bahnschrift-Bold, Bahnschrift;
+        font-size: 40.7px;
+        font-variation-settings: 'wght' 700, 'wdth' 100;
+        font-weight: 700;
+        letter-spacing: -.03em;
+      }
+    </style>
+  </defs>
+  <g id="Lager_1-2" data-name="Lager 1">
+    <rect class="cls-1" width="65.38" height="65.38" rx="6.68" ry="6.68"/>
+    <path class="cls-3" d="M34.91,19.01v28.19c0,.24-.2.44-.44.44h-11.5c-.24,0-.44-.2-.44-.44v-12.43c0-.12-.1-.22-.22-.22h-3.9c-.12,0-.22.1-.22.22v12.43c0,.24-.2.44-.44.44H6.27c-.24,0-.44-.2-.44-.44v-28.19c0-.81.74-1.41,1.53-1.25l12.79,2.63c.15.03.3.03.44,0l12.79-2.63c.79-.16,1.53.44,1.53,1.25Z"/>
+    <path class="cls-3" d="M48,34.78v3.89c0,.12.1.22.22.22h10.92c.24,0,.44.2.44.44v7.88c0,.24-.19.43-.43.43h-19.45c-.24,0-.44-.2-.44-.44v-24.75c0-.7.57-1.27,1.27-1.27h17.78c.7,0,1.27.57,1.27,1.27v11.67c0,.24-.2.44-.44.44h-10.92c-.12,0-.22.1-.22.22Z"/>
+    <rect class="cls-2" x="34.9" y="21.17" width="4.33" height="26.46"/>
+    <text class="cls-4" transform="translate(69.86 47.43) scale(1.07 1)"><tspan x="0" y="0">Mather</tspan></text>
+  </g>
+</svg>

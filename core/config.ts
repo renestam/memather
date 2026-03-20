@@ -1,6 +1,6 @@
 export const battleConfig = {
     // all time is in milliseconds (mil)
-    survivalLengthMil: 20 * 1000,
+    survivalLengthMil: 120 * 1000,
     quickfireCooldownMil: 4 * 1000,
     quickfireRoundGapMil: 3 * 1000,
     quickfireRounds: 12,

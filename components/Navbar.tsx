@@ -41,7 +41,7 @@ const Navbar = () => {
 
         {/* LEFT SIDE */}
         <Link href="/" className="hidden md:flex items-center gap-3 no-underline mr-2 sm:mr-3">
-          <div className="relative size-9 sm:size-11">
+          <div className="relative size-9 sm:size-35">
             <Image
               src="/logo.svg"
               alt="Logo"
@@ -49,13 +49,19 @@ const Navbar = () => {
               style={{ objectFit: 'contain' }}
             />
           </div>
-          <div className="hidden sm:flex text-xl text-onbg font-bold">
+          {/* <div className="hidden sm:flex text-xl text-onbg font-bold">
             MeMather
-          </div>
+          </div> */}
         </Link>
 
         {/* HAMBURGER & LOGO */}
-        <div>
+        <div className="flex md:hidden gap-3 items-center">
+          <Image
+            src="/icon.svg"
+            alt="Logo"
+            width={46}
+            height={46}
+          />
           <button
             className="flex md:hidden items-center px-2 py-2 border-2 border-muted-3 rounded-full bg-surface"
             aria-label="Open menu"
