@@ -13,13 +13,13 @@ export type LeaderboardPlayer = {
   isCurrentUser: boolean;
 };
 
-export async function getLeaderboardPlayers(currentUserClerkId?: string, limit = 5) {
+export async function getLeaderboardPlayers(currentUserAuthId?: string, limit = 5) {
   // define core selection logic as a reusable query
   const statsQuery = (whereClause?: any) => {
     return db
       .select({
         id: users.id,
-        clerkId: users.clerkId,
+        authId: users.authId,
         username: users.username,
         winCount: sql<number>`cast(count(DISTINCT CASE 
           WHEN (${battles.player1Id} = ${users.id} AND ${battles.winnerId} = ${users.id}) 
@@ -49,8 +49,8 @@ export async function getLeaderboardPlayers(currentUserClerkId?: string, limit =
   let result = [...topPlayers];
 
   // get the signed in user if it isn't included in query
-  if (currentUserClerkId && !topPlayers.find(p => p.clerkId === currentUserClerkId)) {
-    const currentUserStats = await statsQuery(eq(users.clerkId, currentUserClerkId)).limit(1);
+  if (currentUserAuthId && !topPlayers.find(p => p.authId === currentUserAuthId)) {
+    const currentUserStats = await statsQuery(eq(users.authId, currentUserAuthId)).limit(1);
     if (currentUserStats.length > 0) {
       result.push(currentUserStats[0]);
     }
@@ -58,6 +58,6 @@ export async function getLeaderboardPlayers(currentUserClerkId?: string, limit =
 
   return { 
     success: true, 
-    data: result.map((p) => ({...p, isCurrentUser: p.clerkId === currentUserClerkId})) as LeaderboardPlayer[],
+    data: result.map((p) => ({...p, isCurrentUser: p.authId === currentUserAuthId})) as LeaderboardPlayer[],
   };
 };

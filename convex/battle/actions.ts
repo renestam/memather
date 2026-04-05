@@ -24,9 +24,9 @@ export const finishBattle = internalAction({
     try {
       await registerBattle({ 
         mode: battle.mode, 
-        p1ClerkId: battle.player1.id, 
-        p2ClerkId: battle.player2.id, 
-        winnerClerkId: winnerId === '#' ? null : winnerId,
+        p1AuthId: battle.player1.id, 
+        p2AuthId: battle.player2.id, 
+        winnerAuthId: winnerId === '#' ? null : winnerId,
       });
     } catch (e) {
       console.error('Error registering battle: ' + e);

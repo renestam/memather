@@ -9,24 +9,24 @@ export async function getUser(): Promise<UserSelectModel | null> {
     const clerkUser = await currentUser();
     if (!clerkUser) return null;
 
-    const clerkId = clerkUser.id;
+    const authId = clerkUser.id;
 
     // try fetching existing user
     const [existing] = await db
       .select()
       .from(users)
-      .where(eq(users.clerkId, clerkId))
+      .where(eq(users.authId, authId))
       .limit(1);
 
     if (existing) return existing;
 
     // no user in db - create user
-    const username = clerkUser.username ?? `user_${clerkId.slice(-6)}`;
+    const username = clerkUser.username ?? `user_${authId.slice(-6)}`;
 
     const [created] = await db
       .insert(users)
       .values({
-        clerkId,
+        authId,
         username,
       })
       .returning();
@@ -38,17 +38,17 @@ export async function getUser(): Promise<UserSelectModel | null> {
   }
 }
 
-export async function getUserByClerkId(clerkId: string): Promise<UserSelectModel | null> {
+export async function getUserByAuthId(authId: string): Promise<UserSelectModel | null> {
   try {
     const [user] = await db
       .select()
       .from(users)
-      .where(eq(users.clerkId, clerkId))
+      .where(eq(users.authId, authId))
       .limit(1);
 
     return user ?? null;
   } catch (error) {
-    console.error(`getUserByClerkId Error`, error);
+    console.error(`getUserByAuthId Error`, error);
     return null;
   }
 }

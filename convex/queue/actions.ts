@@ -1,6 +1,6 @@
 'use node';
 
-import { getUserByClerkId } from "@/lib/getUser";
+import { getUserByAuthId } from "@/lib/getUser";
 import { action } from "../_generated/server";
 import { api, internal } from "../_generated/api";
 import { v } from "convex/values";
@@ -20,7 +20,7 @@ export const joinQueue = action({
     
     // get user
     const clerkUid = identity.subject;
-    const user = await getUserByClerkId(clerkUid);
+    const user = await getUserByAuthId(clerkUid);
     if (!user) return { success: false, error: 'User not found.' };
 
     // check if already in queue

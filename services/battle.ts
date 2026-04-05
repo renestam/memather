@@ -5,20 +5,20 @@ import { eq } from 'drizzle-orm';
 
 export async function registerBattle(data: {
   mode: BattleMode, 
-  p1ClerkId: string,
-  p2ClerkId: string,
-  winnerClerkId: string | null,
+  p1AuthId: string,
+  p2AuthId: string,
+  winnerAuthId: string | null,
 }) {
   // select permanent player IDs
   const [p1] = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.clerkId, data.p1ClerkId));
+    .where(eq(users.authId, data.p1AuthId));
 
   const [p2] = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.clerkId, data.p2ClerkId));
+    .where(eq(users.authId, data.p2AuthId));
 
   if (!p1 || !p2) {
     throw new Error('One or both players not found in database.');
@@ -29,9 +29,9 @@ export async function registerBattle(data: {
     mode: data.mode,
     player1Id: p1.id,
     player2Id: p2.id,
-    winnerId: data.winnerClerkId === null 
+    winnerId: data.winnerAuthId === null 
       ? null 
-      : (data.winnerClerkId === data.p1ClerkId ? p1.id : p2.id),
+      : (data.winnerAuthId === data.p1AuthId ? p1.id : p2.id),
   });
 
   return { success: true, message: 'Registered battle.' };

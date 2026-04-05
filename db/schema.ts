@@ -3,7 +3,7 @@ import { pgTable, text, uuid, timestamp, boolean, primaryKey } from 'drizzle-orm
 /* USERS */
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
-  clerkId: text('clerk_id').notNull().unique(),
+  authId: text('auth_id').notNull().unique(),
   username: text('username').unique().notNull(),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
