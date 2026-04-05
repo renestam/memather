@@ -2,7 +2,7 @@
 
 import { getUserByClerkId } from "@/lib/getUser";
 import { action } from "../_generated/server";
-import { internal } from "../_generated/api";
+import { api, internal } from "../_generated/api";
 import { v } from "convex/values";
 
 export const joinQueue = action({
@@ -11,6 +11,12 @@ export const joinQueue = action({
     // verify auth
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error('Unauthenticated');
+
+    // check if already in a battle
+    const activeBattle = await ctx.runQuery(api.battle.queries.getActiveBattle);
+    if (activeBattle) {
+      return { success: false, error: 'You are already in a battle.' };
+    }
     
     // get user
     const clerkUid = identity.subject;
@@ -19,8 +25,8 @@ export const joinQueue = action({
 
     // check if already in queue
     const alreadyInQueue = await ctx.runQuery(
-        internal.queue.queries.isInQueue, 
-        { userId: clerkUid }
+      internal.queue.queries.isInQueue, 
+      { userId: clerkUid }
     );
     if (alreadyInQueue) return { success: false, error: 'Already in queue' };
 
@@ -31,7 +37,7 @@ export const joinQueue = action({
     );
 
     if (!battleId) {
-      return {success: false, error: 'Failed to create battle.'}
+      return {success: true, error: 'Failed to create battle. You are the only one in the queue.'};
     }
 
     return { success: true, matched: false };

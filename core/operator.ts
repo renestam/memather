@@ -7,6 +7,8 @@ export enum Operator {
     CUB = 'f',
 };
 
+export const ALL_OPERATORS = Object.values(Operator) as Operator[];
+
 export const symbols = {
   [Operator.ADD]: '+',
   [Operator.SUB]: '−',

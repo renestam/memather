@@ -113,7 +113,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             )}>
                                 {battle.isDraw ? 'Draw!🤨' : battle.isVictory ? getEncouragingPhrase() : getDefeatPhrase()}
                             </h1>
-                            <div className="text-center px-5 text-lg max-w-lg">
+                            <div className="text-center px-5 text-xl max-w-lg">
                                 {battle.isDraw ? "A close battle. Well played, dear mather!" : battle.isVictory 
                                     ? "You won this battle! Keep it going with another one?"
                                     : "You didn't win this one, but don't worry! Just keep practicing, your time will come!🔥"
@@ -157,7 +157,7 @@ const BattlePage = ({ activeBattle: battle, onJoinQueue }: Props) => {
                             )}>
                                 3 strikes! You're out.
                             </h1>
-                            <div className="text-center px-5 text-lg max-w-lg">
+                            <div className="text-center px-5 text-xl max-w-lg">
                                 But there's still a chance! Stick around to see what happens. Or do something else if you're feeling the fumes.
                             </div>
                             <div className="divider-2" />

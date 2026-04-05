@@ -24,7 +24,7 @@ export const getActiveBattleByUid = async (ctx: GenericQueryCtx<DataModel>, uid:
 };
 
 export const generateQuestions = (mode: string) => {
-  const problems: Problem[] = generateProblems(Operator.ADD, 1, 100, battleConfig.quickfireRounds);
+  const problems: Problem[] = generateProblems(null, null, null, battleConfig.quickfireRounds);
   const questions = problems.map(p => ({ 
     expression: p.expression, 
     answer: p.answer ?? '0',
