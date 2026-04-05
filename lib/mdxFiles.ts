@@ -2,7 +2,7 @@ import { generateId } from "../utils/generateId.ts";
 import fs from "fs";
 import path from "path";
 
-// Recursively collect all .mdx files from a folder
+// recursively collect all .mdx files from a folder
 function getAllMdxFiles(dir: string): string[] {
   let results: string[] = [];
   const list = fs.readdirSync(dir);

@@ -12,7 +12,7 @@ export async function GET() {
     catch (e) {
         if (e instanceof NotSignedInError) return notSignedInResponse;
 
-        console.log('Error fetching the next lesson.', e);
+        console.error('Error fetching the next lesson.', e);
         return unexpectedResponse;
     }
 };
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     catch (e) {
         if (e instanceof NotSignedInError) return notSignedInResponse;
 
-        console.log('Error registering complete lesson.', e)
+        console.error('Error registering complete lesson.', e)
         return unexpectedResponse;
     }
 }

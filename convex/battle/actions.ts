@@ -29,7 +29,7 @@ export const finishBattle = internalAction({
         winnerClerkId: winnerId === '#' ? null : winnerId,
       });
     } catch (e) {
-      console.log('Error registering battle: ' + e);
+      console.error('Error registering battle: ' + e);
     }
   },
 });

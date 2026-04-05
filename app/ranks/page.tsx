@@ -8,8 +8,6 @@ const RanksPage = async () => {
   const { userId: clerkId } = await auth();
   const leaderboardResult = await getLeaderboardPlayers(clerkId ?? undefined);
 
-  console.log(leaderboardResult.data);
-
   return (
     <div className="min-h-dvh w-full flex flex-col justify-between">
       <Navbar />

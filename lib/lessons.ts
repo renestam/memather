@@ -7,7 +7,6 @@ export const getLessonByPath = async (path: string | null) => {
       const { default: Content, meta } = await import(
         `@/lessons/${path}.mdx`
       );
-      console.log(meta.title);
       return { Content, meta };
     } catch {}
   }
