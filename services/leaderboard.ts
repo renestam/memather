@@ -1,6 +1,6 @@
 import { db } from '@/db/client';
-import { battles, users, completedLessons, exerciseAttempts } from '@/db/schema';
-import { desc, eq, or, sql } from 'drizzle-orm';
+import { users, battles, exerciseAttempts, completedLessons } from '@/db/schema';
+import { eq, sql, or } from 'drizzle-orm';
 
 export type LeaderboardPlayer = {
   id: string;
@@ -8,105 +8,56 @@ export type LeaderboardPlayer = {
   winCount: number;
   battlesPlayed: number;
   exercisesAnswered: number;
-  accuracy: number; // percent 0-100
+  accuracy: number;
   completedLessons: number;
+  isCurrentUser: boolean;
 };
 
-export type LeaderboardData = LeaderboardPlayer[];
+export async function getLeaderboardPlayers(currentUserClerkId?: string, limit = 5) {
+  // define core selection logic as a reusable query
+  const statsQuery = (whereClause?: any) => {
+    return db
+      .select({
+        id: users.id,
+        clerkId: users.clerkId,
+        username: users.username,
+        winCount: sql<number>`cast(count(DISTINCT CASE 
+          WHEN (${battles.player1Id} = ${users.id} AND ${battles.winnerId} = ${users.id}) 
+          OR (${battles.player2Id} = ${users.id} AND ${battles.winnerId} = ${users.id}) 
+          THEN ${battles.id} END) as int)`.as('winCount'),
+        battlesPlayed: sql<number>`cast(count(DISTINCT ${battles.id}) as int)`.as('battlesPlayed'),
+        exercisesAnswered: sql<number>`cast(count(DISTINCT ${exerciseAttempts.id}) as int)`.as('exercisesAnswered'),
+        accuracy: sql<number>`coalesce(
+          (count(DISTINCT CASE WHEN ${exerciseAttempts.isCorrect} = true THEN ${exerciseAttempts.id} END) * 100.0) 
+          / NULLIF(count(DISTINCT ${exerciseAttempts.id}), 0), 0
+        )`.as('accuracy'),
+        completedLessons: sql<number>`cast(count(DISTINCT ${completedLessons.lessonId}) as int)`.as('completedLessons'),
+      })
+      .from(users)
+      .leftJoin(battles, or(eq(battles.player1Id, users.id), eq(battles.player2Id, users.id)))
+      .leftJoin(exerciseAttempts, eq(exerciseAttempts.userId, users.id))
+      .leftJoin(completedLessons, eq(completedLessons.userId, users.id))
+      .where(whereClause)
+      .groupBy(users.id, users.username);
+  };
 
-export async function getLeaderboardPlayers(currentUserId?: string, limit = 5) {
-  const players = await db
-    .select({
-      id: users.id,
-      username: users.username,
-      winCount: sql<number>`(
-        select count(*) from battles b
-        where (
-          (b.player1_id = ${users.id} and b.player1_winner = true)
-          or (b.player2_id = ${users.id} and b.player1_winner = false)
-        )
-      )`.as('winCount'),
-      battlesPlayed: sql<number>`(
-        select count(*) from battles b
-        where b.player1_id = ${users.id} or b.player2_id = ${users.id}
-      )`.as('battlesPlayed'),
-      exercisesAnswered: sql<number>`(
-        select count(*) from exercise_attempts ea
-        where ea.user_id = ${users.id}
-      )`.as('exercisesAnswered'),
-      accuracy: sql<number>`(
-        select coalesce( (sum(case when ea.is_correct then 1 else 0 end) * 100.0) / nullif(count(*),0), 0 )
-        from exercise_attempts ea
-        where ea.user_id = ${users.id}
-      )`.as('accuracy'),
-      completedLessons: sql<number>`(
-        select count(*) from completed_lessons cl where cl.user_id = ${users.id}
-      )`.as('completedLessons'),
-    })
-    .from(users)
-    .orderBy((fields) => desc(fields.winCount))
+  // get top players
+  const topPlayers = await statsQuery()
+    .orderBy(sql`"winCount" DESC`)
     .limit(limit);
 
-  const mapped = players.map((p: any) => ({
-    id: p.id as string,
-    username: p.username as string,
-    winCount: Number(p.winCount ?? 0),
-    battlesPlayed: Number(p.battlesPlayed ?? 0),
-    exercisesAnswered: Number(p.exercisesAnswered ?? 0),
-    accuracy: Number(p.accuracy ?? 0),
-    completedLessons: Number(p.completedLessons ?? 0),
-  })) as LeaderboardData;
+  let result = [...topPlayers];
 
-  // If current user provided and not in top list, fetch and append them
-  if (currentUserId) {
-    const included = mapped.some((m) => m.id === currentUserId);
-    if (!included) {
-      const current = await db
-        .select({
-          id: users.id,
-          username: users.username,
-          winCount: sql<number>`(
-            select count(*) from battles b
-            where (
-              (b.player1_id = ${users.id} and b.player1_winner = true)
-              or (b.player2_id = ${users.id} and b.player1_winner = false)
-            )
-          )`.as('winCount'),
-          battlesPlayed: sql<number>`(
-            select count(*) from battles b
-            where b.player1_id = ${users.id} or b.player2_id = ${users.id}
-          )`.as('battlesPlayed'),
-          exercisesAnswered: sql<number>`(
-            select count(*) from exercise_attempts ea
-            where ea.user_id = ${users.id}
-          )`.as('exercisesAnswered'),
-          accuracy: sql<number>`(
-            select coalesce( (sum(case when ea.is_correct then 1 else 0 end) * 100.0) / nullif(count(*),0), 0 )
-            from exercise_attempts ea
-            where ea.user_id = ${users.id}
-          )`.as('accuracy'),
-          completedLessons: sql<number>`(
-            select count(*) from completed_lessons cl where cl.user_id = ${users.id}
-          )`.as('completedLessons'),
-        })
-        .from(users)
-        .where(eq(users.id, currentUserId))
-        .limit(1);
-
-      if (current.length > 0) {
-        const p = current[0] as any;
-        mapped.push({
-          id: p.id as string,
-          username: p.username as string,
-          winCount: Number(p.winCount ?? 0),
-          battlesPlayed: Number(p.battlesPlayed ?? 0),
-          exercisesAnswered: Number(p.exercisesAnswered ?? 0),
-          accuracy: Number(p.accuracy ?? 0),
-          completedLessons: Number(p.completedLessons ?? 0),
-        });
-      }
+  // get the signed in user if it isn't included in query
+  if (currentUserClerkId && !topPlayers.find(p => p.clerkId === currentUserClerkId)) {
+    const currentUserStats = await statsQuery(eq(users.clerkId, currentUserClerkId)).limit(1);
+    if (currentUserStats.length > 0) {
+      result.push(currentUserStats[0]);
     }
   }
 
-  return { success: true, data: mapped };
+  return { 
+    success: true, 
+    data: result.map((p) => ({...p, isCurrentUser: p.clerkId === currentUserClerkId})) as LeaderboardPlayer[],
+  };
 };

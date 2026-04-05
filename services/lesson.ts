@@ -72,4 +72,4 @@ export async function registerLesson(lessonId: string): Promise<CompletedLessonS
     .returning();
 
   return lesson;
-}
+};

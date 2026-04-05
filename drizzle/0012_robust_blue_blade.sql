@@ -1,0 +1,1 @@
+ALTER TABLE "battles" RENAME COLUMN "player1_winner" TO "winner_id";

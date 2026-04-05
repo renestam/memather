@@ -15,7 +15,7 @@ export const battles = pgTable('battles', {
   mode: text('mode').notNull(),
   player1Id: uuid('player1_id').notNull(),
   player2Id: uuid('player2_id').notNull(),
-  player1Winner: boolean('player1_winner'), // NULL if tie
+  winnerId: uuid('winner_id'), // NULL if tie
   finishedAt: timestamp('finished_at').defaultNow().notNull(),
 });
 

@@ -77,10 +77,10 @@ const Navbar = () => {
         <div className={cn(
           "md:absolute md:top-4 md:left-[50%] md:-translate-x-[50%] overflow-x-visible flex items-center justify-between",
           "gap-5 bg-surface sm:bg-transparent md:bg-surface border-2 border-muted-3 sm:border-none",
-          "p-2 sm:p-0 md:p-2 rounded-3xl md:rounded-full",
+          "p-2 sm:p-0 md:p-2 rounded-3xl",
           "hidden md:flex"
         )}>
-          <div className="flex items-center gap-1 md:gap-2 flex-wrap">
+          <div className="flex items-center justify-center gap-1 md:gap-2 flex-wrap">
             <Link href="/" className={linkClass('/')}>Home</Link>
             <Link href="/learn" className={linkClass('/learn')}>Learn</Link>
             <Link href="/practice" className={linkClass('/practice')}>Practice</Link>

@@ -12,7 +12,8 @@
   --secondary: #408580;
   --on-secondary: #e0ecec;
 
-  --accent: #b39305;
+  --accent: #e7bd02;
+  --accent-dark: #b39305;
   --on-accent: #ffffff;
 
   --surface: #1c201d;
@@ -44,6 +45,7 @@
   --on-secondary: #ffffff;
 
   --accent: #e7bf0c; 
+  --accent-dark: #b39305;
   --on-accent: #ffffff;
 
   --surface: #ffffff;
@@ -80,6 +82,7 @@
   --color-onsecondary: var(--on-secondary);
 
   --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
   --color-onaccent: var(--on-accent);
 
   --color-surface: var(--surface);

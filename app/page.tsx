@@ -8,7 +8,6 @@ import Footer from '@/components/Footer';
 import Section from '@/components/Section';
 import Navbar from '@/components/Navbar';
 import HomePageClient from './HomePageClient';
-import { getLeaderboardPlayers } from '@/services/leaderboard';
 
 const HomePage = async () => {
   // WELCOME MESSAGE
@@ -16,8 +15,6 @@ const HomePage = async () => {
   const welcomeMessage = !!user 
     ? `Hi, ${user?.firstName ?? user?.username}!`
     : 'Welcome to MeMather!';
-
-  console.log(await getLeaderboardPlayers());
   
   // NEXT LESSON
   let nextLessonId = null;

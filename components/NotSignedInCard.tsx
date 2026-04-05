@@ -6,7 +6,7 @@ const NotSignedInCard = ({ className, text }: { className?: string, text?: strin
     return (
         <SignedOut>
             <Link href="/login" className={cn(
-                "text-xl font-medium pt-4 pb-5 bg-accent text-onaccent! rounded-xl flex justify-center items-center text-center",
+                "text-xl font-medium pt-4 pb-5 bg-accent-dark text-onaccent! rounded-xl flex justify-center items-center text-center",
                 className,
             )}>
                 {text || 'Sign in or register to save your progress!'}
