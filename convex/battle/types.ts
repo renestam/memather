@@ -1,7 +1,9 @@
+import { BattleMode, BattleStatus } from "@/core/types";
+
 export interface ActiveBattleData {
   id: any;
-  mode: 'survival' | 'quickfire';
-  status: 'active' | 'finished';
+  mode: BattleMode;
+  status: BattleStatus;
   startTime: number;
   myUsername: string;
   opponentUsername: string;

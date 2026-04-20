@@ -17,6 +17,9 @@ export const defaultCourse: CourseCategory = 'mul';
 export type BattleMode = 'survival' | 'quickfire';
 export const battleModes = ['survival', 'quickfire'];
 
+export type BattleStatus = 'active' | 'finished';
+export const battleStatuses = ['active', 'finished'];
+
 export type LessonMeta = {
   title: string,
   description: string,
