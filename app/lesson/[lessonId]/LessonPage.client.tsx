@@ -15,36 +15,36 @@ import TransitionContainer from "@/components/TransitionContainer";
 const LessonPageClient = ({ children, metaEntry }: { children: ReactNode, metaEntry: LessonMetaEntry }) => {
     const router = useRouter();
 
-    const onExit = () => {
-        router.push(`/learn?course=${metaEntry.course}`);
-    }
+const onExit = () => {
+  router.push(`/learn?course=${metaEntry.course}`);
+}
 
-    const onContinue = () => {
-        // lesson finished: save progress
-        if (currentStep + 1 == stepCount) {
-            saveLessonProgress();
-        }
+const onContinue = () => {
+  // lesson finished: save progress
+  if (currentStep + 1 == stepCount) {
+    saveLessonProgress();
+  }
 
-        // show next step
-        setCurrentStep(v => v + 1);
-    }
+  // show next step
+  setCurrentStep(v => v + 1);
+}
 
-    const onRepeatLesson = () => {
-        setCurrentStep(0);
-    }
+const onRepeatLesson = () => {
+  setCurrentStep(0);
+}
 
-    const onNextLesson = async () => {
-        router.push(`/lesson/${metaEntry.nextId}`);
-    }
+const onNextLesson = async () => {
+  router.push(`/lesson/${metaEntry.nextId}`);
+}
 
-    const saveLessonProgress = async () => {
-        try {
-            await fetch('/api/lesson', {
-                method: 'POST',
-                body: JSON.stringify({ lessonId: metaEntry.id }),
-            });
-        } catch {} // disregard failure for now
-    }
+const saveLessonProgress = async () => {
+  try {
+    await fetch('/api/lesson', {
+      method: 'POST',
+      body: JSON.stringify({ lessonId: metaEntry.id }),
+    });
+  } catch {} // disregard failure for now
+}
 
     const meta = metaEntry.meta;
 
