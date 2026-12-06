@@ -16,8 +16,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'MeMather',
+  metadataBase: new URL('https://memather.com'),
+  title: {
+    default: 'MeMather – Mental Math Practice, Lessons & 1v1 Battles',
+    template: '%s | MeMather',
+  },
   description: 'Improve your mental math skills with MeMather! Follow tutorials, customize your practice, and battle against fellow Mathers around the globe!',
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon-32x32.png',

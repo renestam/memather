@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { PageSearchParamsProps } from "@/core/types";
+
+export const metadata: Metadata = {
+  title: "Practice Mental Math",
+  description: "Customize your mental math practice by choosing operators, number ranges, and problem counts, and track your progress on MeMather.",
+  alternates: {
+    canonical: "/practice",
+  },
+};
 import CustomizePage from "./CustomizePage.client"
 import ExercisePage from "./PracticePage"
 

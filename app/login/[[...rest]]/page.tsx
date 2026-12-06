@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Log in",
+  description: "Sign in to your MeMather account to save your lesson progress, practice stats, and 1v1 battle rank.",
+  alternates: {
+    canonical: "/login",
+  },
+};
 import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
 import { SignIn } from "@clerk/nextjs";

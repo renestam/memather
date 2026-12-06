@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { getFirstLessonIdByCourse, getLessonMetasByCourse, getNextLessonIdById } from "@/lib/lessons";
+
+export const metadata: Metadata = {
+  title: "Learn Mental Math",
+  description: "Learn mental math step by step with guided lessons, techniques, and interactive exercises across addition, subtraction, multiplication, and division.",
+  alternates: {
+    canonical: "/learn",
+  },
+};
 import { CompletedLessonSelectModel, courseCategories, CourseCategory, defaultCourse, LessonMetaEntry } from "@/core/types";
 import { getLastLessonPerCourse } from "@/services/lesson";
 

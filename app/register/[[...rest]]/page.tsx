@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Sign up",
+  description: "Create a free MeMather account to learn mental math, customize your practice, and compete in 1v1 battles.",
+  alternates: {
+    canonical: "/register",
+  },
+};
 import Navbar from "@/components/Navbar";
 import Section from "@/components/Section";
 import { SignUp } from "@clerk/nextjs";
