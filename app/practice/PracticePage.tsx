@@ -1,7 +1,7 @@
 import { generateProblems } from '@/utils/generateProblems';
 import ExercisePageClient from './PracticePage.client';
 import { Operator } from '@/core/operator';
-import { ExerciseParam } from './page';
+import { ExerciseParam } from './params';
 
 const ExercisePage = ({ params }: { params: Record<string, string | string[] | undefined> | undefined }) => {
   let operator = params?.[ExerciseParam.OPERATOR];

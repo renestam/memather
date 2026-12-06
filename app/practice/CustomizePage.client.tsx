@@ -10,7 +10,7 @@ import Card from "@/components/Card";
 import Footer from "@/components/Footer";
 import NotSignedInCard from "@/components/NotSignedInCard";
 import { Operator, operatorLabels } from "@/core/operator";
-import { ExerciseParam } from "./page";
+import { ExerciseParam } from "./params";
 
 interface InputFieldProps {
     title: string;

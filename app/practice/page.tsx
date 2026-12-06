@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { PageSearchParamsProps } from "@/core/types";
+import CustomizePage from "./CustomizePage.client";
+import ExercisePage from "./PracticePage";
+import { ExerciseParam } from "./params";
 
 export const metadata: Metadata = {
   title: "Practice Mental Math",
@@ -7,15 +10,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/practice",
   },
-};
-import CustomizePage from "./CustomizePage.client"
-import ExercisePage from "./PracticePage"
-
-export enum ExerciseParam {
-    OPERATOR = 'a',
-    MIN = 'b',
-    MAX = 'c',
-    COUNT = 'd',
 };
 
 const PracticePage = async ({ searchParams }: PageSearchParamsProps) => {
